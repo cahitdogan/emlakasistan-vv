@@ -1,0 +1,45 @@
+name: Hata kaydı
+description: STP 13 ve yönerge 6.2'ye göre hata kaydı. Başlık "BUG-xx: kısa açıklama" biçiminde olmalı.
+title: "BUG-xx: "
+labels: ["bug", "durum: new"]
+body:
+  - type: input
+    id: ilgili
+    attributes: {label: İlgili gereksinim ve test, placeholder: "FR-06, NFR-06 / TC-N-06"}
+    validations: {required: true}
+  - type: input
+    id: surum
+    attributes: {label: Tespit edilen sürüm ve commit, placeholder: "v1.0 (b9de491)"}
+    validations: {required: true}
+  - type: input
+    id: ortam
+    attributes: {label: Ortam, placeholder: "macOS 26.3, Python 3.13.2, Chrome 158, Groq gpt-oss-120b"}
+  - type: textarea
+    id: adimlar
+    attributes: {label: Yeniden üretim adımları}
+    validations: {required: true}
+  - type: textarea
+    id: beklenen
+    attributes: {label: Beklenen sonuç}
+    validations: {required: true}
+  - type: textarea
+    id: gercek
+    attributes: {label: Gerçek sonuç}
+    validations: {required: true}
+  - type: dropdown
+    id: severity
+    attributes: {label: Severity, options: [Critical, High, Medium, Low]}
+    validations: {required: true}
+  - type: dropdown
+    id: priority
+    attributes: {label: Priority, options: [P1, P2, P3, P4]}
+    validations: {required: true}
+  - type: textarea
+    id: kanit
+    attributes: {label: Kanıt (çıktı, dosya, ekran görüntüsü)}
+  - type: textarea
+    id: kok_neden
+    attributes: {label: Kök neden (biliniyorsa)}
+  - type: markdown
+    attributes:
+      value: "Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu kapanışta yorum olarak eklenir. Akış: New → Assigned → In Progress → Resolved → Retest → Closed (başarısızsa Reopened)."
