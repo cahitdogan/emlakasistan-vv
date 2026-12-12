@@ -1,0 +1,5 @@
+Senaryo: GROQ_API_KEY geçersiz (servis 401 döndürüyor), SERVISLER=gercek, Piper çalışıyor
+1) Ses turu (STT hatası): 200 | cevap: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin. | ses: yok
+2) Metin turu (LLM hatası): 200 | cevap: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+3) Transkript korunuyor mu: True | tur sayısı: 3
+4) Sonraki tur da çalışıyor: 200

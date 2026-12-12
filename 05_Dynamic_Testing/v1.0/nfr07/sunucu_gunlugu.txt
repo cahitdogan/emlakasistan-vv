@@ -1,0 +1,23 @@
+INFO:     Started server process [80476]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8768 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56176 - "GET /kvkk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56177 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 19:00:40,191 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 401 Unauthorized"
+2026-12-12 19:00:40,192 WARNING emlakasistan.ses: STT hatası: Client error '401 Unauthorized' for url 'https://api.groq.com/openai/v1/audio/transcriptions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:56177 - "POST /api/gorusme/c765efc3-4950-45ba-9d2e-94c7fda00f82/ses HTTP/1.1" 200 OK
+2026-12-12 19:00:40,521 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-12 19:00:40,523 WARNING emlakasistan.sohbet: LLM hatası: Client error '401 Unauthorized' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:56177 - "POST /api/gorusme/c765efc3-4950-45ba-9d2e-94c7fda00f82/metin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56177 - "GET /api/gorusme/c765efc3-4950-45ba-9d2e-94c7fda00f82 HTTP/1.1" 200 OK
+2026-12-12 19:00:41,374 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-12 19:00:41,386 WARNING emlakasistan.sohbet: LLM hatası: Client error '401 Unauthorized' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:56177 - "POST /api/gorusme/c765efc3-4950-45ba-9d2e-94c7fda00f82/metin HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [80476]
