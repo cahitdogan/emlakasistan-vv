@@ -12,7 +12,7 @@
 | Hazırlayan | Cemil Can Öz, Cahit DOĞAN |
 | Ürün | EmlakAsistan: Türkçe sesli emlak randevu asistanı ve danışman paneli |
 | İşveren ekibi | Ahmet Sudeys Soylu, Hakan İslam Özdoğan |
-| Sürümler | v1.0 (`b9de491`), v1.1 aday (`16f0ccf`, PR #9) |
+| Sürümler | v1.0 (`b9de491`), v1.1 aday (`8769d6c`, PR #9) |
 
 </div>
 
@@ -24,9 +24,9 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 
 | Ana sonuç | v1.0 | v1.1 |
 |---|---|---|
-| Yürütülen test / katalog | 137 / 139 | 144 / 153 (6 Blocked) |
+| Yürütülen test / katalog | 137 / 139 | 145 / 154 (6 Blocked) |
 | Pass oranı | %96,4 | %98,6 |
-| Deyim / dal kapsamı | %91,8 / %82,1 | %92,3 / %84,1 |
+| Deyim / dal kapsamı | %91,8 / %82,1 | %92,4 / %84,2 |
 | Açık hata (düzeltilmemiş) | 5 | 0 (4'ünün gerçek servisli retest'i bekliyor) |
 | NFR-06 (uydurma bilgi sıfır) | Fail (17/30) | Fail (1/30) |
 | UAT | Yapılmadı | — |
@@ -51,7 +51,7 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 | 1. Bütün FR/NFR en az bir tamamlanmış testle değerlendirilmiş | **Karşılanmadı** | Yürütme kapsamı v1.0'da %96 (24/25), v1.1'de %92 (23/25). NFR-05 (kullanılabilirlik) yürütülmedi; NFR-01 v1.0'da ölçüldü (Pass), v1.1'de tekrarlanmadı |
 | 2. Açık Critical hata yok; açık High hatalar gerekçeli | **Karşılandı** | Düzeltilmemiş hata yok; BUG-06…09 (Medium) gerçek servisli retest bekliyor |
 | 3. Yürütülen testlerin ≥ %95'i Pass | **Karşılandı** | v1.0 %96,4, v1.1 %98,6 |
-| 4. Deyim ≥ %80, dal ≥ %70 | **Karşılandı** | %92,3 / %84,1 |
+| 4. Deyim ≥ %80, dal ≥ %70 | **Karşılandı** | %92,4 / %84,2 |
 | 5. UAT kararı "Kabul" veya "Koşullu kabul" | **Bekliyor** | UAT yapılmadı |
 
 ## 4. Hata ve değişiklik özeti
@@ -69,7 +69,7 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 | BUG-09 (#13) gün adı yanlış tarihe çevriliyor | Medium / P2 | TC-S-12 (sesli) | Resolved, retest bekliyor |
 | CR-01 uç uca müsait aralıklar | Değişiklik talebi | Y-02 | Uygulandı (v1.1) |
 
-Hata yoğunluğu v1.0'da 3,52, v1.1'de 0,44 hata/KSLOC; düzeltme oranı %100, bulan testle retest dahil kapanma oranı %55,6 (Quality_Metrics_Report).
+Hata yoğunluğu v1.0'da 3,52, v1.1'de 0,43 hata/KSLOC; düzeltme oranı %100, bulan testle retest dahil kapanma oranı %55,6 (Quality_Metrics_Report).
 
 ## 5. Kalan riskler
 

@@ -10,7 +10,7 @@
 | Sürüm | 1.0 |
 | Tarih | 12.12.2026 |
 | Hazırlayan | Cemil Can Öz, Cahit DOĞAN |
-| Sürümler | v1.0 (`b9de491`), v1.1 aday (1. `493f6e1`, 2. `16f0ccf`: BUG-06…09 düzeltmeleri) |
+| Sürümler | v1.0 (`b9de491`), v1.1 aday (1. `493f6e1`; son `8769d6c`: BUG-06…09 ve PR #9 incelemesi düzeltmeleri) |
 | Veri kaynakları | `02_Test_Planning/executions.csv` (her testin o sürümdeki son satırı), `tools/test_catalog.py`, `05_Dynamic_Testing/Coverage_Report/`, `04_Static_Verification/kanit/` (Radon), GitHub Issues / `Bug_Report.xlsx` |
 
 </div>
@@ -33,13 +33,13 @@
 
 | | v1.0 | v1.1 |
 |---|---|---|
-| Katalogdaki test | 139 | 153 |
-| Pass | 132 | 142 |
+| Katalogdaki test | 139 | 154 |
+| Pass | 132 | 143 |
 | Fail | 5 (TC-S-03, 04, 05, 12; TC-N-06) | 2 (TC-S-02, TC-N-06) |
 | Blocked | 0 | 6 (TC-S-03…06, 11, 12: Groq günlük kotası) |
 | Not Run | 2 (TC-N-05, TC-N-08) | 3 (TC-N-01, 05, 08) |
-| **Pass oranı** | **%96,4** (132/137) | **%98,6** (142/144) |
-| Yürütme oranı | %98,6 (137/139) | %94,1 (144/153) |
+| **Pass oranı** | **%96,4** (132/137) | **%98,6** (143/145) |
+| Yürütme oranı | %98,6 (137/139) | %94,2 (145/154) |
 
 Bir testin aynı sürümde birden çok koşusu varsa son koşu sayılır (TC-S-03 v1.0: önce Pass, sonra Fail → Fail).
 
@@ -47,7 +47,7 @@ Seviyelere göre:
 
 | Seviye | v1.0 P / F / B / NR | v1.1 P / F / B / NR |
 |---|---|---|
-| Unit | 93 / 0 / 0 / 0 | 105 / 0 / 0 / 0 |
+| Unit | 93 / 0 / 0 / 0 | 106 / 0 / 0 / 0 |
 | Integration | 25 / 0 / 0 / 0 | 27 / 0 / 0 / 0 |
 | System | 8 / 4 / 0 / 0 | 5 / 1 / 6 / 0 |
 | System (NFR) | 6 / 1 / 0 / 2 | 5 / 1 / 0 / 3 |
@@ -72,16 +72,16 @@ UAT'nin zorunlu 6 kabul kriterinin (AC-01.1, 03.1, 03.2, 04.1, 05.1, 06.1) her b
 
 | | v1.0 | v1.1 | Eşik |
 |---|---|---|---|
-| Deyim | %91,8 (1728/1882) | %92,3 (1786/1934) | ≥ %80 |
-| Dal | %82,1 (345/420) | %84,1 (370/440) | ≥ %70 |
+| Deyim | %91,8 (1728/1882) | %92,4 (1793/1941) | ≥ %80 |
+| Dal | %82,1 (345/420) | %84,2 (372/442) | ≥ %70 |
 
 ## 5. Hatalar
 
 | | v1.0 | v1.1 |
 |---|---|---|
-| KSLOC (Radon) | 2,273 | 2,298 |
+| KSLOC (Radon) | 2,273 | 2,339 (son aday) |
 | Bu sürümün testlerinde bulunan hata | 8 (BUG-01…05; BUG-07, 08, 09 sesli testlerde) | 1 (BUG-06) |
-| **Hata yoğunluğu (hata / KSLOC)** | **3,52** | **0,44** |
+| **Hata yoğunluğu (hata / KSLOC)** | **3,52** | **0,43** |
 | Severity (C / H / M / L) | 0 / 2 / 5 / 1 | 0 / 0 / 1 / 0 |
 | Düzeltilen (yeni testi geçen) | 8 / 8 | 1 / 1 |
 | Bulan testle gerçek serviste retest'i geçen | 5 / 8 | 0 / 1 |

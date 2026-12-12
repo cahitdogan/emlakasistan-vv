@@ -98,6 +98,10 @@ v1.0 üzerinde yapay sesle yürütülen sesli sistem testlerinde ayrıca BUG-08 
 
 BUG-06…09 için önce 6 test yazıldı (TC-U-101…105; `764bf3a`'da kırmızı: `bug06_09_kirmizi_once.txt`), sonra düzeltildi (`16f0ccf`). Regresyon olarak bütün otomatik takım değiştirilmeden yeniden koşuldu: 143 birim/entegrasyon ve 6 sistem testi Pass, kapsam deyim %92,3, dal %84,1 (`aday_16f0ccf/`). Uydurma denetimini gevşeten BUG-06 düzeltmesine karşı TC-U-80, TC-U-81 değişmeden Pass; TC-U-105 uydurma saatin hâlâ engellendiğini doğrular. Hataları **bulan** testlerin (TC-N-02, TC-N-06, TC-S-02/03/05/12) gerçek servisle retest'i Groq günlük kotası açılınca yapılacak; o zamana kadar bu dört hata Resolved, kapanmamış durumdadır.
 
+### 5.2 PR #9 incelemesinde bulunan gerileme (`8769d6c`)
+
+Kod incelemesinde (Cahit DOĞAN) BUG-02 düzeltmesinin yeni bir hataya yol açtığı bulundu: modelin "tamam", "rica ederim", "merhaba", "anladım" gibi kısa normal cevapları da alan adı sayılıp müşteriye "Hangi ilanı sorduğunuzu söyler misiniz?" ya da "Bu bilgi ilanda yok" gidiyordu. Önce TC-U-106 yazıldı (`16f0ccf`'de kırmızı: `tc_u_106_kirmizi_once.txt`), sonra alan adı yolu yalnızca müşteri soru sorduysa ve kelime sorunun içinde geçiyorsa açılacak şekilde daraltıldı (`8769d6c`). TC-U-96 (BUG-02) değişmeden Pass. Tam takım 147 birim/entegrasyon + 6 sistem testi Pass, kapsam %92,4 / %84,2 (`aday_8769d6c/`). Bu gerileme otomatik regresyon takımında yakalanmamıştı; negatif durumların eksikliği inceleme ile kapatıldı.
+
 Regresyon testlerinde v1.1 değişikliklerinin bozduğu bir davranış bulunmadı. v1.1'in sesli sistem testlerinden TC-S-01 Pass, TC-S-02 Fail (BUG-07); kalan 6'sı Groq günlük token kotası dolduğu için Blocked ve kota açılınca yeniden yürütülecek.
 
 ## 6. Kalan riskler
@@ -111,4 +115,4 @@ Regresyon testlerinde v1.1 değişikliklerinin bozduğu bir davranış bulunmad�
 
 ## 7. Sonuç
 
-v1.1, BUG-01…09 düzeltmelerini ve CR-01'i içerir. BUG-01…05'in retest'i gerçek servisle geçti; BUG-06…09'un yeni testleri geçti, gerçek servisli retest'i kota açılınca yapılacak. Regresyonda v1.0'da geçen hiçbir otomatik test kalmadı. NFR-06 ölçütü (0 işaret) son ölçümde karşılanmadı (1/30, BUG-06 düzeltmesinden önce). v1.1, bu kalan retest'lerle birlikte PR #9 incelemesi ve birleştirmeye uygundur.
+v1.1, BUG-01…09 düzeltmelerini ve CR-01'i içerir. BUG-01…05'in retest'i gerçek servisle geçti; BUG-06…09'un yeni testleri geçti, gerçek servisli retest'i kota açılınca yapılacak. Regresyonda v1.0'da geçen hiçbir otomatik test kalmadı. NFR-06 ölçütü (0 işaret) son ölçümde karşılanmadı (1/30, BUG-06 düzeltmesinden önce). v1.1, bu kalan retest'lerle birlikte PR #9 incelemesi ve birleştirmeye uygundur. `v1.1` etiketi STP 9'a göre UAT'den sonra verilecek; UAT `v1.0` ile yapılır ve UAT'de çıkan hatalar v1.1'e eklenir.

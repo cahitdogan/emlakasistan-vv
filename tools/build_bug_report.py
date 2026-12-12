@@ -34,9 +34,9 @@ HATALAR = [
     ["BUG-02", 5, "İlanda olmayan özellik sorulunca 'ilanda yok' yerine tek kelime söyleniyor",
      "chat/conversation.py", "FR-06, NFR-06 (AC-02.2)", "TC-N-06", V10, "Medium", "P2", "Resolved",
      "_serbest_cevap araç çağrılmadan gelen tek kelimelik cevabı (araç çağrısı metne kaçmış) yakalamıyor",
-     "a65a028, 5c3d178", "v1.1", "TC-U-96 (yeni); TC-N-06 (S21–S24)",
+     "a65a028, 5c3d178, 8769d6c", "v1.1", "TC-U-96 (yeni); TC-N-06 (S21–S24)",
      "TC-U-96 Pass. TC-N-06'da S21–S24 'Bu bilgi ilanda yok…' dedi. Not: a65a028'deki ilk düzeltme, ilan "
-     "onaylı değilken eksikti (ara ölçümde S21, S23, S24); 5c3d178'de tamamlandı",
+     "onaylı değilken eksikti (ara ölçümde S21, S23, S24); 5c3d178'de tamamlandı. PR #9 incelemesi kısa normal cevapların da alan adı sayıldığı bir gerileme buldu; TC-U-106 ile 8769d6c'de düzeltildi",
      REG, "05_Dynamic_Testing/v1.1/nfr06_ara_olcum_a65a028/; nfr06_493f6e1/", "Cahit DOĞAN", "Cemil Can Öz"],
     ["BUG-03", 6, "'Bina' kelimesi 1000 sayısına çevriliyor; asistan olmayan ilanı arıyor",
      "chat/normalize.py", "FR-06, FR-03, NFR-08", "TC-N-02 (T05)", V10, "High", "P1", "Resolved",

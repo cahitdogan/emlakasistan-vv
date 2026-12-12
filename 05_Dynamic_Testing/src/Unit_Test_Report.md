@@ -41,8 +41,8 @@ Katalogdaki 100 birim test case'inin (v1.0: 93) tekniğe göre dağılımı: sı
 
 | Ölçü | v1.0 (`b9de491`) | v1.1 aday (`493f6e1`) |
 |---|---|---|
-| Birim test case (katalog) | 93 | 105 (+12: TC-U-94…105) |
-| Pass / Fail / Blocked / Not Run | 93 / 0 / 0 / 0 | 105 / 0 / 0 / 0 |
+| Birim test case (katalog) | 93 | 106 (+13: TC-U-94…106) |
+| Pass / Fail / Blocked / Not Run | 93 / 0 / 0 / 0 | 106 / 0 / 0 / 0 |
 | Pass oranı | %100 | %100 |
 | Çalışma süresi (birim + entegrasyon) | ~10 sn | ~11 sn (kapsamla ~20 sn) |
 
@@ -62,8 +62,9 @@ v1.1'de eklenen birim testleri ve amaçları:
 | TC-U-103 | BUG-09: sistem mesajında 7 günün adı ve tarihi | Fail | Pass |
 | TC-U-104 | BUG-06: müşterinin saati ve telefon kuralı engellenmez | Fail | Pass |
 | TC-U-105 | BUG-06: önceki turun saatleri geçer, uydurma saat engellenir | Fail | Pass |
+| TC-U-106 | PR #9 incelemesi: 'tamam', 'rica ederim' gibi kısa cevaplar alan adı sayılmaz (BUG-02 düzeltmesinin gerilemesi) | Fail (16f0ccf) | Pass |
 
-"Önce" sütunu: `v1.1/kirmizi_once.txt`, `v1.1/cr01_kirmizi_once.txt` ve `v1.1/bug06_09_kirmizi_once.txt`. TC-U-101…105 ikinci adayda (`16f0ccf`) eklendi.
+"Önce" sütunu: `v1.1/kirmizi_once.txt`, `v1.1/cr01_kirmizi_once.txt` ve `v1.1/bug06_09_kirmizi_once.txt`. TC-U-101…105 ikinci adayda (`16f0ccf`), TC-U-106 PR #9 incelemesinden sonra (`8769d6c`) eklendi (`v1.1/tc_u_106_kirmizi_once.txt`).
 
 ## 4. Kapsam
 
@@ -71,8 +72,8 @@ Kapsam birim ve entegrasyon testlerinin birlikte koşusundan ölçülür (CI eş
 
 | | v1.0 | v1.1 |
 |---|---|---|
-| Deyim | %91,8 (1728/1882) | %92,2 (1756/1904); 2. aday `16f0ccf`: %92,3 (1786/1934) |
-| Dal | %82,1 (345/420) | %83,2 (356/428); 2. aday: %84,1 (370/440) |
+| Deyim | %91,8 (1728/1882) | %92,2 (1756/1904); son aday `8769d6c`: %92,4 (1793/1941) |
+| Dal | %82,1 (345/420) | %83,2 (356/428); son aday: %84,2 (372/442) |
 
 Eşiğin altında kalan modül yok. En düşük dal kapsamı `adapters/stt.py` (%30): gerçek Groq çağrısı testlerde bilinçli olarak yapılmaz (SRS 2.4), yalnız hata yolu sahte servisle denenir; gerçek servis TC-N-02/06/07'de ölçülür. `chat/tools.py` dal %68,3: LLM'in seyrek argüman birleşimleri.
 
