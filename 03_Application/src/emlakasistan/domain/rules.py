@@ -40,6 +40,19 @@ class Aralik:
         return datetime.combine(self.tarih, self.bitis)
 
 
+def birlestir(araliklar: Iterable[Aralik]) -> list[Aralik]:
+    """CR-01 (Y-02'nin v1.1 değişikliği): aynı gündeki uç uca (veya örtüşen) aralıklar tek aralık sayılır.
+    Kayıtlar ayrı kalır; yalnızca randevu zamanı (BR-02 a) ve boş saat hesabında birleşik hâl kullanılır."""
+    sonuc: list[Aralik] = []
+    for a in sorted(araliklar, key=lambda x: (x.tarih, x.baslangic)):
+        son = sonuc[-1] if sonuc else None
+        if son and son.tarih == a.tarih and a.baslangic <= son.bitis:
+            sonuc[-1] = Aralik(son.tarih, son.baslangic, max(son.bitis, a.bitis))
+        else:
+            sonuc.append(a)
+    return sonuc
+
+
 def _saat(dt: datetime) -> str:
     return dt.strftime("%d.%m.%Y %H:%M")
 
@@ -55,7 +68,7 @@ def zaman_ihlali(baslangic: datetime, simdi: datetime, araliklar: Iterable[Arali
     if baslangic - simdi > EN_GEC:
         return Ihlal("BR-02", "Randevu en geç 14 gün sonrası için alınabilir.")
     bitis = baslangic + RANDEVU_SURESI
-    if not any(a.bas_dt <= baslangic and bitis <= a.bit_dt for a in araliklar):
+    if not any(a.bas_dt <= baslangic and bitis <= a.bit_dt for a in birlestir(araliklar)):
         return Ihlal("BR-02", "Danışman bu saatte müsait değil; randevu danışmanın müsait aralığına sığmıyor.")
     return None
 
@@ -171,9 +184,10 @@ def aralik_dogrula(aralik: Aralik, simdi: datetime, ayni_gun: Iterable[Aralik]) 
 
 
 def aralik_silme_ihlali(aralik: Aralik, randevular: Iterable[tuple[str, datetime]], simdi: datetime) -> Ihlal | None:
-    """BR-06 / DT-5: içinde başlamamış ya da süren (etkin durumu Aktif) randevu olan aralık silinemez."""
+    """BR-06 / DT-5: içinde başlamamış ya da süren (etkin durumu Aktif) randevu olan aralık silinemez.
+    CR-01: uç uca aralıkların sınırını geçen randevu iki aralığı da kullanır; randevuyla kesişen aralık silinemez."""
     for durum, baslangic in randevular:
-        icinde = aralik.bas_dt <= baslangic < aralik.bit_dt
+        icinde = baslangic < aralik.bit_dt and aralik.bas_dt < baslangic + RANDEVU_SURESI
         if icinde and etkin_durum(durum, baslangic, simdi) == AKTIF:
             return Ihlal("BR-06", f"Bu aralıkta {_saat(baslangic)} saatinde aktif bir randevu var; aralık silinemez.")
     return None
