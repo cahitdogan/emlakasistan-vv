@@ -433,14 +433,14 @@ tc("TC-U-95", ["NFR-06", "NFR-08", "FR-06"], [], "Ayırıcılı, ondalıklı ve 
    "İlk dördü aynen kalır; 1500000; doğru fiyat ve emsal içeren cevap geçer", "EG-2", AUTO)
 tc("TC-U-96", ["FR-06", "NFR-06"], ["AC-02.2"], "Model araç çağırmadan alan adı döndürürse 'ilanda yok' denir (BUG-02)",
    UNIT, "Error Guessing", N, PRE_SEED + " 1024 onaylı.", "Sahte LLM'in araçsız cevabı: 'asansör', 'balkon', 'tadilat'",
-   "tur_isle()", "Cevap 'Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.'", "EG-2", AUTO)
+   "tur_isle()", "Cevap 'Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.'", "EG-7", AUTO)
 tc("TC-U-97", ["FR-03", "FR-06"], ["AC-01.1"], "Aday ilan numarasıyla sorulan soru aynı turda cevaplanır (BUG-04)", UNIT,
-   "State Transition", P, PRE_SEED + " Okunan adaylar 1025, 1026.", "'1025 numaralı ilanın fiyatı ne kadar?', '1026 olsun'",
+   "Error Guessing", P, PRE_SEED + " Okunan adaylar 1025, 1026.", "'1025 numaralı ilanın fiyatı ne kadar?', '1026 olsun'",
    "tur_isle()", "1025 onaylanır ve '1025 numaralı ilan fiyatı 3.200.000 TL.'; ikincisinde yalnızca seçim, LLM çağrılmaz",
-   "ST-1", AUTO)
+   "EG-8", AUTO)
 tc("TC-I-22", ["NFR-07", "FR-01"], [], "STT hatasında özür mesajı seslendirilir ve transkripte yazılır (BUG-05)", INT,
    "Error Guessing", N, PRE_SEED + " Sahte STT hata verir.", "Geçerli 1 sn WAV", "POST /api/gorusme/{id}/ses",
-   "200; 'teknik bir sorun'; ses alanı dolu; transkriptin son turu asistanın özrü", "EG-4", AUTO)
+   "200; 'teknik bir sorun'; ses alanı dolu; transkriptin son turu asistanın özrü", "EG-5", AUTO)
 
 # ---------------------------------------------------------------- v1.1: CR-01 uç uca aralıkların birleştirilmesi (Y-02)
 tc("TC-U-98", ["BR-02", "FR-08", "FR-13"], ["AC-03.7"], "Uç uca aralıkların sınırını geçen randevu kabul edilir (CR-01)",
@@ -463,14 +463,14 @@ tc("TC-I-23", ["BR-02", "BR-06", "FR-08", "FR-13"], ["AC-03.7"],
 tc("TC-U-101", ["FR-03", "FR-05"], ["AC-01.2"], "Semt hâl ekiyle verilse de eşleşir (BUG-07)", UNIT, "EP", P,
    "Ilanlar: 1025, 1026 Çünür 3+1; 2051 Gazi Kemal; 1024 Merkez.",
    "Çünür, Çünürdeki, Çünür'deki, Çünürde, çünürden, Gazi Kemal'de; Merkezefendi, Çünürlüler", "ilan_ara()",
-   "İlk beşi 1025, 1026; Gazi Kemal'de 2051; son ikisi boş", "EP-3", AUTO)
+   "İlk beşi 1025, 1026; Gazi Kemal'de 2051; son ikisi boş", "EP-8", AUTO)
 tc("TC-U-102", ["FR-10", "FR-14"], ["AC-05.3"], "Doğrulanmış telefonla taşıma isteği teyit döngüsüne girmez (BUG-08)", UNIT,
    "State Transition", P, PRE_SEED + " 05550000001'in G 14:00'te 1024 randevusu var; numara teyit edildi.",
    "Model önce randevularimi_bul (aynı numara), sonra randevu_tasi (sıra 1, G 11:00)", "tur_isle()",
-   "Telefon yeniden sorulmaz; 'taşıyorum, onaylıyor musunuz?'", "ST-1", AUTO)
+   "Telefon yeniden sorulmaz; 'taşıyorum, onaylıyor musunuz?'", "ST-4", AUTO)
 tc("TC-U-103", ["FR-07", "FR-08"], ["AC-03.1"], "Sistem mesajında önümüzdeki 7 günün adı ve tarihi var (BUG-09)", UNIT,
-   "EP", P, "Şimdi G-2 09:00 (Cumartesi).", "-", "_sistem_mesaji()",
-   "Cumartesi=G-2 (bugün), Pazar=G-1 (yarın), Pazartesi=G, …, Cuma=G+4", "Y-01", AUTO)
+   "Error Guessing", P, "Şimdi G-2 09:00 (Cumartesi).", "-", "_sistem_mesaji()",
+   "Cumartesi=G-2 (bugün), Pazar=G-1 (yarın), Pazartesi=G, …, Cuma=G+4", "EG-9", AUTO)
 tc("TC-U-104", ["NFR-06", "FR-07", "FR-14"], [], "Müşterinin saati (14'te → 14:00) ve telefon kuralı engellenmez (BUG-06)",
    UNIT, "Error Guessing", P, PRE_SEED,
    "'Pazartesi saat 14'te olur mu?' + model '…14:00…'; telefon + model '05 ile başlayan 11 haneli…'", "tur_isle()",
@@ -479,6 +479,10 @@ tc("TC-U-105", ["NFR-06", "FR-07"], [], "Önceki turda okunan saatler tekrar edi
    UNIT, "Error Guessing", N, PRE_SEED + " D-1'in G 09:00-18:00 aralığı var; 1024 onaylı.",
    "Önce bos_saatleri_bul; sonra model '09:00 veya 09:30…' ve '16:45 de uygun.'", "tur_isle()",
    "İlki geçer; ikincisi 'Bu bilgiyi ilanda bulamadım…'", "EG-2", AUTO)
+tc("TC-U-106", ["FR-06", "NFR-06"], [], "Modelin kısa normal cevabı alan adı sayılmaz (PR #9 incelemesi, BUG-02 gerilemesi)",
+   UNIT, "Error Guessing", N, PRE_SEED,
+   "Müşteri/model: 'teşekkürler'/'tamam', 'sağ olun'/'rica ederim', 'merhaba'/'merhaba', "
+   "'1024 numaralı ilanı düşüneceğim'/'anladım'", "tur_isle()", "Model cevabı müşteriye aynen ulaşır", "EG-7", AUTO)
 
 # ---------------------------------------------------------------- SYSTEM: fonksiyonel uçtan uca
 SYS_PRE = "Uygulama v1.0 çalışıyor; `seed --uat` verisi yüklü; gerçek STT/LLM/TTS; Chrome; mikrofon izni verildi."

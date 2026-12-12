@@ -323,3 +323,17 @@ def test_TC_U_105_onceki_turda_okunan_saatler_tekrar_edilebilir(asistan, gorusme
     assert asistan.tur(gorusme, "hangi saatler vardı?").cevap == "09:00 veya 09:30 seçebilirsiniz."
     llm.betik = [LLMCevabi(metin="16:45 de uygun.")]
     assert asistan.tur(gorusme, "başka?").cevap == ENGEL_CEVABI
+
+
+@pytest.mark.parametrize("musteri, model", [
+    ("teşekkürler", "tamam"),
+    ("sağ olun", "rica ederim"),
+    ("merhaba", "merhaba"),
+    ("1024 numaralı ilanı düşüneceğim", "anladım"),
+])
+def test_TC_U_106_kisa_normal_cevap_alan_adi_sanilmaz(asistan, gorusme, musteri, model):
+    """PR #9 incelemesi (BUG-02 düzeltmesinin gerilemesi): modelin kısa normal cevabı ilan sorusu sayılmaz;
+    yalnızca müşteri soru sorduysa ve modelin kelimesi sorunun içinde geçiyorsa alan adı sayılır."""
+    from emlakasistan.adapters.llm import LLMCevabi
+    asistan.adapters.llm.betik = [LLMCevabi(metin=model)]
+    assert asistan.tur(gorusme, musteri).cevap == model

@@ -7,7 +7,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman ID | EA-TDS |
-| Sürüm | 1.2 (PR #2 ve PR #3 code review sonrası eklenen testler) |
+| Sürüm | 1.3 (v1.1: hata ve CR-01 testleri TC-U-94…106, TC-I-22, TC-I-23; EG-7…EG-9; PR #9 incelemesi) |
 | Tarih | 12.12.2026 |
 | Hazırlayan | Cahit DOĞAN, Cemil Can Öz (geliştirici ve QA ekibi) |
 | Dayandığı belgeler | SRS v2, User Stories v1.0, Use Case Specifications v1.0, Technical_Decisions v1.0 (Y-01…Y-18) |
@@ -27,12 +27,12 @@ Bu belge, ders yönergesinin 3.2 bölümünde istenen test tasarım tekniklerini
 
 | Teknik (yönerge 3.2) | Uygulandığı gereksinimler | Tasarım | Türetilen test sayısı |
 |---|---|---|---|
-| Equivalence Partitioning | NFR-04, BR-05, FR-03, FR-05, FR-07, FR-13, NFR-03, FR-11, FR-14 | EP-1…EP-11 (Bölüm 2) | 50 |
-| Boundary Value Analysis | BR-01, BR-02 a/c/d, BR-03, BR-04, NFR-04, FR-13, FR-15, SRS 5.1, NFR-03, FR-09 | BVA-1…BVA-17 (Bölüm 3) | 34 |
-| Decision Table Testing | FR-08, FR-10, FR-05, FR-11, BR-06 | DT-1…DT-5 (Bölüm 4) | 17 |
-| State Transition Testing | Randevu, görüşme, anlaşılamama sayacı, sesli onay | ST-1…ST-4 (Bölüm 5) | 13 |
+| Equivalence Partitioning | NFR-04, BR-05, FR-03, FR-05, FR-07, FR-13, NFR-03, FR-11, FR-14 | EP-1…EP-11 (Bölüm 2) | 51 |
+| Boundary Value Analysis | BR-01, BR-02 a/c/d, BR-03, BR-04, NFR-04, FR-13, FR-15, SRS 5.1, NFR-03, FR-09 | BVA-1…BVA-17 (Bölüm 3) | 36 |
+| Decision Table Testing | FR-08, FR-10, FR-05, FR-11, BR-06 | DT-1…DT-5 (Bölüm 4) | 19 |
+| State Transition Testing | Randevu, görüşme, anlaşılamama sayacı, sesli onay | ST-1…ST-4 (Bölüm 5) | 14 |
 | Statement / Branch Coverage | Uygulama kodunun tamamı | coverage.py, branch modu (Bölüm 6) | Ölçüm |
-| Error Guessing | Sayı normalleştirme, uydurma bilgi, eş zamanlılık, işlem hatası, dış servis, devir kalıpları | EG-1…EG-6 (Bölüm 7) | 12 |
+| Error Guessing | Sayı normalleştirme, uydurma bilgi, eş zamanlılık, işlem hatası, dış servis, devir kalıpları, araç çağrısının metne kaçması, aday seçimiyle soru, göreli tarih | EG-1…EG-9 (Bölüm 7) | 21 |
 
 Kalan testler use case senaryosu, performans, güvenlik, kullanılabilirlik ve ölçüm testleridir (STP Bölüm 4).
 
@@ -71,7 +71,7 @@ Her sınıf için geçerli (G) ve geçersiz (GZ) eşdeğer sınıflar ve her sı
 | | | G2 uç uca | 10:00-12:00 + 12:00-14:00 | Geçerli, ayrı kalır | TC-U-45 |
 | | | GZ1 aynı günde çakışan | 10:00-12:00 + 11:30-14:00 | Geçersiz | TC-U-44 |
 | | | GZ2 liste dışı saat | 07:30, 21:30, :15 | Geçersiz | TC-U-47 |
-| EP-8 | Arama şartları (FR-05) | G1 hepsine uyan ilan var | Merkez, 3+1, kiralık, ≤ 20.000 | ≤ 3 aktif ilan | TC-U-53 |
+| EP-8 | Arama şartları (FR-05) | G1 hepsine uyan ilan var | Merkez, 3+1, kiralık, ≤ 20.000 | ≤ 3 aktif ilan | TC-U-53; semt hâl ekiyle ('Çünürdeki'): TC-U-101 (v1.1, BUG-07) |
 | | | GZ1 uyan yok | ≤ 10.000 | Sebep söylenir (DT-3) | TC-U-55 |
 | EP-9 | Giriş kanalı (SRS 2.4, 6.2) | Ses / metin | Aynı içerik | Aynı cevap | TC-I-10, TC-I-17 |
 | EP-10 | Devir konusu (FR-11) | G büyük/küçük harf farkı | 'İndirim…', 'KREDİ…' | Devir nedeni bulunur | TC-U-88 |
@@ -83,7 +83,7 @@ Sınırın altı, sınır ve sınırın üstü değerleri seçilmiştir (iki yö
 
 | Tasarım | Kural | Sınır | Test değerleri ve beklenen | Test |
 |---|---|---|---|---|
-| BVA-1 | BR-02 a: aralık 10:00-12:00, 60 dk randevu | Başlangıç ∈ [10:00, 11:00] | 09:30 ret · 10:00 kabul · 11:00 kabul · 11:30 ret | TC-U-04, U-01, U-02, U-03 |
+| BVA-1 | BR-02 a: aralık 10:00-12:00, 60 dk randevu | Başlangıç ∈ [10:00, 11:00] | 09:30 ret · 10:00 kabul · 11:00 kabul · 11:30 ret | TC-U-04, U-01, U-02, U-03; uç uca aralıkta 11:30 kabul (CR-01): TC-U-98 |
 | BVA-2 | BR-02 c: başlangıç − şimdi ≥ 2 sa | 2:00:00 | 1:59:59 ret · 2:00:00 kabul · 2:00:01 kabul | TC-U-09, U-08, U-10 |
 | BVA-3 | BR-02 d: başlangıç − şimdi ≤ 14 gün | 14 g 0 sa | 13 g 23:30 kabul · 14 g kabul · 14 g 0:30 ret | TC-U-13, U-11, U-12 |
 | BVA-4 | BR-01: mevcut randevu 10:00-11:00 | Uç noktalar | 09:00 kabul · 09:30 ret · 10:30 ret · 11:00 kabul | TC-U-14, U-15, U-16, U-17 |
@@ -240,9 +240,12 @@ Testler: G1 TC-U-74, G2 TC-S-03 ve TC-I-01, G3 TC-U-75 ve TC-S-03, G4 TC-U-32.
 
 | Tasarım | Tahmin edilen hata | Gerekçe | Test |
 |---|---|---|---|
-| EG-1 | Sözlü sayıların yanlış çevrilmesi ("üç bir" → 31, "iki buçuk" → 2,5, "ikide" → 02:00); eş sesli kelimeler ("altı", "yüz", "yüzde") | Türkçede sayılar yazıyla ve birleşik söylenir; R-19. Eş sesli kelimeler PR #3 code review'ında bulundu. | TC-U-76…U-79, TC-U-91 |
-| EG-2 | LLM'in veritabanında olmayan sayı söylemesi | NFR-06 sıfır hedefi; R-03 | TC-U-80, U-81, I-16 |
+| EG-1 | Sözlü sayıların yanlış çevrilmesi ("üç bir" → 31, "iki buçuk" → 2,5, "ikide" → 02:00); eş sesli kelimeler ("altı", "yüz", "yüzde") | Türkçede sayılar yazıyla ve birleşik söylenir; R-19. Eş sesli kelimeler PR #3 code review'ında bulundu. | TC-U-76…U-79, TC-U-91, TC-U-94 ("bina", "onu"; v1.1) |
+| EG-2 | LLM'in veritabanında olmayan sayı söylemesi | NFR-06 sıfır hedefi; R-03. v1.1: ayırıcılı sayılar bölünmemeli (BUG-01); meşru sayılar (görüşmede önceden söylenen, SS:00, telefon kuralı) engellenmemeli (BUG-06) | TC-U-80, U-81, I-16, U-95, U-104, U-105 |
 | EG-3 | Aynı saate eş zamanlı iki kayıt; aynı yeni müşterinin eş zamanlı iki kaydı | Kontrol ile kayıt arasında yarış durumu; R-04. İkinci yarış PR #2 code review'ında bulundu. | TC-I-02, TC-I-02b, TC-I-02c |
 | EG-4 | Taşıma sırasında hata ve yarım kayıt | Çok adımlı işlem; R-13 | TC-I-05 |
-| EG-5 | Dış servis hatası / zaman aşımı / geçersiz anahtar | İnternet servislerine bağımlılık; R-09 | TC-I-07, I-08, I-09, TC-N-07 |
+| EG-5 | Dış servis hatası / zaman aşımı / geçersiz anahtar | İnternet servislerine bağımlılık; R-09 | TC-I-07, I-08, I-09, I-22 (v1.1), TC-N-07 |
 | EG-6 | Devir anahtar kelimelerinin yanlış eşleşmesi ("bankaya yakın", ASCII "fiyatini") | PR #3 code review'ında bulundu | TC-U-89 |
+| EG-7 | Araç çağrısının metne kaçması: model aracı çağırmadan alan adını tek kelime döndürür ("asansör"); karşı durum: "tamam", "rica ederim" gibi normal kısa cevaplar alan adı sayılmamalı | v1.0 NFR-06 ölçümünde bulundu (BUG-02); karşı durum PR #9 incelemesinde | TC-U-96, U-106 |
+| EG-8 | Okunan aday ilanın numarası ve soru aynı cümlede ("1025'in fiyatı ne kadar?") | v1.0 NFR-02 turlarında bulundu (BUG-04) | TC-U-97 |
+| EG-9 | Göreli tarih ifadesinin yanlış güne çevrilmesi ("Pazartesi" → yarın) | v1.0 sesli sistem testinde bulundu (BUG-09) | TC-U-103 |

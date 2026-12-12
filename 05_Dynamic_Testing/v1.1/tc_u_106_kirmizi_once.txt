@@ -1,0 +1,7 @@
+# TC-U-106 (PR #9 incelemesi, BUG-02 düzeltmesinin gerilemesi), düzeltme ÖNCESİ (kod 16f0ccf). Beklenen: kırmızı.
+=========================== short test summary info ============================
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_106_kisa_normal_cevap_alan_adi_sanilmaz[te\u015fekk\xfcrler-tamam]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_106_kisa_normal_cevap_alan_adi_sanilmaz[sa\u011f olun-rica ederim]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_106_kisa_normal_cevap_alan_adi_sanilmaz[merhaba-merhaba]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_106_kisa_normal_cevap_alan_adi_sanilmaz[1024 numaral\u0131 ilan\u0131 d\xfc\u015f\xfcnece\u011fim-anlad\u0131m]
+================= 4 failed, 113 deselected, 1 warning in 1.04s =================
