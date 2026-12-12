@@ -10,7 +10,6 @@ from sqlalchemy.orm import Session
 
 from ..adapters import b64, wav_suresi
 from ..adapters.stt import STTHatasi
-from ..chat import templates_tr as T
 from ..chat.conversation import Asistan, TurSonucu
 from ..clock import Clock
 from ..domain.validation import SES_MAX_SN, GirdiHatasi, metin_dogrula, ses_dogrula
@@ -80,7 +79,7 @@ def ses_turu(gorusme_id: str, ses: UploadFile = File(...), a: Asistan = Depends(
         tanima = a.adapters.stt.tani(veri)
     except STTHatasi as e:  # NFR-07
         log.warning("STT hatası: %s", e)
-        return _json(gorusme_id, TurSonucu(cevap=T.TEKNIK_SORUN, durum=a.getir(gorusme_id).durum))
+        return _json(gorusme_id, a.teknik_sorun_turu(gorusme_id))
     stt_ms = (time.perf_counter() - baslangic) * 1000
     s = a.tur(gorusme_id, tanima.metin, guven=tanima.guven)
     s.taninan = tanima.metin

@@ -43,6 +43,10 @@ ONAY_KALIPLARI = re.compile(r"\b(sorun|problem|mahzur)(u)? (yok|değil|degil)\b|
 DEGIL_MI = re.compile(r"\b(değil|degil) m[ıi]\b")
 EVET = re.compile(r"\b(evet|doğru|dogru|aynen|onaylıyorum|onayliyorum|tamam|olur|uygun|he)\b")
 SORU = re.compile(r"\b(m[ıiuü]|m[ıiuü]s[ıiuü]n[ıiuü]z)\b|\?")
+# Aday ilan seçilirken cümlede ayrıca bir soru olup olmadığı ("1025'in fiyatı ne kadar?", "1026'da otopark var mı")
+ILAN_SORUSU = re.compile(r"\?|\b(ne|neler|nedir|kaç|nasıl|nerede|nereye|hangi|var m[ıi]|yok mu)\b")
+# Model araç çağırmadan yalnızca bir alan adı döndürdüğünde ("asansör", "balkon"): cümle değil, küçük harfli 1-2 kelime
+ALAN_ADI_CEVABI = re.compile(r"[a-zçğıöşü_]+(?: [a-zçğıöşü_]+)?")
 
 SISTEM = """Sen {ofis} emlak ofisinin Türkçe sesli asistanısın. Görevin: müşterinin ilgilendiği ilanı anlamak,
 ilan sorularını cevaplamak ve gösterim randevusu almasına yardım etmek.
@@ -147,6 +151,13 @@ class Asistan:
         self.session.commit()
         return self._sonuc(g, cevap, kartlar)
 
+    def teknik_sorun_turu(self, gorusme_id: str) -> TurSonucu:
+        """STT servisi çalışmadığında (NFR-07, BUG-05): özür mesajı transkripte yazılır ve seslendirilir."""
+        g = self.getir(gorusme_id)
+        self._tur_yaz(g, "asistan", T.TEKNIK_SORUN)
+        self.session.commit()
+        return self._sonuc(g, T.TEKNIK_SORUN)
+
     def basarisiz_tur(self, gorusme_id: str) -> TurSonucu:
         """Ses API'si kısa/uzun/boş kaydı reddettiğinde (Y-15) tur başarısız sayılır."""
         return self.tur(gorusme_id, "", guven=0.0)
@@ -172,7 +183,12 @@ class Asistan:
         if (neden := devir_nedeni(normal)) or (devir_onerisi_vardi and evet_mi(normal)):
             return ISLEYICILER["devret"](b, neden or "insanla görüşme isteği").son_cevap, []
         if (len(durum.get("aday_ilanlar") or []) >= 1) and (secim := self._aday_secimi(b, normal)):
-            return secim.son_cevap, secim.kartlar
+            secildi = secim.veri.get("ilan_no") is not None and secim.veri.get("ilan_no") == durum.get("onayli_ilan")
+            if not (secildi and ILAN_SORUSU.search(tr_kucuk(normal))):
+                return secim.son_cevap, secim.kartlar
+            # BUG-04: "1025 numaralı ilanın fiyatı ne kadar?" ilanı seçer, soru da aynı turda cevaplanır
+            cevap, kartlar = self._llm_turu(b, normal)
+            return cevap, secim.kartlar + kartlar
         return self._llm_turu(b, normal)
 
     # ------------------------------------------------------------------ deterministik adımlar
@@ -324,6 +340,10 @@ class Asistan:
             return AracSonucu({"hata": "parametreler geçersiz"})
 
     def _serbest_cevap(self, b: Baglam, metin: str, sonuclar: list[AracSonucu], normal: str) -> str:
+        if not sonuclar and ALAN_ADI_CEVABI.fullmatch(metin.strip()):
+            # BUG-02: araç çağrısı metne kaçmış; alan ilanda varsa değeri, yoksa "bu bilgi ilanda yok" söylenir
+            log.warning("ARAC_YERINE_METIN gorusme=%s cevap=%r", b.gorusme.id, metin)
+            return ISLEYICILER["ilan_bilgisi"](b, alanlar=[metin.strip().replace(" ", "_")]).son_cevap
         ilanlar = [self.session.get(Ilan, no) for no in
                    [b.durum.get("onayli_ilan"), *(b.durum.get("aday_ilanlar") or [])] if no]
         izinli = izinli_degerler([s.veri for s in sonuclar], [ilan_dict(i) for i in ilanlar if i], normal)
