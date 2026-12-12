@@ -1,0 +1,15 @@
+digraph ST1 {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fillcolor="#e6eef5", color="#0b3d63", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#174e7a"];
+  start [shape=point, width=0.15, fillcolor="#0b3d63"];
+  Aktif; Iptal [label="İptal"]; Tasindi [label="Taşındı"]; Tamamlandi [label="Tamamlandı"];
+  start -> Aktif [label="randevu oluştur\n[DT-1 K1]"];
+  Aktif -> Iptal [label="G1: iptal\n[BR-03 sağlanır]"];
+  Aktif -> Tasindi [label="G2: taşı [DT-2 K1/K7]\n/ yeni Aktif randevu"];
+  Aktif -> Tamamlandi [label="G3: şimdi ≥ başlangıç + 60 dk"];
+  Aktif -> Aktif [label="G7: iptal/taşı\n[BR-03 sağlanmaz] / ret"];
+  node [shape=note, fillcolor="#fff8e6", color="#e3a008", fontsize=9];
+  son [label="İptal, Taşındı, Tamamlandı son durumdur.\nG4-G6: bu durumlarda iptal/taşı reddedilir."];
+  Tamamlandi -> son [style=dashed, arrowhead=none, color="#999999"];
+}

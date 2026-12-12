@@ -1,0 +1,229 @@
+{
+  "_aciklama": "NFR-08 tanıma seti (TC-N-08). Her cümle iki konuşmacı (K1, K2) tarafından sessiz ortamda okunur; dosya adı K<konuşmacı>_<id>.wav. Ölçülen: beklenen önemli bilgilerin normalleştirilmiş STT çıktısında doğru çıkma oranı.",
+  "cumleler": [
+    {
+      "id": "S01",
+      "metin": "1024 numaralı ilan için aradım.",
+      "beklenen": {
+        "ilan_no": "1024"
+      }
+    },
+    {
+      "id": "S02",
+      "metin": "Bin yirmi beş numaralı daireyle ilgileniyorum.",
+      "beklenen": {
+        "ilan_no": "1025"
+      }
+    },
+    {
+      "id": "S03",
+      "metin": "İlan numarası iki bin elli bir, arsa için arıyorum.",
+      "beklenen": {
+        "ilan_no": "2051"
+      }
+    },
+    {
+      "id": "S04",
+      "metin": "Bin otuz numaralı ilanı görmek istiyorum.",
+      "beklenen": {
+        "ilan_no": "1030"
+      }
+    },
+    {
+      "id": "S05",
+      "metin": "Bin doksan numara hâlâ kiralık mı?",
+      "beklenen": {
+        "ilan_no": "1090"
+      }
+    },
+    {
+      "id": "S06",
+      "metin": "İki bin elli dört numaralı arsanın yerini merak ediyorum.",
+      "beklenen": {
+        "ilan_no": "2054"
+      }
+    },
+    {
+      "id": "S07",
+      "metin": "Merkez'de üç artı bir kiralık daire arıyorum.",
+      "beklenen": {
+        "semt": "Merkez",
+        "oda": "3+1"
+      }
+    },
+    {
+      "id": "S08",
+      "metin": "Çünür tarafında satılık bir ev bakıyorum.",
+      "beklenen": {
+        "semt": "Çünür"
+      }
+    },
+    {
+      "id": "S09",
+      "metin": "Gazi Kemal'de arsa var mı?",
+      "beklenen": {
+        "semt": "Gazi Kemal"
+      }
+    },
+    {
+      "id": "S10",
+      "metin": "Modernevler'de iki artı bir olsun.",
+      "beklenen": {
+        "semt": "Modernevler",
+        "oda": "2+1"
+      }
+    },
+    {
+      "id": "S11",
+      "metin": "Bahçelievler'de dört artı bir daire lazım.",
+      "beklenen": {
+        "semt": "Bahçelievler",
+        "oda": "4+1"
+      }
+    },
+    {
+      "id": "S12",
+      "metin": "Bütçem en fazla yirmi bin lira.",
+      "beklenen": {
+        "fiyat": 20000
+      }
+    },
+    {
+      "id": "S13",
+      "metin": "On sekiz bin liralık daireye bakıyorum.",
+      "beklenen": {
+        "fiyat": 18000
+      }
+    },
+    {
+      "id": "S14",
+      "metin": "Üç milyon iki yüz bine satılık olanı soruyorum.",
+      "beklenen": {
+        "fiyat": 3200000
+      }
+    },
+    {
+      "id": "S15",
+      "metin": "Kirası on beş bin beş yüzü geçmesin.",
+      "beklenen": {
+        "fiyat": 15500
+      }
+    },
+    {
+      "id": "S16",
+      "metin": "İki milyon yedi yüz elli bin lira fazla gibi.",
+      "beklenen": {
+        "fiyat": 2750000
+      }
+    },
+    {
+      "id": "S17",
+      "metin": "Telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.",
+      "beklenen": {
+        "telefon": "05550000001"
+      }
+    },
+    {
+      "id": "S18",
+      "metin": "Numaram 0555 000 00 02.",
+      "beklenen": {
+        "telefon": "05550000002"
+      }
+    },
+    {
+      "id": "S19",
+      "metin": "Sıfır beş yüz otuz iki, yüz on bir, on bir, on bir.",
+      "beklenen": {
+        "telefon": "05321111111"
+      }
+    },
+    {
+      "id": "S20",
+      "metin": "Beni sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, on iki numarasından arayın.",
+      "beklenen": {
+        "telefon": "05550000012"
+      }
+    },
+    {
+      "id": "S21",
+      "metin": "Telefon numaram sıfır beş yüz elli beş dokuz dokuz dokuz sekiz sekiz yedi yedi.",
+      "beklenen": {
+        "telefon": "05559998877"
+      }
+    },
+    {
+      "id": "S22",
+      "metin": "Yarın saat ikide uygun.",
+      "beklenen": {
+        "gun": "yarın",
+        "saat": "14:00"
+      }
+    },
+    {
+      "id": "S23",
+      "metin": "Cuma günü on bir buçukta gelebilirim.",
+      "beklenen": {
+        "gun": "cuma",
+        "saat": "11:30"
+      }
+    },
+    {
+      "id": "S24",
+      "metin": "Cumartesi sabah onda olur mu?",
+      "beklenen": {
+        "gun": "cumartesi",
+        "saat": "10:00"
+      }
+    },
+    {
+      "id": "S25",
+      "metin": "Pazartesi öğleden sonra dörtte.",
+      "beklenen": {
+        "gun": "pazartesi",
+        "saat": "16:00"
+      }
+    },
+    {
+      "id": "S26",
+      "metin": "Çarşamba on beş otuzda.",
+      "beklenen": {
+        "gun": "çarşamba",
+        "saat": "15:30"
+      }
+    },
+    {
+      "id": "S27",
+      "metin": "1024 için yarın saat üçte randevu istiyorum.",
+      "beklenen": {
+        "ilan_no": "1024",
+        "gun": "yarın",
+        "saat": "15:00"
+      }
+    },
+    {
+      "id": "S28",
+      "metin": "Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır üç.",
+      "beklenen": {
+        "telefon": "05550000003"
+      }
+    },
+    {
+      "id": "S29",
+      "metin": "Merkez'de üç artı bir, en fazla on yedi bin beş yüz.",
+      "beklenen": {
+        "semt": "Merkez",
+        "oda": "3+1",
+        "fiyat": 17500
+      }
+    },
+    {
+      "id": "S30",
+      "metin": "Perşembe saat dokuzda 1026'yı görmek istiyorum.",
+      "beklenen": {
+        "gun": "perşembe",
+        "saat": "09:00",
+        "ilan_no": "1026"
+      }
+    }
+  ]
+}

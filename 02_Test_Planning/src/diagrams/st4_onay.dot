@@ -1,0 +1,10 @@
+digraph ST4 {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fillcolor="#e6eef5", color="#0b3d63", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#174e7a"];
+  B [label="Bilgi\nbekleniyor"]; O [label="Onay\nbekleniyor"]; K [label="Kaydedildi"];
+  B -> O [label="G1: ad/telefon/saat alındı, geçerli\n/ rakam rakam tekrar"];
+  B -> B [label="G4: geçersiz bilgi\n/ neden + yeniden iste"];
+  O -> K [label="G2: 'evet'\n/ kurallar yeniden kontrol, kaydet"];
+  O -> B [label="G3: 'hayır'\n/ kaydetme, yeniden iste"];
+}

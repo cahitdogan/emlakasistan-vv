@@ -245,7 +245,7 @@ SRS 2.4 teknoloji seçimini geliştirici ekibe bırakıyor ve üç şart koyuyor
 
 | Katman | Seçim | Gerekçe |
 |---|---|---|
-| Sunucu | Python 3.12, FastAPI | Hızlı geliştirme; pytest, coverage.py, Ruff ve Radon ile doğal uyum |
+| Sunucu | Python 3.13, FastAPI | Hızlı geliştirme; pytest, coverage.py, Ruff ve Radon ile doğal uyum |
 | Veritabanı | SQLite (SQLAlchemy) | Kurulum gerektirmez, dosyada kalıcıdır, CI'da sıfır maliyet. Çakışma kuralı veritabanı kısıtıyla korunur (4.4). SQLAlchemy sayesinde gerekirse PostgreSQL'e geçilebilir. |
 | Arayüz | Sunucu tarafı şablonlar (Jinja2) ve sade JavaScript | Derleme adımı yok; kapsam ölçümü Python koduna odaklanır |
 | İş kuralları | Saf Python `domain` modülü | BR-01…BR-06 ve Y kararları LLM'den bağımsız; birim testleriyle doğrudan sınanır |

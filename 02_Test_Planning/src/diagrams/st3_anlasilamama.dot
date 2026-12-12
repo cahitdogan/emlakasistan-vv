@@ -1,0 +1,10 @@
+digraph ST3 {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fillcolor="#e6eef5", color="#0b3d63", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#174e7a"];
+  S0 [label="S0\nsayaç = 0"]; S1 [label="S1\nsayaç = 1"]; S2 [label="S2\ndevir önerildi"];
+  S0 -> S0 [label="başarılı tur"];
+  S0 -> S1 [label="G1: başarısız tur\n/ tekrar iste"];
+  S1 -> S2 [label="G2: başarısız tur\n/ devir öner"];
+  S1 -> S0 [label="G3: başarılı tur\n/ sayaç sıfırlanır"];
+}

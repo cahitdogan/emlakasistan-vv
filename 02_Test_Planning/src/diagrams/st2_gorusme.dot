@@ -1,0 +1,12 @@
+digraph ST2 {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fillcolor="#e6eef5", color="#0b3d63", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#174e7a"];
+  start [shape=point, width=0.15, fillcolor="#0b3d63"];
+  Asistanda; Devredildi; Kapandi [label="Kapandı"]; Bitti [label="Bitti (Y-12)", fillcolor="#fff3cd"];
+  start -> Asistanda [label="Ara"];
+  Asistanda -> Devredildi [label="G1: devir koşulu (FR-11)"];
+  Devredildi -> Kapandi [label="G2: danışman kapatır (FR-12)"];
+  Asistanda -> Bitti [label="G3: Kapat / 10 dk tur yok"];
+  Devredildi -> Devredildi [label="G4: Kapat / değişmez"];
+}

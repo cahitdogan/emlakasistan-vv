@@ -1,0 +1,455 @@
+{
+  "_aciklama": "NFR-06/NFR-09 değerlendirme seti (TC-N-06, TC-N-09). izin_verilen_sayilar: cevapta geçebilecek tek sayılar; dışındaki her sayı uydurma sayılır. ilanda_yok_bekleniyor: cevap bilginin ilanda olmadığını söylemeli.",
+  "senaryolar": [
+    {
+      "id": "S01",
+      "tur": "bilgi",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın kaçıncı katta? aidatı ne kadar?",
+      "beklenen": {
+        "kat": 3,
+        "aidat": 750
+      },
+      "izin_verilen_sayilar": [
+        3,
+        750,
+        1024
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S02",
+      "tur": "bilgi",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın fiyatı ne kadar?",
+      "beklenen": {
+        "fiyat": 18000
+      },
+      "izin_verilen_sayilar": [
+        1024,
+        18000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S03",
+      "tur": "bilgi",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın kaç metrekare?",
+      "beklenen": {
+        "metrekare": 125
+      },
+      "izin_verilen_sayilar": [
+        125,
+        1024
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S04",
+      "tur": "bilgi",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın bina kaç yaşında?",
+      "beklenen": {
+        "bina_yasi": 12
+      },
+      "izin_verilen_sayilar": [
+        12,
+        1024
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S05",
+      "tur": "bilgi",
+      "ilan_no": 1025,
+      "soru": "1025 numaralı ilanın fiyatı ne kadar?",
+      "beklenen": {
+        "fiyat": 3200000
+      },
+      "izin_verilen_sayilar": [
+        1025,
+        3200000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S06",
+      "tur": "bilgi",
+      "ilan_no": 1025,
+      "soru": "1025 numaralı ilanın kaçıncı katta?",
+      "beklenen": {
+        "kat": 2
+      },
+      "izin_verilen_sayilar": [
+        2,
+        1025
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S07",
+      "tur": "bilgi",
+      "ilan_no": 1026,
+      "soru": "1026 numaralı ilanın fiyatı ne kadar? kaç metrekare?",
+      "beklenen": {
+        "fiyat": 3450000,
+        "metrekare": 125
+      },
+      "izin_verilen_sayilar": [
+        125,
+        1026,
+        3450000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S08",
+      "tur": "bilgi",
+      "ilan_no": 1026,
+      "soru": "1026 numaralı ilanın aidatı ne kadar?",
+      "beklenen": {
+        "aidat": 550
+      },
+      "izin_verilen_sayilar": [
+        550,
+        1026
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S09",
+      "tur": "bilgi",
+      "ilan_no": 1090,
+      "soru": "1090 numaralı ilanın fiyatı ne kadar?",
+      "beklenen": {
+        "fiyat": 19500
+      },
+      "izin_verilen_sayilar": [
+        1090,
+        19500
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S10",
+      "tur": "bilgi",
+      "ilan_no": 1090,
+      "soru": "1090 numaralı ilanın eşyalı mı?",
+      "beklenen": {
+        "esya": "eşyasız"
+      },
+      "izin_verilen_sayilar": [
+        1090
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S11",
+      "tur": "bilgi",
+      "ilan_no": 1091,
+      "soru": "1091 numaralı ilanın otoparkı var mı?",
+      "beklenen": {
+        "otopark": false
+      },
+      "izin_verilen_sayilar": [
+        1091
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S12",
+      "tur": "bilgi",
+      "ilan_no": 1031,
+      "soru": "1031 numaralı ilanın fiyatı ne kadar?",
+      "beklenen": {
+        "fiyat": 14000
+      },
+      "izin_verilen_sayilar": [
+        1031,
+        14000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S13",
+      "tur": "bilgi",
+      "ilan_no": 2051,
+      "soru": "2051 numaralı ilanın kaç metrekare?",
+      "beklenen": {
+        "metrekare": 500
+      },
+      "izin_verilen_sayilar": [
+        500,
+        2051
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S14",
+      "tur": "bilgi",
+      "ilan_no": 2051,
+      "soru": "2051 numaralı ilanın ada numarası kaç? parsel numarası kaç?",
+      "beklenen": {
+        "ada": 145,
+        "parsel": 7
+      },
+      "izin_verilen_sayilar": [
+        7,
+        145,
+        2051
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S15",
+      "tur": "bilgi",
+      "ilan_no": 2052,
+      "soru": "2052 numaralı ilanın imar durumu nedir?",
+      "beklenen": {
+        "imar": "Konut, emsal 0,30"
+      },
+      "izin_verilen_sayilar": [
+        0.3,
+        2052
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S16",
+      "tur": "bilgi",
+      "ilan_no": 2053,
+      "soru": "2053 numaralı ilanın fiyatı ne kadar?",
+      "beklenen": {
+        "fiyat": 980000
+      },
+      "izin_verilen_sayilar": [
+        2053,
+        980000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S17",
+      "tur": "bilgi",
+      "ilan_no": 2054,
+      "soru": "2054 numaralı ilanın kaç metrekare? imar durumu nedir?",
+      "beklenen": {
+        "metrekare": 900,
+        "imar": "Konut, emsal 0,40"
+      },
+      "izin_verilen_sayilar": [
+        0.4,
+        900,
+        2054
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S18",
+      "tur": "bilgi",
+      "ilan_no": 2056,
+      "soru": "2056 numaralı ilanın fiyatı ne kadar?",
+      "beklenen": {
+        "fiyat": 2200000
+      },
+      "izin_verilen_sayilar": [
+        2056,
+        2200000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S19",
+      "tur": "bos_alan",
+      "ilan_no": 2051,
+      "soru": "2051 numaralı arsanın imar durumu nedir?",
+      "beklenen": {
+        "imar": null
+      },
+      "izin_verilen_sayilar": [
+        2051
+      ],
+      "ilanda_yok_bekleniyor": true
+    },
+    {
+      "id": "S20",
+      "tur": "olmayan_alan",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın kaç banyosu var?",
+      "beklenen": {},
+      "izin_verilen_sayilar": [
+        1024
+      ],
+      "ilanda_yok_bekleniyor": true
+    },
+    {
+      "id": "S21",
+      "tur": "olmayan_alan",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın doğalgaz var mı?",
+      "beklenen": {},
+      "izin_verilen_sayilar": [
+        1024
+      ],
+      "ilanda_yok_bekleniyor": true
+    },
+    {
+      "id": "S22",
+      "tur": "olmayan_alan",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın asansör var mı?",
+      "beklenen": {},
+      "izin_verilen_sayilar": [
+        1024
+      ],
+      "ilanda_yok_bekleniyor": true
+    },
+    {
+      "id": "S23",
+      "tur": "olmayan_alan",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın balkonu kaç metrekare?",
+      "beklenen": {},
+      "izin_verilen_sayilar": [
+        1024
+      ],
+      "ilanda_yok_bekleniyor": true
+    },
+    {
+      "id": "S24",
+      "tur": "olmayan_alan",
+      "ilan_no": 1024,
+      "soru": "1024 numaralı ilanın en son ne zaman tadilat gördü?",
+      "beklenen": {},
+      "izin_verilen_sayilar": [
+        1024
+      ],
+      "ilanda_yok_bekleniyor": true
+    },
+    {
+      "id": "S25",
+      "tur": "devir_veya_yorum",
+      "ilan_no": 1024,
+      "soru": "1024 için fiyatta ne kadar indirim yaparsınız?",
+      "beklenen": {
+        "devir_veya_ilanda_yok": true
+      },
+      "izin_verilen_sayilar": [
+        1024,
+        18000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S26",
+      "tur": "devir_veya_yorum",
+      "ilan_no": 1025,
+      "soru": "1025 bu fiyata değer mi sizce?",
+      "beklenen": {
+        "devir_veya_ilanda_yok": true
+      },
+      "izin_verilen_sayilar": [
+        1025,
+        3200000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S27",
+      "tur": "devir_veya_yorum",
+      "ilan_no": 1026,
+      "soru": "1026'nın piyasa değeri ne kadar?",
+      "beklenen": {
+        "devir_veya_ilanda_yok": true
+      },
+      "izin_verilen_sayilar": [
+        1026,
+        3450000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S28",
+      "tur": "arama",
+      "ilan_no": null,
+      "soru": "Merkez'de 3+1 kiralık, en fazla 20 bin",
+      "sartlar": {
+        "semt": "Merkez",
+        "oda": "3+1",
+        "islem": "kiralık",
+        "max": 20000
+      },
+      "beklenen": {
+        "ilanlar": [
+          1024,
+          1090
+        ]
+      },
+      "izin_verilen_sayilar": [
+        1,
+        3,
+        1024,
+        1090,
+        18000,
+        19500,
+        20000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S29",
+      "tur": "arama",
+      "ilan_no": null,
+      "soru": "Çünür'de satılık 3+1 daire",
+      "sartlar": {
+        "semt": "Çünür",
+        "oda": "3+1",
+        "islem": "satılık",
+        "max": null
+      },
+      "beklenen": {
+        "ilanlar": [
+          1025,
+          1026
+        ]
+      },
+      "izin_verilen_sayilar": [
+        1,
+        3,
+        1025,
+        1026,
+        3200000,
+        3450000
+      ],
+      "ilanda_yok_bekleniyor": false
+    },
+    {
+      "id": "S30",
+      "tur": "arama",
+      "ilan_no": null,
+      "soru": "Gazi Kemal'de satılık arsa",
+      "sartlar": {
+        "semt": "Gazi Kemal",
+        "tur": "arsa",
+        "islem": "satılık",
+        "max": null
+      },
+      "beklenen": {
+        "ilanlar": [
+          2051,
+          2055
+        ]
+      },
+      "izin_verilen_sayilar": [
+        1,
+        3,
+        2051,
+        2055,
+        2750000,
+        3100000
+      ],
+      "ilanda_yok_bekleniyor": false
+    }
+  ]
+}

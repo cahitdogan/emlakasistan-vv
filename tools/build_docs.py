@@ -8,12 +8,16 @@ Kullanım:
 Akış: diagrams/*.dot -> SVG (Graphviz), *.md -> HTML (python-markdown) -> PDF (Chrome headless).
 Her klasörün kaynakları <klasör>/src altında, PDF'leri klasörün kendisindedir.
 """
+import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 import markdown
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import doc_tables  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 # Her NN_Klasör/src altındaki Markdown kaynakları NN_Klasör/ altına PDF olarak üretilir.
@@ -35,8 +39,13 @@ def build_diagrams(src: Path) -> None:
             print(f"  diagram: {svg.relative_to(ROOT)}")
 
 
+def expand(text: str) -> str:
+    """{{AD}} yer tutucularını doc_tables içindeki aynı adlı fonksiyonun çıktısıyla değiştirir."""
+    return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: getattr(doc_tables, m.group(1))(), text)
+
+
 def build_pdf(md_file: Path, out: Path) -> Path:
-    text = md_file.read_text(encoding="utf-8")
+    text = expand(md_file.read_text(encoding="utf-8"))
     body = markdown.markdown(
         text,
         extensions=["tables", "fenced_code", "toc", "attr_list", "md_in_html", "sane_lists"],
