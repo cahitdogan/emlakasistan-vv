@@ -1,0 +1,44 @@
+NFR-02 ölçümünde yapılan 20 sesli turun dökümü (Piper ile üretilmiş müşteri sesi -> /api/gorusme/{id}/ses)
+
+== görüşme 1dfc666d-0d26-4b16-a67e-2f6b24dbf7e6
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Merhaba, 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet, o ilan.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Kaçıncı katta?
+ASİSTAN: 1024 numaralı ilan 3. katta.
+MÜŞTERİ (STT): Aidatı ne kadar?
+ASİSTAN: 1024 numaralı ilan aidatı 750 TL.
+MÜŞTERİ (STT): Bina kaç yaşında?
+ASİSTAN: 1000 numaralı bir ilan bulamadım. Numarayı tekrar söyler misiniz ya da ilanı tarif edebilir misiniz?
+MÜŞTERİ (STT): Yarın için randevu almak istiyorum.
+ASİSTAN: O gün boş saat yok. Uygun saatler: 14 Aralık Pazartesi 09:00, 09:30 ve 10:00; hangisi size uygun? Randevu için adınızı ve telefonunuzu alacağım; bu bilgiler yalnızca randevunuz için kullanılır, aydınlatma metni ekranda.
+MÜŞTERİ (STT): Yarın saat 14'te olur mu?
+ASİSTAN: yarın 14:00 uygun değil: Danışman bu saatte müsait değil; randevu danışmanın müsait aralığına sığmıyor. O gün boş saat yok. Uygun saatler: 14 Aralık Pazartesi 09:00, 09:30 ve 10:00; hangisi size uygun?
+MÜŞTERİ (STT): Merkezde 3-1 kiralık daire arıyorum.
+ASİSTAN: Uyan ilanlar: 1024 numara, Merkez, 3+1, 18.000 TL; 1090 numara, Merkez, 3+1, 19.500 TL; 1091 numara, Merkez, 3+1, 21.000 TL. Hangisiyle ilgileniyorsunuz?
+MÜŞTERİ (STT): En fazla 20.000 lira olsun.
+ASİSTAN: Uyan ilanlar: 1024 numara, Merkez, 3+1, 18.000 TL; 1090 numara, Merkez, 3+1, 19.500 TL. Hangisiyle ilgileniyorsunuz?
+MÜŞTERİ (STT): 1090 numaralı ilan nasıl?
+ASİSTAN: Tamam, 1090 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Evet, 1090.
+ASİSTAN: Tamam, 1090 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Eşyalı mı?
+ASİSTAN: 1090 numaralı ilan eşyasız.
+MÜŞTERİ (STT): Otoparkı var mı?
+ASİSTAN: 1090 numaralı ilan otoparkı yok.
+MÜŞTERİ (STT): Kaç metrekare.
+ASİSTAN: 1090 numaralı ilan 125 metrekare.
+MÜŞTERİ (STT): Cuma günü uygun saatler neler?
+ASİSTAN: Uygun saatler: 18 Aralık Cuma 09:00, 09:30 ve 10:00; hangisi size uygun?
+MÜŞTERİ (STT): Çünürdeki 3-1 daireler hangileri?
+ASİSTAN: Uyan ilanlar: 1025 numara, Çünür, 3+1, 3.200.000 TL; 1026 numara, Çünür, 3+1, 3.450.000 TL. Hangisiyle ilgileniyorsunuz?
+MÜŞTERİ (STT): 1025 numaralı ilanın fiyatı ne kadar?
+ASİSTAN: Tamam, 1025 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): İki bin elli bir numaralı arsa için aradım.
+ASİSTAN: 2051 numaralı ilan, Gazi Kemal'de 2.750.000 TL satılık 500 metrekare arsa. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Ada parsel numarası kaç?
+ASİSTAN: 2051 numaralı ilan ada numarası 145, parsel numarası 7.
+MÜŞTERİ (STT): Teşekkür ederim. Şimdilik bu kadar.
+ASİSTAN: Rica ederim, başka bir şeyde yardımcı olursam söyleyin.
