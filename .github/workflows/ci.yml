@@ -30,7 +30,7 @@ jobs:
       - name: Bandit (orta ve yüksek önem derecesi işi başarısız yapar)
         run: bandit -r src -ll -f txt -o raporlar/bandit.txt || (cat raporlar/bandit.txt && exit 1)
       - name: Ruff (lint)
-        run: ruff check src tests --output-format=github
+        run: ruff check src tests degerlendirme --output-format=github
       - uses: actions/upload-artifact@v4
         if: always()
         with:

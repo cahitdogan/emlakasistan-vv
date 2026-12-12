@@ -7,7 +7,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman ID | EA-TD |
-| Sürüm | 1.0 |
+| Sürüm | 1.1 (4.3 kısaltma yöntemi koda göre güncellendi) |
 | Tarih | 12.12.2026 |
 | Hazırlayan | Geliştirici ve QA ekibi: Cahit DOĞAN, Cemil Can Öz |
 | Dayandığı belgeler | EmlakAsistan Project Vision v1.1, SRS v2, User Stories v1.0, Use Case Specifications v1.0, Requirements Review (işveren ekibi: A. S. Soylu, H. İ. Özdoğan) |
@@ -297,7 +297,7 @@ SRS 2.4 teknoloji seçimini geliştirici ekibe bırakıyor ve üç şart koyuyor
 1. **Kritik cümleler şablonla üretilir, LLM'e yazdırılmaz.** Randevu onayı (FR-08), sesli tekrar ve telefonun rakam rakam okunması (FR-14), boş saat önerileri (FR-07) ve ilan özeti (AC-01.1) sunucuda veritabanı değerleriyle şablondan kurulur. Bu cümlelerde uydurma bilgi oluşamaz.
 2. **LLM bilgiyi yalnızca araç sonucundan alır.** Sistem istemi, araç sonucunda olmayan hiçbir değeri söylememesini ister; boş alan için FR-06'daki cevap verilir.
 3. **Doğrulama katmanı (grounding check).** LLM cevabındaki sayılar (fiyat, m², kat, aidat, ada/parsel, tarih, saat) bu turdaki araç sonuçlarıyla karşılaştırılır. Araç sonucunda olmayan bir değer varsa cevap okunmaz; yerine "Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm" şablonu söylenir ve olay günlüğe yazılır. Bu katman deterministiktir ve birim testleriyle sınanır.
-4. **Kısalık.** `max_tokens` sınırı ve istem talimatı kullanılır. Cevap 3 cümleyi veya 40 kelimeyi geçerse LLM'den bir kez kısaltması istenir; yine uzunsa üçüncü cümle sonunda kesilir. Bir seferde en fazla 3 ilan okunur.
+4. **Kısalık.** `max_tokens` sınırı ve istem talimatı kullanılır. Cevap 3 cümleyi veya 40 kelimeyi geçerse cümle sınırında kesilir; ek LLM çağrısı yapılmaz (kota tasarrufu). Bir seferde en fazla 3 ilan okunur. *(v1.0 geliştirme sırasında güncellendi: ilk sürümde önce LLM'den kısaltma istenmesi planlanmıştı.)*
 
 **Sağlayıcı.** OpenAI uyumlu API kullanılır; sağlayıcı ortam değişkeniyle (`LLM_BASE_URL`, `LLM_MODEL`) değiştirilir:
 

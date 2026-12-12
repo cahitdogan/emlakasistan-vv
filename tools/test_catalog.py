@@ -280,7 +280,7 @@ tc("TC-U-73", ["FR-11"], [], "Hiç ilan konuşulmadıysa varsayılan danışmana
 tc("TC-U-74", ["FR-14"], [], "Telefon sesli tekrarda rakam rakam okunur", UNIT, "EP", P,
    "-", "05321111111", "onay_metni()", "'sıfır beş üç iki bir bir bir bir bir bir bir' içerir; ad, ilan no, tarih, saat da var", "ST-4", AUTO)
 tc("TC-U-75", ["FR-14"], ["AC-03.5"], "Sesli onay reddedilirse kayıt yapılmaz, bilgi yeniden istenir", UNIT, "State Transition", N,
-   "Diyalog 'onay bekleniyor' durumunda.", "Müşteri: 'hayır, yanlış'", "tur_isle()", "Randevu kaydı yok; durum 'telefon bekleniyor'", "ST-4 G3", AUTO)
+   "Diyalog 'onay bekleniyor' durumunda.", "Müşteri: 'hayır, yanlış'", "tur_isle()", "Randevu kaydı yok; aşama 'bilgi_bekleniyor'; telefon yeniden istenir", "ST-4 G3", AUTO)
 
 # ---------------------------------------------------------------- UNIT: Türkçe sayı normalleştirme (R-19)
 tc("TC-U-76", ["FR-14", "NFR-08"], [], "Sözlü telefon numarası rakama çevrilir", UNIT, "EP", P,
@@ -375,6 +375,32 @@ tc("TC-I-18", ["BR-05", "FR-05"], [], "İlan satıldı yapılınca aramadan çı
 tc("TC-I-19", ["FR-09", "NFR-03"], ["AC-05.4"], "Başka telefon numarasıyla randevu iptal edilemez, bilgi verilmez", INT, "EP", N,
    PRE_SEED + " Randevu 0532 111 11 11 numarasına kayıtlı.", "Söylenen numara 05550000009", "randevulari_bul ve iptal turları",
    "'Randevu bulunamadı'; randevu Aktif kalır; cevapta tarih, saat, ilan bilgisi yok", "DT-2 K2", AUTO)
+tc("TC-I-20", ["FR-09", "FR-10", "FR-14", "BR-03"], ["AC-05.2", "AC-05.3"], "Sohbetle iptal ve taşıma akışı (UC-03)", INT,
+   "Use Case", P, PRE_SEED + " Numaranın 1 sa 30 dk ve 1 gün sonrasına iki randevusu var.",
+   "05550000001; birinci randevu iptal, ikinci randevu G+2 10:00'a taşıma", "Telefon onayı, liste, iptal (BR-03 reddi), "
+   "taşıma ve saat uygunken iptal turları", "Telefon rakam rakam okunur; 2 randevu listelenir; BR-03 reddi ve randevu Aktif; "
+   "taşıma sonrası eski Taşındı, yeni saat söylenir; uygun saatte iptal edilir", "UC-03", AUTO)
+tc("TC-I-21", ["FR-12", "FR-13", "FR-16", "BR-06", "NFR-03"], ["AC-08.3", "AC-08.4"], "Panel sayfaları (HTML) uçtan uca",
+   INT, "Use Case", N, PRE_SEED + " D-1'in G 14:00 randevusu ve bir devri var.",
+   "Yanlış ve doğru parola; 16:00-13:00 aralığı; randevulu aralığı silme", "Giriş, randevu listesi, müsaitlik, devir "
+   "kapatma, yönetici sayfası, çıkış", "Giriş yapılmadan yönlendirme; yanlış parolada 401; hatalı aralıkta mesaj; "
+   "randevulu aralık silinmez ve saat gösterilir; devir Kapandı; danışmana yönetici sayfası 403; çıkış sonrası API 401",
+   "UC-05", AUTO)
+
+# ---------------------------------------------------------------- PR #2 code review sonrası eklenenler (Cemil Can Öz)
+tc("TC-I-02b", ["BR-01", "FR-08"], [], "Aynı yeni müşterinin iki farklı boş saate eş zamanlı isteği yanlışlıkla BR-01 almaz",
+   INT, "Error Guessing", P, PRE_SEED + " Telefon 05550001234 kayıtlı değil.", "G 10:00 ve G 14:00, aynı anda",
+   "İki iş parçacığı aynı anda randevu_olustur çağırır (5 tur)", "İki randevu da oluşur; tek müşteri kaydı",
+   "EG-3", AUTO)
+tc("TC-I-02c", ["FR-08"], [], "Müşteri kaydı yarışı tekrar denenerek çözülür", INT, "Error Guessing", P,
+   PRE_SEED + " Müşteri kayıtlı; ilk sorgu 'yok' döndürecek şekilde yarış taklit edilir.", "G 14:00",
+   "randevu_olustur çağrılır", "Randevu Aktif; tek müşteri kaydı", "EG-3", AUTO)
+tc("TC-I-12b", ["NFR-03"], [], "Panel oturumu 8 saat sonra geçersiz olur", INT, "BVA", N,
+   PRE_SEED + " D-1 girişli.", "Girişten 8 sa 00 dk ve 8 sa 01 dk sonra", "Randevu listesi istenir",
+   "8 sa: 200; 8 sa 01 dk: 401 ve oturum silinir", "BVA-16", AUTO)
+tc("TC-I-21b", ["NFR-03", "FR-13", "FR-12"], [], "Panel formlarında yetki hatası HTML hata sayfasıyla gösterilir", INT,
+   "EP", N, PRE_SEED + " D-1 girişli; D-2'nin aralığı ve devri var.", "D-2 adına aralık ekleme, silme, devir kapatma",
+   "Üç form POST edilir", "Üçü de 403 ve HTML 'yetkiniz yok'; veri değişmez", "EP-5", AUTO)
 
 # ---------------------------------------------------------------- SYSTEM: fonksiyonel uçtan uca
 SYS_PRE = "Uygulama v1.0 çalışıyor; `seed --uat` verisi yüklü; gerçek STT/LLM/TTS; Chrome; mikrofon izni verildi."
@@ -419,7 +445,7 @@ tc("TC-N-01", ["NFR-01"], [], "İlan sorgularında p95 ≤ 2 sn", NFR, "Performa
    "50 ilan, 200 randevu; sahte LLM/STT/TTS; tek makine; k6 v2.4.", "20 VU, 60 sn; numarayla getirme ve şartlı arama",
    "k6 run perf/ilan_sorgu.js", "http_req_duration p(95) < 2000 ms eşiği geçer; hata oranı < %1", "-", AUTO)
 tc("TC-N-02", ["NFR-02"], [], "Sesli cevap başlama süresi medyan ≤ 6 sn", NFR, "Performans", P,
-   "Gerçek Groq STT/LLM ve Piper; ölçüm tarihi ve modeller kaydedilir.", "20 farklı konuşma turu", "Sırayla 20 tur; günlükten STT/LLM/TTS süreleri",
+   "Gerçek Groq STT/LLM ve Piper; ölçüm tarihi ve modeller kaydedilir.", "20 farklı konuşma turu", "Sırayla 20 sesli tur; python -m degerlendirme.gecikme sunucu.log",
    "Medyan (susma sonu → ses başlangıcı) ≤ 6 sn; bileşen süreleri raporda", "-", MAN)
 tc("TC-N-03", ["NFR-03"], [], "Oturum ve parola güvenliği", NFR, "Güvenlik", N,
    "Uygulama çalışıyor.", "Giriş, çerez, veritabanı", "Çerez bayrakları ve parola sütunu incelenir; çıkıştan sonra eski çerezle istek",
@@ -431,16 +457,16 @@ tc("TC-N-05", ["NFR-05"], [], "Kullanılabilirlik: 4 görev, en az 3 katılımc�
    "Ekip dışı ≥ 3 katılımcı; görev formu; yardım verilmez.", "Görevler: randevu al, ilan sorusu sor, randevu iptal et, müsait aralık ekle",
    "Her katılımcı görevleri yapar; süre, tekrar, hata, yorum kaydedilir", "Müşteri görevlerinde ≥ %80 başarı ve ≤ 5 dk; aralık eklemede ≥ %80 ve < 1 dk", "-", MAN)
 tc("TC-N-06", ["NFR-06"], [], "30 senaryoda uydurma bilgi yok", NFR, "Ölçüm", P,
-   "Test_Data/nfr06_senaryolar.json; gerçek LLM; yazılı girdi.", "30 senaryo", "python -m eval.uydurma",
+   "Test_Data/nfr06_senaryolar.json; gerçek LLM; yazılı girdi.", "30 senaryo", "python -m degerlendirme.uydurma",
    "Uydurma bilgi sayısı 0; her cevap veritabanı değeriyle eşleşir", "-", AUTO)
 tc("TC-N-07", ["NFR-07"], [], "Çalışan sistemde dış servis kesintisi", NFR, "Error Guessing", N,
    "Uygulama çalışıyor; geçersiz LLM anahtarı / ağ kesik.", "Sesli tur", "Tur başlatılır",
    "Kibar hata mesajı; transkript kaybolmaz; sayfa çalışmaya devam eder; sunucu günlüğünde ayrıntı", "EG-5", MAN)
 tc("TC-N-08", ["NFR-08"], [], "Önemli bilgilerin ≥ %90 doğru tanınması", NFR, "Ölçüm", P,
-   "Test_Data/nfr08: 30 cümle × 2 konuşmacı; gerçek Groq Whisper.", "60 kayıt ve beklenen JSON", "python -m eval.tanima",
+   "Test_Data/nfr08: 30 cümle × 2 konuşmacı; gerçek Groq Whisper.", "60 kayıt ve beklenen JSON", "python -m degerlendirme.tanima",
    "Önemli bilgi doğruluğu ≥ %90; WER raporlanır", "-", AUTO)
 tc("TC-N-09", ["NFR-09"], [], "Cevapların ≥ %90'ı ≤ 40 kelime ve ≤ 3 cümle", NFR, "Ölçüm", P,
-   "TC-N-06 çıktıları.", "30 senaryonun cevapları", "python -m eval.kisalik", "Oran ≥ %90; bir seferde en fazla 3 ilan", "-", AUTO)
+   "TC-N-06 çıktıları.", "30 senaryonun cevapları", "python -m degerlendirme.uydurma (aynı çalıştırmanın kısalık sonucu)", "Oran ≥ %90; bir seferde en fazla 3 ilan", "-", AUTO)
 
 COLUMNS = ["Test ID", "Gereksinim ID", "Kabul kriteri", "Amaç", "Seviye", "Teknik", "Tür", "Ön koşul",
            "Test verisi", "Adımlar", "Beklenen sonuç", "Tasarım ref.", "Yürütme"]

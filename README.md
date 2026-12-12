@@ -26,7 +26,7 @@ EmlakAsistan, emlak ofisinin web sitesinde müşteriyle Türkçe sesli konuşan,
 | `Test_Design.pdf` | EP, BVA, karar tablosu ve durum geçişi tasarımları; kapsam ölçümü; error guessing |
 | `Technical_Decisions.pdf` | SRS v2'nin açık bıraktığı noktalar için 18 yorum (Y-01…Y-18), mimari, riskli kısımların düşük maliyetli çözümleri, SRS'ten bilinçli sapmalar |
 | `Risk_Analysis.xlsx` | 19 risk (olasılık × etki, önlem, sorumlu) ve gereksinimlerin risk tabanlı test önceliği |
-| `Test_Cases.xlsx` | 127 test case (87 unit, 19 integration, 12 system, 9 NFR), yürütme kaydı ve özet |
+| `Test_Cases.xlsx` | 133 test case (87 unit, 25 integration, 12 system, 9 NFR), yürütme kaydı ve özet |
 | `Traceability_Matrix.xlsx` | Gereksinim → AC → test, test → gereksinim, kabul kriteri → test (çift yönlü) |
 | `Test_Data/` | 50 ilanlık ortak veri, NFR-06/09 ve NFR-08 setleri, kullanılabilirlik formu |
 

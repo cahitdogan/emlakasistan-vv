@@ -7,7 +7,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman ID | EA-TDS |
-| Sürüm | 1.0 |
+| Sürüm | 1.1 (PR #2 code review sonrası eklenen testler) |
 | Tarih | 12.12.2026 |
 | Hazırlayan | Cahit DOĞAN, Cemil Can Öz (geliştirici ve QA ekibi) |
 | Dayandığı belgeler | SRS v2, User Stories v1.0, Use Case Specifications v1.0, Technical_Decisions v1.0 (Y-01…Y-18) |
@@ -27,12 +27,12 @@ Bu belge, ders yönergesinin 3.2 bölümünde istenen test tasarım tekniklerini
 
 | Teknik (yönerge 3.2) | Uygulandığı gereksinimler | Tasarım | Türetilen test sayısı |
 |---|---|---|---|
-| Equivalence Partitioning | NFR-04, BR-05, FR-03, FR-05, FR-07, FR-13, NFR-03 | EP-1…EP-9 (Bölüm 2) | 47 |
-| Boundary Value Analysis | BR-01, BR-02 a/c/d, BR-03, BR-04, NFR-04, FR-13, FR-15, SRS 5.1 | BVA-1…BVA-15 (Bölüm 3) | 32 |
+| Equivalence Partitioning | NFR-04, BR-05, FR-03, FR-05, FR-07, FR-13, NFR-03 | EP-1…EP-9 (Bölüm 2) | 48 |
+| Boundary Value Analysis | BR-01, BR-02 a/c/d, BR-03, BR-04, NFR-04, FR-13, FR-15, SRS 5.1, NFR-03 | BVA-1…BVA-16 (Bölüm 3) | 33 |
 | Decision Table Testing | FR-08, FR-10, FR-05, FR-11, BR-06 | DT-1…DT-5 (Bölüm 4) | 17 |
 | State Transition Testing | Randevu, görüşme, anlaşılamama sayacı, sesli onay | ST-1…ST-4 (Bölüm 5) | 12 |
 | Statement / Branch Coverage | Uygulama kodunun tamamı | coverage.py, branch modu (Bölüm 6) | Ölçüm |
-| Error Guessing | Sayı normalleştirme, uydurma bilgi, eş zamanlılık, işlem hatası, dış servis | EG-1…EG-5 (Bölüm 7) | 8 |
+| Error Guessing | Sayı normalleştirme, uydurma bilgi, eş zamanlılık, işlem hatası, dış servis | EG-1…EG-5 (Bölüm 7) | 10 |
 
 Kalan testler use case senaryosu, performans, güvenlik, kullanılabilirlik ve ölçüm testleridir (STP Bölüm 4).
 
@@ -63,6 +63,7 @@ Her sınıf için geçerli (G) ve geçersiz (GZ) eşdeğer sınıflar ve her sı
 | | | GZ1 anonim | oturumsuz | 401 | TC-I-12 |
 | | | GZ2 başka danışmanın kaydı | D-1 → D-2 randevusu | 403 | TC-I-12, TC-S-07 |
 | | | GZ3 danışman → yönetici işlemi | D-1 → bütün randevular | 403 | TC-I-12, TC-S-09 |
+| | | GZ4 başka danışman adına form | D-1 → D-2 aralık/devir formu | 403, HTML hata sayfası | TC-I-21b |
 | | | G2 farklı danışmana aynı saat | D-2, G 10:00 | Geçerli | TC-U-18 |
 | EP-6 | BR-04'te sayılan randevu (Y-11) | Sayılır: Aktif ve başlamamış | — | Sayılır | TC-U-22, TC-U-23 |
 | | | Sayılmaz: İptal, Taşındı, Tamamlandı, başlamış | — | Sayılmaz | TC-U-24 |
@@ -95,6 +96,7 @@ Sınırın altı, sınır ve sınırın üstü değerleri seçilmiştir (iki yö
 | BVA-13 | SRS 5.1 Tamamlandı (Y-11) | başlangıç + 60 dk | +59:59 Aktif · +60:00 Tamamlandı | TC-U-63 |
 | BVA-14 | NFR-09 kısalık | 3 cümle, 40 kelime | 5 cümle / 62 kelime kısaltılır · 3 / 40 değişmez | TC-U-82 |
 | BVA-15 | Y-10 telefon denemesi | 3 farklı numara | 3. deneme normal · 4. deneme DENEME_SINIRI | TC-U-83 |
+| BVA-16 | NFR-03 oturum süresi (code review sonrası) | 8 sa | 8 sa 00 dk geçerli · 8 sa 01 dk 401 | TC-I-12b |
 
 Ek sınır testleri: LLM zaman aşımı 15 sn (16 sn gecikme → mesaj, TC-I-08).
 
@@ -237,6 +239,6 @@ Testler: G1 TC-U-74, G2 TC-S-03 ve TC-I-01, G3 TC-U-75 ve TC-S-03, G4 TC-U-32.
 |---|---|---|---|
 | EG-1 | Sözlü sayıların yanlış çevrilmesi ("üç bir" → 31, "iki buçuk" → 2,5, "ikide" → 02:00) | Türkçede sayılar yazıyla ve birleşik söylenir; R-19 | TC-U-76…U-79 |
 | EG-2 | LLM'in veritabanında olmayan sayı söylemesi | NFR-06 sıfır hedefi; R-03 | TC-U-80, U-81, I-16 |
-| EG-3 | Aynı saate eş zamanlı iki kayıt | Kontrol ile kayıt arasında yarış durumu; R-04 | TC-I-02 |
+| EG-3 | Aynı saate eş zamanlı iki kayıt; aynı yeni müşterinin eş zamanlı iki kaydı | Kontrol ile kayıt arasında yarış durumu; R-04. İkinci yarış PR #2 code review'ında bulundu. | TC-I-02, TC-I-02b, TC-I-02c |
 | EG-4 | Taşıma sırasında hata ve yarım kayıt | Çok adımlı işlem; R-13 | TC-I-05 |
 | EG-5 | Dış servis hatası / zaman aşımı / geçersiz anahtar | İnternet servislerine bağımlılık; R-09 | TC-I-07, I-08, I-09, TC-N-07 |

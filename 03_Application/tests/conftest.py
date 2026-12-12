@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from emlakasistan.adapters import Adapters, FakeLLM, FakeSTT, FakeTTS
 from emlakasistan.clock import FixedClock
 from emlakasistan.config import Settings
 from emlakasistan.db import make_engine, make_session_factory
@@ -61,9 +62,14 @@ def aralik_ekle(session, danisman, clock):
 
 
 @pytest.fixture
-def app(engine, db_url, clock):
+def adapters() -> Adapters:
+    return Adapters(llm=FakeLLM(), stt=FakeSTT(), tts=FakeTTS())
+
+
+@pytest.fixture
+def app(engine, db_url, clock, adapters):
     return create_app(Settings(database_url=db_url, secret_key="test-anahtari", services="fake",
-                               office_name="Örnek Emlak Ofisi"), clock=clock)
+                               office_name="Örnek Emlak Ofisi"), clock=clock, adapters=adapters)
 
 
 @pytest.fixture
