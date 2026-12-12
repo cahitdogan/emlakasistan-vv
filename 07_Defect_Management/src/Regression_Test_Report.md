@@ -29,6 +29,7 @@
 | BUG-04 (#7) aday numarasıyla sorulan soru yutuluyordu | Hata düzeltme (Medium/P2) | `a65a028` | `chat/conversation.py` |
 | BUG-05 (#8) STT hatasındaki özür kaydedilmiyor/seslendirilmiyordu | Hata düzeltme (Low/P4) | `a65a028` | `web/chat_routes.py`, `chat/conversation.py` |
 | CR-01 uç uca müsait aralıkların birleştirilmesi | Değişiklik talebi | `493f6e1` | `domain/rules.py`, `domain/slots.py` |
+| BUG-06 (#10) grounding meşru sayıları engelliyor; BUG-07 (#11) semt eki; BUG-08 (#12) taşımada teyit döngüsü; BUG-09 (#13) gün adı | Hata düzeltme (Medium), 2. aday | `16f0ccf` | `chat/grounding.py`, `chat/conversation.py`, `chat/tools.py`, `domain/search.py` |
 
 Her değişiklik için önce onu yakalayan test yazıldı ve eski kodda kırmızı olduğu kaydedildi (`kirmizi_once.txt`, `cr01_kirmizi_once.txt`), sonra kod değiştirildi.
 
@@ -87,11 +88,15 @@ En az 5 mevcut test şartı karşılandı: v1.0'da geçmiş 118 otomatik test, 6
 
 | Hata | Bulunduğu yer | Açıklama | Durum |
 |---|---|---|---|
-| BUG-06 ([#10](https://github.com/cahitdogan/emlakasistan-vv/issues/10)), Medium/P3 | TC-N-02 retest, T07 | Model önceki turda okunan saatleri (09:00, 09:30, 10:00) araç çağırmadan tekrar edince uydurma denetimi cevabı engelliyor; müşteri "Bu bilgiyi ilanda bulamadım" duyuyor. Sahte modelle tekrar üretildi. Kod v1.0'da da aynı (v1.1 değişikliklerinden kaynaklanmıyor); v1.0 ölçümünde model aracı yeniden çağırdığı için görülmemişti | Açık, v1.1 sonrasına |
+| BUG-06 ([#10](https://github.com/cahitdogan/emlakasistan-vv/issues/10)), Medium/P3 | TC-N-02 retest, T07 | Model önceki turda okunan saatleri (09:00, 09:30, 10:00) araç çağırmadan tekrar edince uydurma denetimi cevabı engelliyor; müşteri "Bu bilgiyi ilanda bulamadım" duyuyor. Sahte modelle tekrar üretildi. Kod v1.0'da da aynı (v1.1 değişikliklerinden kaynaklanmıyor); v1.0 ölçümünde model aracı yeniden çağırdığı için görülmemişti | Düzeltildi (`16f0ccf`, Bölüm 5.1) |
 
-| BUG-07 ([#11](https://github.com/cahitdogan/emlakasistan-vv/issues/11)), Medium/P2 | TC-S-02 (sesli, yapay ses) | Semt ekli söylenince ("Çünürdeki") arama boş dönüyor. İlk kez v1.0 üzerindeki sesli testte görüldü, v1.1'de tekrarlandı; arama modülü v1.1'de değişmedi | Açık |
+| BUG-07 ([#11](https://github.com/cahitdogan/emlakasistan-vv/issues/11)), Medium/P2 | TC-S-02 (sesli, yapay ses) | Semt ekli söylenince ("Çünürdeki") arama boş dönüyor. İlk kez v1.0 üzerindeki sesli testte görüldü, v1.1'de tekrarlandı; arama modülü v1.1'de değişmedi | Düzeltildi (`16f0ccf`, Bölüm 5.1) |
 
 v1.0 üzerinde yapay sesle yürütülen sesli sistem testlerinde ayrıca BUG-08 (#12, taşımada teyit döngüsü) ve BUG-09 (#13, gün adı yanlış tarihe çevriliyor) bulundu; ikisi de v1.1 değişiklikleriyle ilgili değil.
+
+### 5.1 İkinci aday (`16f0ccf`): BUG-06…09 düzeltmeleri
+
+BUG-06…09 için önce 6 test yazıldı (TC-U-101…105; `764bf3a`'da kırmızı: `bug06_09_kirmizi_once.txt`), sonra düzeltildi (`16f0ccf`). Regresyon olarak bütün otomatik takım değiştirilmeden yeniden koşuldu: 143 birim/entegrasyon ve 6 sistem testi Pass, kapsam deyim %92,3, dal %84,1 (`aday_16f0ccf/`). Uydurma denetimini gevşeten BUG-06 düzeltmesine karşı TC-U-80, TC-U-81 değişmeden Pass; TC-U-105 uydurma saatin hâlâ engellendiğini doğrular. Hataları **bulan** testlerin (TC-N-02, TC-N-06, TC-S-02/03/05/12) gerçek servisle retest'i Groq günlük kotası açılınca yapılacak; o zamana kadar bu dört hata Resolved, kapanmamış durumdadır.
 
 Regresyon testlerinde v1.1 değişikliklerinin bozduğu bir davranış bulunmadı. v1.1'in sesli sistem testlerinden TC-S-01 Pass, TC-S-02 Fail (BUG-07); kalan 6'sı Groq günlük token kotası dolduğu için Blocked ve kota açılınca yeniden yürütülecek.
 
@@ -106,4 +111,4 @@ Regresyon testlerinde v1.1 değişikliklerinin bozduğu bir davranış bulunmad�
 
 ## 7. Sonuç
 
-v1.1, beş hatanın düzeltmesini ve CR-01'i içerir; retest'lerin beşi de geçti, regresyonda v1.0'da geçen hiçbir test kalmadı. NFR-06 ölçütü (0 işaret) hâlâ karşılanmıyor (1/30) ve BUG-06 açık. v1.1, bu iki kalan riskle birlikte PR #9 incelemesi ve birleştirmeye uygundur.
+v1.1, BUG-01…09 düzeltmelerini ve CR-01'i içerir. BUG-01…05'in retest'i gerçek servisle geçti; BUG-06…09'un yeni testleri geçti, gerçek servisli retest'i kota açılınca yapılacak. Regresyonda v1.0'da geçen hiçbir otomatik test kalmadı. NFR-06 ölçütü (0 işaret) son ölçümde karşılanmadı (1/30, BUG-06 düzeltmesinden önce). v1.1, bu kalan retest'lerle birlikte PR #9 incelemesi ve birleştirmeye uygundur.

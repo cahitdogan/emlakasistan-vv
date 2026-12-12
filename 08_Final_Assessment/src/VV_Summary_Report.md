@@ -12,7 +12,7 @@
 | Hazırlayan | Cemil Can Öz, Cahit DOĞAN |
 | Ürün | EmlakAsistan: Türkçe sesli emlak randevu asistanı ve danışman paneli |
 | İşveren ekibi | Ahmet Sudeys Soylu, Hakan İslam Özdoğan |
-| Sürümler | v1.0 (`b9de491`), v1.1 aday (`493f6e1`, PR #9) |
+| Sürümler | v1.0 (`b9de491`), v1.1 aday (`16f0ccf`, PR #9) |
 
 </div>
 
@@ -20,14 +20,14 @@
 
 ## 1. Özet
 
-EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime göre geliştirildi ve kod yazılmadan önce hazırlanan test planına (STP) göre doğrulandı. v1.0'dan sonra gerçek servislerle yapılan ölçümlerde 5 hata bulundu; v1.1'de beşi test önce yaklaşımıyla düzeltildi, bir değişiklik talebi (CR-01) uygulandı ve retest/regresyon yapıldı. v1.1 testlerinde 1 yeni hata (BUG-06), v1.0 üzerinde yapay sesle yürütülen sesli sistem testlerinde 3 yeni hata (BUG-07, 08, 09) bulundu; dördü açık.
+EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime göre geliştirildi ve kod yazılmadan önce hazırlanan test planına (STP) göre doğrulandı. v1.0'dan sonra gerçek servislerle yapılan ölçümlerde 5 hata bulundu; v1.1'de beşi test önce yaklaşımıyla düzeltildi, bir değişiklik talebi (CR-01) uygulandı ve retest/regresyon yapıldı. v1.1 testlerinde 1 yeni hata (BUG-06), v1.0 üzerinde yapay sesle yürütülen sesli sistem testlerinde 3 yeni hata (BUG-07, 08, 09) bulundu; dördü de ikinci adayda (`16f0ccf`) test önce düzeltildi, gerçek servisli retest'leri Groq kotası açılınca yapılacak.
 
 | Ana sonuç | v1.0 | v1.1 |
 |---|---|---|
-| Yürütülen test / katalog | 137 / 139 | 139 / 148 (6 Blocked) |
+| Yürütülen test / katalog | 137 / 139 | 144 / 153 (6 Blocked) |
 | Pass oranı | %96,4 | %98,6 |
-| Deyim / dal kapsamı | %91,8 / %82,1 | %92,2 / %83,2 |
-| Açık hata | 5 | 4 |
+| Deyim / dal kapsamı | %91,8 / %82,1 | %92,3 / %84,1 |
+| Açık hata (düzeltilmemiş) | 5 | 0 (4'ünün gerçek servisli retest'i bekliyor) |
 | NFR-06 (uydurma bilgi sıfır) | Fail (17/30) | Fail (1/30) |
 | UAT | Yapılmadı | — |
 
@@ -49,9 +49,9 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 | Kriter | Durum | Açıklama |
 |---|---|---|
 | 1. Bütün FR/NFR en az bir tamamlanmış testle değerlendirilmiş | **Karşılanmadı** | Yürütme kapsamı v1.0'da %96 (24/25), v1.1'de %92 (23/25). NFR-05 (kullanılabilirlik) yürütülmedi; NFR-01 v1.0'da ölçüldü (Pass), v1.1'de tekrarlanmadı |
-| 2. Açık Critical hata yok; açık High hatalar gerekçeli | **Karşılandı** | Açık hatalar BUG-06…09, hepsi Medium |
+| 2. Açık Critical hata yok; açık High hatalar gerekçeli | **Karşılandı** | Düzeltilmemiş hata yok; BUG-06…09 (Medium) gerçek servisli retest bekliyor |
 | 3. Yürütülen testlerin ≥ %95'i Pass | **Karşılandı** | v1.0 %96,4, v1.1 %98,6 |
-| 4. Deyim ≥ %80, dal ≥ %70 | **Karşılandı** | %92,2 / %83,2 |
+| 4. Deyim ≥ %80, dal ≥ %70 | **Karşılandı** | %92,3 / %84,1 |
 | 5. UAT kararı "Kabul" veya "Koşullu kabul" | **Bekliyor** | UAT yapılmadı |
 
 ## 4. Hata ve değişiklik özeti
@@ -63,20 +63,20 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 | BUG-03 (#6) "Bina" → 1000 | High / P1 | TC-N-02 | Resolved, retest Pass |
 | BUG-04 (#7) soru yutuluyor | Medium / P2 | TC-N-02 | Resolved, retest Pass |
 | BUG-05 (#8) özür seslendirilmiyor | Low / P4 | TC-N-07 | Resolved, retest Pass |
-| BUG-06 (#10) grounding meşru sayıları engelliyor | Medium / P3 | TC-N-02 (v1.1), sesli testler | Açık |
-| BUG-07 (#11) semt ekli söylenince arama boş | Medium / P2 | TC-S-02 (sesli) | Açık |
-| BUG-08 (#12) taşımada telefon teyidi döngüsü | Medium / P2 | TC-S-05 (sesli) | Açık |
-| BUG-09 (#13) gün adı yanlış tarihe çevriliyor | Medium / P2 | TC-S-12 (sesli) | Açık |
+| BUG-06 (#10) grounding meşru sayıları engelliyor | Medium / P3 | TC-N-02 (v1.1), sesli testler | Resolved, retest bekliyor |
+| BUG-07 (#11) semt ekli söylenince arama boş | Medium / P2 | TC-S-02 (sesli) | Resolved, retest bekliyor |
+| BUG-08 (#12) taşımada telefon teyidi döngüsü | Medium / P2 | TC-S-05 (sesli) | Resolved, retest bekliyor |
+| BUG-09 (#13) gün adı yanlış tarihe çevriliyor | Medium / P2 | TC-S-12 (sesli) | Resolved, retest bekliyor |
 | CR-01 uç uca müsait aralıklar | Değişiklik talebi | Y-02 | Uygulandı (v1.1) |
 
-Hata yoğunluğu v1.0'da 3,52, v1.1'de 0,44 hata/KSLOC; kapanma oranı %55,6 (Quality_Metrics_Report).
+Hata yoğunluğu v1.0'da 3,52, v1.1'de 0,44 hata/KSLOC; düzeltme oranı %100, bulan testle retest dahil kapanma oranı %55,6 (Quality_Metrics_Report).
 
 ## 5. Kalan riskler
 
 | Risk | Etki | Önerilen işlem |
 |---|---|---|
 | NFR-06 ölçütü karşılanmıyor (S26) | Yorum sorusunda asistan devretmek yerine ilanı okuyor; değerlendirme verisinde "3+1" izinli değil | Senaryo verisinin işverenle birlikte gözden geçirilmesi; yorum/değer soruları için devir kuralı (FR-11) değerlendirmesi |
-| BUG-06…09 açık | Sesli akışta randevu, taşıma ve tarifle arama bazı durumlarda tamamlanamıyor; müşteri yanlış ya da anlamsız cevap alıyor | Hepsi Medium/P2–P3; sesli testlerin gösterdiği en etkili düzeltmeler: grounding izinli kümesinin genişletilmesi (BUG-06), semt eşleştirme (BUG-07), doğrulanmış telefonda teyidin atlanması (BUG-08), gün adı → tarih (BUG-09); her biri önce test |
+| BUG-06…09'un gerçek servisli retest'i yapılmadı | Düzeltmeler sahte modelle test edildi; gerçek modelin davranışı (ör. gün tablosunu kullanması, taşıma aracını seçmesi) henüz doğrulanmadı | Groq kotası açılınca NFR-06, NFR-02 tekrarı ve v1.1 sesli sistem testleri; sonuçlar Issue'lara ve bu rapora |
 | Sesli testler yapay sesle yapıldı; v1.1'de 6'sı Blocked | Gerçek kullanıcı sesiyle davranış bilinmiyor; çok sıfırlı telefonlar sesle zor tanınıyor | UAT ve insanla sesli denemeler; kota açılınca v1.1 sesli testlerinin tekrarı; telefon için yazılı giriş seçeneğinin öne çıkarılması |
 | NFR-05, NFR-08, UAT yapılmadı | Ürünün gerçek kullanıcıyla geçerlemesi eksik; tanıma doğruluğu bilinmiyor (gözlem: "3+1" → "3-1", "Ada parsel" → "Adaparsen") | Sunumdan önce yürütülmesi; sonuçlar bu rapora eklenir |
 | Gerçek servis ölçümleri tek koşu | LLM aynı soruda farklı yol izleyebiliyor | Kritik ölçümlerin tekrarlanması |
@@ -84,7 +84,7 @@ Hata yoğunluğu v1.0'da 3,52, v1.1'de 0,44 hata/KSLOC; kapanma oranı %55,6 (Qu
 
 ## 6. Teslim değerlendirmesi
 
-v1.1, v1.0'a göre otomatik testlerde, kod kapsamında ve NFR-06'da iyileşmiştir ve regresyon göstermemiştir. Ancak yapay sesli sistem testleri sesli akışta 4 başarısızlık ve 3 yeni hata (BUG-07…09) ortaya çıkardı, v1.1'in sesli testleri kota yüzünden tamamlanamadı, STP'nin iki çıkış kriteri (gereksinim yürütme kapsamı ve UAT) karşılanmadı ve NFR-06 Fail. Bu nedenle **bu tarihte nihai kabul önerilmez**. Önerilen karar: BUG-06…09 için düzeltme (v1.2) ya da kalan risk olarak kayıt, UAT ve kullanılabilirlik testi tamamlandıktan sonra **koşullu kabul**. Bu rapor UAT sonuçlarıyla güncellenecektir.
+v1.1, v1.0'a göre otomatik testlerde, kod kapsamında ve NFR-06'da iyileşmiştir ve regresyon göstermemiştir. Ancak yapay sesli sistem testleri sesli akışta 4 başarısızlık ve 3 yeni hata (BUG-07…09) ortaya çıkardı, v1.1'in sesli testleri kota yüzünden tamamlanamadı, STP'nin iki çıkış kriteri (gereksinim yürütme kapsamı ve UAT) karşılanmadı ve NFR-06 Fail. Bu nedenle **bu tarihte nihai kabul önerilmez**. Önerilen karar: BUG-06…09 düzeltmeleri ikinci adaya alındı; gerçek servisli retest (NFR-06 ve sesli testler), UAT ve kullanılabilirlik testi tamamlandıktan sonra **koşullu kabul**. Bu rapor UAT sonuçlarıyla güncellenecektir.
 
 ## 7. Onay
 

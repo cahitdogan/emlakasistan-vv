@@ -58,26 +58,30 @@ HATALAR = [
      REG, "05_Dynamic_Testing/v1.1/nfr07/sonuc.txt", "Cahit DOĞAN", "Cemil Can Öz"],
     ["BUG-06", 10, "Önceki turda okunan saatleri tekrar eden cevap uydurma denetiminde engelleniyor",
      "chat/conversation.py, chat/grounding.py", "FR-07, NFR-06", "TC-N-02 (v1.1 retest, T07)", V11, "Medium",
-     "P3", "New",
+     "P3", "Resolved",
      "_serbest_cevap izinli sayıları yalnızca bu turun araç sonuçlarından, ilan alanlarından ve müşteri cümlesinden "
      "alıyor; önceki asistan turunda okunan (zaten denetlenmiş) saatler izinli değil. v1.0'da da var",
-     "—", "—", "—", "—", "—", "05_Dynamic_Testing/v1.1/nfr02/gorusme_dokumu.txt (T07), sunucu_sure_gunlugu.txt; "
+     "16f0ccf", "v1.1", "TC-U-104, TC-U-105 (yeni); TC-N-02, TC-N-06, TC-S-02/03/05/12 (bulan testler)",
+     "TC-U-104, TC-U-105 Pass; uydurma değer hâlâ engelleniyor (TC-U-81, TC-U-105). Gerçek servisle retest (bulan test) Groq günlük kotası açılınca yapılacak", REG, "05_Dynamic_Testing/v1.1/nfr02/gorusme_dokumu.txt (T07), sunucu_sure_gunlugu.txt; "
      "sesli sistem testlerinde ek görünümler (müşterinin '14'te' dediği saat, telefon kuralı açıklaması): "
      "05_Dynamic_Testing/v1.0/sesli_sistem/sunucu_TC-S-0*.log", "Cemil Can Öz", "—"],
     ["BUG-07", 11, "Semt ekli söylenince ('Çünürdeki') arama boş dönüyor", "domain/search.py", "FR-03, FR-05 (AC-01.2)",
-     "TC-S-02 (sesli, 1. koşu v1.0; v1.1'de tekrar)", "v1.0 (b9de491)", "Medium", "P2", "New",
+     "TC-S-02 (sesli, 1. koşu v1.0; v1.1'de tekrar)", "v1.0 (b9de491)", "Medium", "P2", "Resolved",
      "_uyar semti birebir eşitlikle karşılaştırıyor; model hâl ekli biçimi ('Çünürdeki', \"Çünür'deki\") verince "
-     "eşleşme yok", "—", "—", "—", "—", "—",
+     "eşleşme yok", "16f0ccf", "v1.1", "TC-U-101 (yeni); TC-S-02 (bulan test)",
+     "TC-U-101 Pass. Gerçek servisle retest (bulan test) Groq günlük kotası açılınca yapılacak", REG,
      "05_Dynamic_Testing/v1.1/sesli_sistem/TC-S-02/; v1.0/sesli_sistem_kosu1_betikli/TC-S-02/", "Cemil Can Öz", "—"],
     ["BUG-08", 12, "Randevu taşıma isteğinde telefon teyidi döngüye giriyor", "chat/tools.py", "FR-10, FR-14 (AC-05.3)",
-     "TC-S-05 (sesli, v1.0)", "v1.0 (b9de491)", "Medium", "P2", "New",
+     "TC-S-05 (sesli, v1.0)", "v1.0 (b9de491)", "Medium", "P2", "Resolved",
      "Model randevu_tasi yerine randevularimi_bul'u yeniden çağırıyor; randevularimi_bul doğrulanmış numara için de "
-     "teyidi baştan istiyor", "—", "—", "—", "—", "—", "05_Dynamic_Testing/v1.0/sesli_sistem/TC-S-05/ (görüşme 3)",
+     "teyidi baştan istiyor", "16f0ccf", "v1.1", "TC-U-102 (yeni); TC-S-05 (bulan test)",
+     "TC-U-102 Pass. Gerçek servisle retest (bulan test) Groq günlük kotası açılınca yapılacak", REG, "05_Dynamic_Testing/v1.0/sesli_sistem/TC-S-05/ (görüşme 3)",
      "Cemil Can Öz", "—"],
     ["BUG-09", 13, "Gün adıyla istenen randevu yanlış güne çevriliyor ('Pazartesi' → yarın)", "chat/conversation.py",
-     "FR-07, FR-08 (AC-03.1, AC-03.6)", "TC-S-12 (sesli, v1.0)", "v1.0 (b9de491)", "Medium", "P2", "New",
+     "FR-07, FR-08 (AC-03.1, AC-03.6)", "TC-S-12 (sesli, v1.0)", "v1.0 (b9de491)", "Medium", "P2", "Resolved",
      "Sistem mesajı yalnızca bugünün ve yarının tarihini veriyor; gün adının tarihe çevrilmesi modele bırakılmış",
-     "—", "—", "—", "—", "—", "05_Dynamic_Testing/v1.0/sesli_sistem/TC-S-12/", "Cemil Can Öz", "—"],
+     "16f0ccf", "v1.1", "TC-U-103 (yeni); TC-S-12 (bulan test)",
+     "TC-U-103 Pass (sistem mesajında gün tablosu). Modelin tabloyu kullanması gerçek serviste doğrulanacak; Gerçek servisle retest (bulan test) Groq günlük kotası açılınca yapılacak", REG, "05_Dynamic_Testing/v1.0/sesli_sistem/TC-S-12/", "Cemil Can Öz", "—"],
 ]
 
 
@@ -96,17 +100,21 @@ def main() -> None:
     oz = wb.create_sheet("Özet")
     oz.append(["Ölçü", "Değer"])
     toplam = len(HATALAR)
-    kapanan = sum(h[9] in ("Resolved", "Closed") for h in HATALAR)
+    duzeltilen = sum(h[9] in ("Resolved", "Closed") for h in HATALAR)
+    # Kapanma için hatayı bulan testle (gerçek servis) retest gerekir; bekleyenlerin retest sonucunda "kotası" geçer
+    kapanan = sum(h[9] in ("Resolved", "Closed") and "kotası açılınca" not in h[14] for h in HATALAR)
     for sev in ("Critical", "High", "Medium", "Low"):
         oz.append([f"Severity {sev}", sum(h[7] == sev for h in HATALAR)])
     oz.append(["Toplam hata", toplam])
     oz.append(["v1.0'da bulunan", sum(h[6].startswith("v1.0") for h in HATALAR)])
     oz.append(["v1.1 testlerinde bulunan", sum(h[6].startswith("v1.1") for h in HATALAR)])
     oz.append(["Sesli sistem testlerinde bulunan", sum("sesli" in h[5] for h in HATALAR)])
-    oz.append(["Düzeltilen ve retest'i geçen (Resolved)", kapanan])
-    oz.append(["Açık", toplam - kapanan])
-    oz.append(["Kapanma oranı %", round(100 * kapanan / toplam, 1)])
-    oz.append(["Not", "Resolved: düzeltme v1.1 dalında, retest geçti; Issue, PR #9 birleşince kapatılır."])
+    oz.append(["Düzeltilen (yeni testi geçen, Resolved)", duzeltilen])
+    oz.append(["Bulan testle retest'i de geçen", kapanan])
+    oz.append(["Açık (düzeltilmemiş)", toplam - duzeltilen])
+    oz.append(["Düzeltme oranı %", round(100 * duzeltilen / toplam, 1)])
+    oz.append(["Kapanma oranı % (bulan testle retest dahil)", round(100 * kapanan / toplam, 1)])
+    oz.append(["Not", "Resolved: düzeltme v1.1 dalında ve yeni testi geçti. BUG-01…05 gerçek servisle de retest edildi; BUG-06…09 için gerçek servisli retest Groq kotası açılınca yapılacak. Issue'lar PR #9 birleşince kapatılır."])
     style(oz, [40, 60])
     wb.save(OUT)
     print(f"{OUT.relative_to(ROOT)}: {toplam} hata")

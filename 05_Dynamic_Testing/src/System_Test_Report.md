@@ -82,10 +82,10 @@ v1.1'de TC-S-01 Pass, TC-S-02 BUG-07 yüzünden Fail. Kalan 6 test Groq'un günl
 | BUG-03 "Bina" → 1000 | TC-N-02 v1.0 T05 | v1.1'de düzeldi |
 | BUG-04 aday numarasıyla soru yutuluyor | TC-N-02 v1.0 T17 | v1.1'de düzeldi |
 | BUG-05 STT hatasındaki özür seslendirilmiyor | TC-N-07 v1.0 | v1.1'de düzeldi |
-| BUG-06 grounding meşru sayıları engelliyor (önceki turun saatleri, müşterinin saati, telefon kuralı) | TC-N-02 v1.1 T07; TC-S-02, 03, 05, 12 v1.0 | Açık (#10) |
-| BUG-07 semt ekli söylenince ("Çünürdeki") arama boş | TC-S-02 (v1.0 1. koşu, v1.1) | Açık (#11) |
-| BUG-08 taşıma isteğinde telefon teyidi döngüsü | TC-S-05 v1.0 | Açık (#12) |
-| BUG-09 "Pazartesi" yarının tarihine çevrildi | TC-S-12 v1.0 | Açık (#13) |
+| BUG-06 grounding meşru sayıları engelliyor (önceki turun saatleri, müşterinin saati, telefon kuralı) | TC-N-02 v1.1 T07; TC-S-02, 03, 05, 12 v1.0 | Düzeltildi `16f0ccf` (#10); gerçek servisli retest bekliyor |
+| BUG-07 semt ekli söylenince ("Çünürdeki") arama boş | TC-S-02 (v1.0 1. koşu, v1.1) | Düzeltildi `16f0ccf` (#11); gerçek servisli retest bekliyor |
+| BUG-08 taşıma isteğinde telefon teyidi döngüsü | TC-S-05 v1.0 | Düzeltildi `16f0ccf` (#12); gerçek servisli retest bekliyor |
+| BUG-09 "Pazartesi" yarının tarihine çevrildi | TC-S-12 v1.0 | Düzeltildi `16f0ccf` (#13); gerçek servisli retest bekliyor |
 | STT çok sıfırlı telefonları yanlış sayıyor ("0555 000 00 01" → 12 hane) | TC-S-03, 05 v1.0 | Gözlem (NFR-08 riski); asistan geçersiz numarayı doğru reddediyor |
 | STT "Ada parsel" → "Adaparsen", "3+1" → "3-1" | TC-N-02 v1.1 T19, T08, T16 | Gözlem; NFR-08 ölçümünde değerlendirilecek |
 
