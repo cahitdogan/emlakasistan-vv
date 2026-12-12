@@ -1,0 +1,12 @@
+TC-S-01 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED

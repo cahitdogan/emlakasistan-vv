@@ -61,8 +61,23 @@ HATALAR = [
      "P3", "New",
      "_serbest_cevap izinli sayıları yalnızca bu turun araç sonuçlarından, ilan alanlarından ve müşteri cümlesinden "
      "alıyor; önceki asistan turunda okunan (zaten denetlenmiş) saatler izinli değil. v1.0'da da var",
-     "—", "—", "—", "—", "—", "05_Dynamic_Testing/v1.1/nfr02/gorusme_dokumu.txt (T07), sunucu_sure_gunlugu.txt",
+     "—", "—", "—", "—", "—", "05_Dynamic_Testing/v1.1/nfr02/gorusme_dokumu.txt (T07), sunucu_sure_gunlugu.txt; "
+     "sesli sistem testlerinde ek görünümler (müşterinin '14'te' dediği saat, telefon kuralı açıklaması): "
+     "05_Dynamic_Testing/v1.0/sesli_sistem/sunucu_TC-S-0*.log", "Cemil Can Öz", "—"],
+    ["BUG-07", 11, "Semt ekli söylenince ('Çünürdeki') arama boş dönüyor", "domain/search.py", "FR-03, FR-05 (AC-01.2)",
+     "TC-S-02 (sesli, 1. koşu v1.0; v1.1'de tekrar)", "v1.0 (b9de491)", "Medium", "P2", "New",
+     "_uyar semti birebir eşitlikle karşılaştırıyor; model hâl ekli biçimi ('Çünürdeki', \"Çünür'deki\") verince "
+     "eşleşme yok", "—", "—", "—", "—", "—",
+     "05_Dynamic_Testing/v1.1/sesli_sistem/TC-S-02/; v1.0/sesli_sistem_kosu1_betikli/TC-S-02/", "Cemil Can Öz", "—"],
+    ["BUG-08", 12, "Randevu taşıma isteğinde telefon teyidi döngüye giriyor", "chat/tools.py", "FR-10, FR-14 (AC-05.3)",
+     "TC-S-05 (sesli, v1.0)", "v1.0 (b9de491)", "Medium", "P2", "New",
+     "Model randevu_tasi yerine randevularimi_bul'u yeniden çağırıyor; randevularimi_bul doğrulanmış numara için de "
+     "teyidi baştan istiyor", "—", "—", "—", "—", "—", "05_Dynamic_Testing/v1.0/sesli_sistem/TC-S-05/ (görüşme 3)",
      "Cemil Can Öz", "—"],
+    ["BUG-09", 13, "Gün adıyla istenen randevu yanlış güne çevriliyor ('Pazartesi' → yarın)", "chat/conversation.py",
+     "FR-07, FR-08 (AC-03.1, AC-03.6)", "TC-S-12 (sesli, v1.0)", "v1.0 (b9de491)", "Medium", "P2", "New",
+     "Sistem mesajı yalnızca bugünün ve yarının tarihini veriyor; gün adının tarihe çevrilmesi modele bırakılmış",
+     "—", "—", "—", "—", "—", "05_Dynamic_Testing/v1.0/sesli_sistem/TC-S-12/", "Cemil Can Öz", "—"],
 ]
 
 
@@ -86,7 +101,8 @@ def main() -> None:
         oz.append([f"Severity {sev}", sum(h[7] == sev for h in HATALAR)])
     oz.append(["Toplam hata", toplam])
     oz.append(["v1.0'da bulunan", sum(h[6].startswith("v1.0") for h in HATALAR)])
-    oz.append(["v1.1'de bulunan", sum(h[6].startswith("v1.1") for h in HATALAR)])
+    oz.append(["v1.1 testlerinde bulunan", sum(h[6].startswith("v1.1") for h in HATALAR)])
+    oz.append(["Sesli sistem testlerinde bulunan", sum("sesli" in h[5] for h in HATALAR)])
     oz.append(["Düzeltilen ve retest'i geçen (Resolved)", kapanan])
     oz.append(["Açık", toplam - kapanan])
     oz.append(["Kapanma oranı %", round(100 * kapanan / toplam, 1)])

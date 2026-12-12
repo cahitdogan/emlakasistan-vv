@@ -34,12 +34,14 @@
 | | v1.0 | v1.1 |
 |---|---|---|
 | Katalogdaki test | 139 | 148 |
-| Pass | 128 | 136 |
-| Fail | 1 (TC-N-06) | 1 (TC-N-06) |
-| Blocked | 0 | 0 |
-| Not Run | 10 | 11 |
-| **Pass oranı** | **%99,2** (128/129) | **%99,3** (136/137) |
-| Yürütme oranı | %92,8 (129/139) | %92,6 (137/148) |
+| Pass | 132 | 137 |
+| Fail | 5 (TC-S-03, 04, 05, 12; TC-N-06) | 2 (TC-S-02, TC-N-06) |
+| Blocked | 0 | 6 (TC-S-03…06, 11, 12: Groq günlük kotası) |
+| Not Run | 2 (TC-N-05, TC-N-08) | 3 (TC-N-01, 05, 08) |
+| **Pass oranı** | **%96,4** (132/137) | **%98,6** (137/139) |
+| Yürütme oranı | %98,6 (137/139) | %93,9 (139/148) |
+
+Bir testin aynı sürümde birden çok koşusu varsa son koşu sayılır (TC-S-03 v1.0: önce Pass, sonra Fail → Fail).
 
 Seviyelere göre:
 
@@ -47,22 +49,24 @@ Seviyelere göre:
 |---|---|---|
 | Unit | 93 / 0 / 0 / 0 | 100 / 0 / 0 / 0 |
 | Integration | 25 / 0 / 0 / 0 | 27 / 0 / 0 / 0 |
-| System | 4 / 0 / 0 / 8 | 4 / 0 / 0 / 8 |
+| System | 8 / 4 / 0 / 0 | 5 / 1 / 6 / 0 |
 | System (NFR) | 6 / 1 / 0 / 2 | 5 / 1 / 0 / 3 |
 
-Not Run: TC-S-01…06, TC-S-11, TC-S-12 (sesli, elle), TC-N-05 (kullanılabilirlik), TC-N-08 (tanıma doğruluğu); v1.1'de ayrıca TC-N-01 (yük testi; CR-01 etkilemediği için regresyona seçilmedi).
+Sesli sistem testleri (TC-S-01…06, 11, 12) yapay sesle otomatik yürütüldü (Piper → sanal mikrofon → görüşme ekranı); insan sesiyle yapılmadı (System_Test_Report, Bölüm 2).
 
 ## 3. Gereksinim kapsamı
 
 | | v1.0 | v1.1 |
 |---|---|---|
 | Tasarım kapsamı (FR+NFR) | %100 (25/25) | %100 (25/25) |
-| Yürütme kapsamı (FR+NFR) | %92 (23/25) | %88 (22/25) |
+| Yürütme kapsamı (FR+NFR) | %96 (24/25) | %92 (23/25) |
 | İş kuralları (BR-01…06), yürütme | %100 (6/6) | %100 (6/6) |
-| Fail içeren gereksinim | NFR-06 | NFR-06 |
-| Hiçbir testi yürütülmemiş | FR-02, NFR-05 | FR-02, NFR-05, NFR-01 (v1.0'da Pass) |
+| Fail içeren gereksinim | FR-04…10, FR-14 (sesli testler), NFR-06 | FR-03 (BUG-07), NFR-06 |
+| Hiçbir testi yürütülmemiş | NFR-05 | NFR-05, NFR-01 (v1.0'da Pass) |
 
-UAT'nin zorunlu 6 kabul kriterinin (AC-01.1, 03.1, 03.2, 04.1, 05.1, 06.1) her birinin en az bir otomatik testi her iki sürümde Pass; sesli sistem testleri ve UAT henüz yapılmadı.
+v1.1'de Fail içeren gereksinim sayısının düşmesi kısmen 6 sesli testin Blocked kalmasından gelir; bu testler kota açılınca yeniden yürütülmeden v1.1 için sesli akışta iyileşme iddia edilemez.
+
+UAT'nin zorunlu 6 kabul kriterinin (AC-01.1, 03.1, 03.2, 04.1, 05.1, 06.1) her birinin en az bir otomatik birim/entegrasyon testi her iki sürümde Pass. Sesli sistem testlerinde v1.0'da AC-01.1 ve AC-06.1 geçti; AC-03.1 (TC-S-03), AC-04.1 (TC-S-04) ve AC-05.1 (TC-S-05) Fail. UAT henüz yapılmadı.
 
 ## 4. Kod kapsamı
 
@@ -76,17 +80,17 @@ UAT'nin zorunlu 6 kabul kriterinin (AC-01.1, 03.1, 03.2, 04.1, 05.1, 06.1) her b
 | | v1.0 | v1.1 |
 |---|---|---|
 | KSLOC (Radon) | 2,273 | 2,298 |
-| Bu sürümün testlerinde bulunan hata | 5 (BUG-01…05) | 1 (BUG-06) |
-| **Hata yoğunluğu (hata / KSLOC)** | **2,20** | **0,44** |
-| Severity (C / H / M / L) | 0 / 2 / 2 / 1 | 0 / 0 / 1 / 0 |
-| Düzeltilip retest'i geçen | 5 / 5 | 0 / 1 |
-| **Kapanma oranı (toplam)** | | **%83,3** (5/6) |
-| Açık | | 1 (BUG-06, Medium/P3) |
+| Bu sürümün testlerinde bulunan hata | 8 (BUG-01…05; BUG-07, 08, 09 sesli testlerde) | 1 (BUG-06) |
+| **Hata yoğunluğu (hata / KSLOC)** | **3,52** | **0,44** |
+| Severity (C / H / M / L) | 0 / 2 / 5 / 1 | 0 / 0 / 1 / 0 |
+| Düzeltilip retest'i geçen | 5 / 8 | 0 / 1 |
+| **Kapanma oranı (toplam)** | | **%55,6** (5/9) |
+| Açık | | 4 (BUG-06…09, hepsi Medium) |
 
-- BUG-06'nın kaynağı v1.0 kodunda da vardı; v1.1 testinde bulunduğu için v1.1 satırında sayıldı. v1.0 koduna ait toplam bulunan hata 6 alınırsa v1.0 hata yoğunluğu 2,64 hata/KSLOC olur.
-- Altı hatanın altısı da sohbet katmanında (`chat/`, `web/chat_routes.py`); 2'si (BUG-02, BUG-06) modelin araç çağırmaması gibi yalnızca gerçek LLM'de görülen davranıştan doğuyor.
-- "Kapanma": düzeltme v1.1 dalında ve retest geçti (Issue etiketi "durum: resolved"); Issue'lar PR #9 `main`'e birleşince kapanır.
-- Birleştirmeden önce kod incelemesinde 16 bulgu (5'i onay şartı), CI statik analizinde 7 Ruff bulgusu ve 1 yüksek karmaşıklık yakalandı; bunlar sürüme girmediği için hata yoğunluğuna dahil değildir (Code_Review_Report, Static_Analysis_Report).
+- BUG-06'nın kaynağı v1.0 kodunda da vardı; v1.1 testinde bulunduğu için v1.1 satırında sayıldı. v1.0 koduna ait bulunan hata 9 alınırsa v1.0 hata yoğunluğu 3,96 hata/KSLOC olur.
+- Dokuz hatanın sekizi sohbet katmanında (`chat/`, `web/chat_routes.py`), biri (BUG-07) arama modülünde (`domain/search.py`). Dördü (BUG-02, 06, 08, 09) modelin araç seçimi veya tarih yorumu gibi yalnızca gerçek LLM'de görülen davranışlardan doğuyor.
+- "Kapanma": düzeltme v1.1 dalında ve retest geçti (Issue etiketi "durum: resolved"); Issue'lar PR #9 `main`'e birleşince kapanır. BUG-06…09 açık ve v1.1'e alınmadı.
+- Birleştirmeden önce kod incelemesinde 16 bulgu (5'i onay şartı), CI statik analizinde 7 Ruff bulgusu ve 1 yüksek karmaşıklık yakalandı; bunlar sürüme girmediği için hata yoğunluğuna dahil değildir.
 
 ## 6. Statik metrikler
 
@@ -109,4 +113,4 @@ UAT'nin zorunlu 6 kabul kriterinin (AC-01.1, 03.1, 03.2, 04.1, 05.1, 06.1) her b
 
 ## 8. Yorum
 
-v1.1, hata düzeltmeleri ve CR-01'le birlikte Pass oranını, kod kapsamını ve NFR-06 sonucunu iyileştirdi; regresyonda geçen hiçbir test kalmadı. En zayıf iki ölçü yürütme kapsamı (insan gerektiren 10–11 test) ve NFR-06'dır. Hata yoğunluğunun sohbet katmanında toplanması, bu modüldeki değişikliklerde gerçek servisli ölçümlerin (NFR-02, NFR-06) regresyona her zaman dahil edilmesini gerektiriyor.
+v1.1, hata düzeltmeleri ve CR-01'le birlikte otomatik testlerde Pass oranını, kod kapsamını ve NFR-06 sonucunu iyileştirdi; regresyonda geçen hiçbir otomatik test kalmadı. Sesli sistem testleri (yapay ses) v1.0'da 4 başarısızlık ve 3 yeni hata ortaya çıkardı; v1.1'deki sesli testlerin çoğu kota yüzünden Blocked. En zayıf ölçüler sesli akış, NFR-06 ve insan gerektiren testlerdir (NFR-05, NFR-08). Hata yoğunluğunun sohbet katmanında toplanması, bu modüldeki değişikliklerde gerçek servisli ölçümlerin (NFR-02, NFR-06) regresyona her zaman dahil edilmesini gerektiriyor.

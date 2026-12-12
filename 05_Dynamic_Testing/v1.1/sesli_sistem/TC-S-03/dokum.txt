@@ -1,0 +1,35 @@
+TC-S-03 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet, o ilan.
+[girdi] Pazartesi saat on dörtte gelebilir miyim?
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[girdi] Hayır, yanlış.
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[girdi] Evet, doğru.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): Evet, o ilan.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): Pazartesi saat 14'te gelebilir miyim?
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555-0000001.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): Hayır, yanlış.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555-0000001.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): Evet doğru.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+
+PANEL D-1 /panel/randevular:
+Randevularım
+Tarih	Saat	İlan	Müşteri	Telefon	Buluşma noktası
+12.12.2026	23:00	1024	Can Yıldız	05550000012	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+13.12.2026	01:00	1024	Ayşe Demir	05550000011	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)

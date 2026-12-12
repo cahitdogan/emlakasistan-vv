@@ -1,0 +1,25 @@
+INFO:     Started server process [15027]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50840 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50852 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50856 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50852 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50860 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50860 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:51:15,968 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:51:16,663 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:51:17,449 INFO emlakasistan.ses: SURE gorusme=587765e3-9478-4c17-8783-0964bb24fa59 stt_ms=425 llm_ms=695 tts_ms=776 toplam_ms=1904
+INFO:     127.0.0.1:48792 - "POST /api/gorusme/587765e3-9478-4c17-8783-0964bb24fa59/ses HTTP/1.1" 200 OK
+2026-12-12 18:51:29,780 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:51:30,138 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-12 18:51:30,140 WARNING emlakasistan.sohbet: LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2026-12-12 18:51:30,770 INFO emlakasistan.ses: SURE gorusme=587765e3-9478-4c17-8783-0964bb24fa59 stt_ms=710 llm_ms=356 tts_ms=628 toplam_ms=1699
+INFO:     127.0.0.1:51836 - "POST /api/gorusme/587765e3-9478-4c17-8783-0964bb24fa59/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52436 - "POST /api/gorusme/587765e3-9478-4c17-8783-0964bb24fa59/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15027]

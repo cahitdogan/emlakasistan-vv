@@ -1,0 +1,35 @@
+TC-S-12 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet, o ilan.
+[girdi] Kaçıncı katta, aidatı ne kadar?
+[girdi] İki bin elli bir numaralı arsa için aradım.
+[girdi] Evet, o ilan.
+[girdi] İmar durumu nedir?
+[girdi] Pazartesi saat on bire randevu almak istiyorum.
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır iki.
+[girdi] Evet, doğru.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet o ilan.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Kaçıncı katta aidatı ne kadar?
+ASİSTAN: 1024 numaralı ilan 3. katta, aidatı 750 TL.
+MÜŞTERİ (STT): İki bin elli bir numaralı arsa için aradın.
+ASİSTAN: 2051 numaralı ilan, Gazi Kemal'de 2.750.000 TL satılık 500 metrekare arsa. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet o ilan.
+ASİSTAN: Tamam, 2051 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): İmar durumu nedir?
+ASİSTAN: Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Pazartesi saat 11'e randevu almak istiyorum.
+ASİSTAN: yarın 11:00 uygun değil: Danışman bu saatte müsait değil; randevu danışmanın müsait aralığına sığmıyor. O gün boş saat yok. Uygun saatler: 14 Aralık Pazartesi 09:00, 09:30 ve 10:00; hangisi size uygun? Randevu için adınızı ve telefonunuzu alacağım; bu bilgiler yalnızca randevunuz için kullanılır, aydınlatma metni ekranda.
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555 000002.
+ASİSTAN: Uygun saatler: 14 Aralık Pazartesi 09:00, 09:30 ve 10:00; hangisi size uygun?
+MÜŞTERİ (STT): Evet doğru.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)

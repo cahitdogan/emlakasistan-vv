@@ -12,7 +12,7 @@ EmlakAsistan, emlak ofisinin web sitesinde müşteriyle Türkçe sesli konuşan,
 | `02_Test_Planning/` | Gereksinim yorumları ve teknik kararlar, risk analizi, STP, test tasarımları, Test_Cases, RTM, Test_Data | Tamamlandı (v1.0, kod öncesi) |
 | `03_Application/` | Kaynak kod ve testler | v1.0 (`b9de491`); v1.1 aday `493f6e1` (PR #9) |
 | `04_Static_Verification/` | Code Review ve Static Analysis raporları, statik analiz ham çıktıları (`kanit/`) | Taslak |
-| `05_Dynamic_Testing/` | Unit, Integration, System test raporları, Coverage_Report, `v1.0/` ve `v1.1/` ham çıktılar | Taslak; sesli sistem testleri, TC-N-05, TC-N-08 yürütülmedi |
+| `05_Dynamic_Testing/` | Unit, Integration, System test raporları, Coverage_Report, `v1.0/` ve `v1.1/` ham çıktılar | Taslak; sesli sistem testleri yapay sesle yürütüldü (v1.1'de 6'sı kota yüzünden Blocked), TC-N-05 ve TC-N-08 yürütülmedi |
 | `06_Validation/` | UAT raporu | UAT yapılmadı |
 | `07_Defect_Management/` | Bug_Report, Change Request (CR-01), Regression Test raporu | Taslak |
 | `08_Final_Assessment/` | Quality Metrics, V&V Summary, Individual Contributions, AI Usage Declaration | Taslak (UAT öncesi; katkı ve AI beyanında üyelerin kendi bölümleri bekleniyor) |

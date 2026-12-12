@@ -1,0 +1,33 @@
+INFO:     Started server process [16162]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53020 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53030 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53044 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53030 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53058 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53058 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:53:46,632 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:53:46,828 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-12 18:53:46,830 WARNING emlakasistan.sohbet: LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2026-12-12 18:53:48,083 INFO emlakasistan.ses: SURE gorusme=a75b21b7-b130-4a21-9b66-35142c354b3d stt_ms=530 llm_ms=188 tts_ms=1250 toplam_ms=1979
+INFO:     127.0.0.1:34670 - "POST /api/gorusme/a75b21b7-b130-4a21-9b66-35142c354b3d/ses HTTP/1.1" 200 OK
+2026-12-12 18:54:00,825 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:54:01,208 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-12 18:54:01,210 WARNING emlakasistan.sohbet: LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2026-12-12 18:54:01,986 INFO emlakasistan.ses: SURE gorusme=a75b21b7-b130-4a21-9b66-35142c354b3d stt_ms=620 llm_ms=380 tts_ms=774 toplam_ms=1779
+INFO:     127.0.0.1:48536 - "POST /api/gorusme/a75b21b7-b130-4a21-9b66-35142c354b3d/ses HTTP/1.1" 200 OK
+2026-12-12 18:54:15,357 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:54:15,710 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-12 18:54:15,711 WARNING emlakasistan.sohbet: LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2026-12-12 18:54:16,410 INFO emlakasistan.ses: SURE gorusme=a75b21b7-b130-4a21-9b66-35142c354b3d stt_ms=754 llm_ms=351 tts_ms=696 toplam_ms=1806
+INFO:     127.0.0.1:55918 - "POST /api/gorusme/a75b21b7-b130-4a21-9b66-35142c354b3d/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55932 - "POST /api/gorusme/a75b21b7-b130-4a21-9b66-35142c354b3d/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [16162]

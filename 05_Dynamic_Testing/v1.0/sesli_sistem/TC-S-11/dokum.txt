@@ -1,0 +1,14 @@
+TC-S-11 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[anlamsız ses] Hımm. Iıı, şey, mmm.
+[anlamsız ses] Ehh, hmm, ıııh.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Hın, tışşey, məməme.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+MÜŞTERİ (STT): Eh, hemen hemen gülüz.
+ASİSTAN: Sizi anlamakta zorlanıyorum. İsterseniz görüşmeyi bir danışmanımıza aktarabilirim; danışmanınız size döner.
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)

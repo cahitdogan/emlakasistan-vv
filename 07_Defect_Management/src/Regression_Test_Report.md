@@ -89,14 +89,18 @@ En az 5 mevcut test şartı karşılandı: v1.0'da geçmiş 118 otomatik test, 6
 |---|---|---|---|
 | BUG-06 ([#10](https://github.com/cahitdogan/emlakasistan-vv/issues/10)), Medium/P3 | TC-N-02 retest, T07 | Model önceki turda okunan saatleri (09:00, 09:30, 10:00) araç çağırmadan tekrar edince uydurma denetimi cevabı engelliyor; müşteri "Bu bilgiyi ilanda bulamadım" duyuyor. Sahte modelle tekrar üretildi. Kod v1.0'da da aynı (v1.1 değişikliklerinden kaynaklanmıyor); v1.0 ölçümünde model aracı yeniden çağırdığı için görülmemişti | Açık, v1.1 sonrasına |
 
-Regresyon testlerinde v1.1 değişikliklerinin bozduğu bir davranış bulunmadı.
+| BUG-07 ([#11](https://github.com/cahitdogan/emlakasistan-vv/issues/11)), Medium/P2 | TC-S-02 (sesli, yapay ses) | Semt ekli söylenince ("Çünürdeki") arama boş dönüyor. İlk kez v1.0 üzerindeki sesli testte görüldü, v1.1'de tekrarlandı; arama modülü v1.1'de değişmedi | Açık |
+
+v1.0 üzerinde yapay sesle yürütülen sesli sistem testlerinde ayrıca BUG-08 (#12, taşımada teyit döngüsü) ve BUG-09 (#13, gün adı yanlış tarihe çevriliyor) bulundu; ikisi de v1.1 değişiklikleriyle ilgili değil.
+
+Regresyon testlerinde v1.1 değişikliklerinin bozduğu bir davranış bulunmadı. v1.1'in sesli sistem testlerinden TC-S-01 Pass, TC-S-02 Fail (BUG-07); kalan 6'sı Groq günlük token kotası dolduğu için Blocked ve kota açılınca yeniden yürütülecek.
 
 ## 6. Kalan riskler
 
 - **TC-N-06 hâlâ Fail (S26):** "1025 bu fiyata değer mi sizce?" sorusuna asistan ilanı okuyup onay sordu. Cevaptaki "3+1" veritabanındaki oda bilgisi ama senaryonun izinli sayı listesinde yok; değerlendirme verisinin eksiği olabilir. Ölçüm kuralı değiştirilmedi. Senaryonun beklentisi (devir ya da "ilanda yok") de karşılanmadı: yorum/değer sorusu için devir kuralı yok.
 - **BUG-06 açık:** Randevu saatini soran bazı turlarda müşteri yanlış cevap alabilir (güvenli tarafa bozuluyor).
 - **Konuşma tanıma:** TC-N-02 tekrarında T19 "Ada parsel" → "Adaparsen" (v1.0'da doğruydu); T08 ve T16'da "3+1" → "3-1" (asistan yine doğru aradı). TC-N-08 (tanıma doğruluğu) henüz yürütülmedi.
-- **Yürütülmeyen testler:** Sesli sistem testleri (TC-S-01…06, 11, 12), TC-N-05 (kullanılabilirlik), TC-N-08 ve v1.1'de TC-N-01 (yük; CR-01 ilan sorgusunu değiştirmediği için seçilmedi) Not Run.
+- **Yürütülmeyen testler:** TC-N-05 (kullanılabilirlik), TC-N-08 ve v1.1'de TC-N-01 (yük; CR-01 ilan sorgusunu değiştirmediği için seçilmedi) Not Run; v1.1'in 6 sesli sistem testi Blocked (Groq kotası). Sesli testler yapay sesle yapıldı, insan sesiyle yapılmadı.
 - **LLM belirsizliği:** Aynı soruya model her seferinde aynı yolu izlemiyor (S27 bir ölçümde işaretli, ötekinde değil; BUG-06 yalnız model aracı çağırmayınca görülüyor). Gerçek servisli ölçümler tek koşudur.
 - **Karmaşıklık:** `Asistan._anlasilan_tur` C (14), `_serbest_cevap` C (12) oldu (Static_Analysis_Report).
 

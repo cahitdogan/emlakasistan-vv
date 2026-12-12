@@ -1,0 +1,35 @@
+INFO:     Started server process [11340]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45792 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45806 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45806 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45816 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45832 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45832 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:40:01,243 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:40:02,317 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:03,136 INFO emlakasistan.ses: SURE gorusme=5a5ac8fa-257d-43be-b113-d16944974fc1 stt_ms=492 llm_ms=1073 tts_ms=811 toplam_ms=2384
+INFO:     127.0.0.1:33534 - "POST /api/gorusme/5a5ac8fa-257d-43be-b113-d16944974fc1/ses HTTP/1.1" 200 OK
+2026-12-12 18:40:17,179 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:40:17,971 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:18,738 INFO emlakasistan.ses: SURE gorusme=5a5ac8fa-257d-43be-b113-d16944974fc1 stt_ms=583 llm_ms=790 tts_ms=761 toplam_ms=2140
+INFO:     127.0.0.1:56212 - "POST /api/gorusme/5a5ac8fa-257d-43be-b113-d16944974fc1/ses HTTP/1.1" 200 OK
+2026-12-12 18:40:33,080 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:40:33,964 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:34,785 INFO emlakasistan.ses: SURE gorusme=5a5ac8fa-257d-43be-b113-d16944974fc1 stt_ms=746 llm_ms=884 tts_ms=815 toplam_ms=2449
+INFO:     127.0.0.1:44096 - "POST /api/gorusme/5a5ac8fa-257d-43be-b113-d16944974fc1/ses HTTP/1.1" 200 OK
+2026-12-12 18:40:49,179 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:40:49,946 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:50,770 INFO emlakasistan.ses: SURE gorusme=5a5ac8fa-257d-43be-b113-d16944974fc1 stt_ms=712 llm_ms=766 tts_ms=820 toplam_ms=2302
+INFO:     127.0.0.1:32972 - "POST /api/gorusme/5a5ac8fa-257d-43be-b113-d16944974fc1/ses HTTP/1.1" 200 OK
+2026-12-12 18:41:06,050 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:41:06,766 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:41:07,747 INFO emlakasistan.ses: SURE gorusme=5a5ac8fa-257d-43be-b113-d16944974fc1 stt_ms=782 llm_ms=716 tts_ms=975 toplam_ms=2477
+INFO:     127.0.0.1:58386 - "POST /api/gorusme/5a5ac8fa-257d-43be-b113-d16944974fc1/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34960 - "POST /api/gorusme/5a5ac8fa-257d-43be-b113-d16944974fc1/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11340]

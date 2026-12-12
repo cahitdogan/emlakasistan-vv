@@ -1,0 +1,20 @@
+INFO:     Started server process [9588]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33210 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45046 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45046 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45056 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45066 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34760 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34760 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:35:31,050 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:35:31,741 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:35:32,755 INFO emlakasistan.ses: SURE gorusme=0ba604bd-10d6-4924-94c2-eeb10e1e2ac4 stt_ms=936 llm_ms=688 tts_ms=1005 toplam_ms=2638
+INFO:     127.0.0.1:37748 - "POST /api/gorusme/0ba604bd-10d6-4924-94c2-eeb10e1e2ac4/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43026 - "POST /api/gorusme/0ba604bd-10d6-4924-94c2-eeb10e1e2ac4/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9588]

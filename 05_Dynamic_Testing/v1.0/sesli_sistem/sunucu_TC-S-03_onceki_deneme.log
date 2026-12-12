@@ -1,0 +1,46 @@
+INFO:     Started server process [9012]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53954 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53960 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53960 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53966 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53976 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44266 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44266 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:32:34,926 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:32:35,529 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:32:36,417 INFO emlakasistan.ses: SURE gorusme=b41411e7-e95c-41de-ba49-799f70664e54 stt_ms=476 llm_ms=600 tts_ms=882 toplam_ms=1966
+INFO:     127.0.0.1:38190 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/ses HTTP/1.1" 200 OK
+2026-12-12 18:32:48,010 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:32:48,844 INFO emlakasistan.ses: SURE gorusme=b41411e7-e95c-41de-ba49-799f70664e54 stt_ms=603 llm_ms=0 tts_ms=828 toplam_ms=1436
+INFO:     127.0.0.1:43448 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/ses HTTP/1.1" 200 OK
+2026-12-12 18:33:03,310 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:33:04,332 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:33:05,404 INFO emlakasistan.ses: SURE gorusme=b41411e7-e95c-41de-ba49-799f70664e54 stt_ms=1025 llm_ms=1021 tts_ms=1061 toplam_ms=3116
+INFO:     127.0.0.1:56412 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/ses HTTP/1.1" 200 OK
+2026-12-12 18:33:28,630 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:33:29,498 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:33:30,434 INFO emlakasistan.ses: SURE gorusme=b41411e7-e95c-41de-ba49-799f70664e54 stt_ms=614 llm_ms=867 tts_ms=931 toplam_ms=2416
+INFO:     127.0.0.1:56536 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/ses HTTP/1.1" 200 OK
+2026-12-12 18:33:47,990 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:33:48,696 INFO emlakasistan.ses: SURE gorusme=b41411e7-e95c-41de-ba49-799f70664e54 stt_ms=676 llm_ms=0 tts_ms=702 toplam_ms=1381
+INFO:     127.0.0.1:45792 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/ses HTTP/1.1" 200 OK
+2026-12-12 18:34:04,009 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:34:04,822 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:34:06,000 INFO emlakasistan.ses: SURE gorusme=b41411e7-e95c-41de-ba49-799f70664e54 stt_ms=754 llm_ms=812 tts_ms=1173 toplam_ms=2743
+INFO:     127.0.0.1:45484 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/ses HTTP/1.1" 200 OK
+2026-12-12 18:34:23,211 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:34:24,143 INFO emlakasistan.ses: SURE gorusme=b41411e7-e95c-41de-ba49-799f70664e54 stt_ms=849 llm_ms=0 tts_ms=910 toplam_ms=1779
+INFO:     127.0.0.1:47858 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "POST /api/gorusme/b41411e7-e95c-41de-ba49-799f70664e54/kapat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "GET /panel/giris HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "GET /static/site.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56622 - "POST /panel/giris HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:56622 - "GET /panel/randevular HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56622 - "GET /panel/randevular HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9012]

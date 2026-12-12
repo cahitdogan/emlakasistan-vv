@@ -20,14 +20,14 @@
 
 ## 1. Özet
 
-EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime göre geliştirildi ve kod yazılmadan önce hazırlanan test planına (STP) göre doğrulandı. v1.0'dan sonra gerçek servislerle yapılan ölçümlerde 5 hata bulundu; v1.1'de beşi test önce yaklaşımıyla düzeltildi, bir değişiklik talebi (CR-01) uygulandı ve retest/regresyon yapıldı. v1.1 testlerinde 1 yeni hata (BUG-06) bulundu ve açık kaldı.
+EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime göre geliştirildi ve kod yazılmadan önce hazırlanan test planına (STP) göre doğrulandı. v1.0'dan sonra gerçek servislerle yapılan ölçümlerde 5 hata bulundu; v1.1'de beşi test önce yaklaşımıyla düzeltildi, bir değişiklik talebi (CR-01) uygulandı ve retest/regresyon yapıldı. v1.1 testlerinde 1 yeni hata (BUG-06), v1.0 üzerinde yapay sesle yürütülen sesli sistem testlerinde 3 yeni hata (BUG-07, 08, 09) bulundu; dördü açık.
 
 | Ana sonuç | v1.0 | v1.1 |
 |---|---|---|
-| Yürütülen test / katalog | 129 / 139 | 137 / 148 |
-| Pass oranı | %99,2 | %99,3 |
+| Yürütülen test / katalog | 137 / 139 | 139 / 148 (6 Blocked) |
+| Pass oranı | %96,4 | %98,6 |
 | Deyim / dal kapsamı | %91,8 / %82,1 | %92,2 / %83,2 |
-| Açık hata | 5 | 1 |
+| Açık hata | 5 | 4 |
 | NFR-06 (uydurma bilgi sıfır) | Fail (17/30) | Fail (1/30) |
 | UAT | Yapılmadı | — |
 
@@ -39,7 +39,7 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 | Test planı ve tasarımı (EP, BVA, karar tablosu, durum geçişi, hata tahmini); kod öncesi commit `cda6918` | Planlama | `Software_Test_Plan.pdf`, `Test_Design.pdf`, `Test_Cases.xlsx`, `Traceability_Matrix.xlsx` |
 | Kod incelemesi: PR #2 ve #3, iki yönlü | Doğrulama (statik) | `04_Static_Verification/Code_Review_Report.pdf` |
 | Statik analiz: Ruff, Bandit, Radon (CI) | Doğrulama (statik) | `04_Static_Verification/Static_Analysis_Report.pdf` |
-| Birim, entegrasyon, sistem testleri; kapsam | Doğrulama (dinamik) | `05_Dynamic_Testing/*_Test_Report.pdf`, `Coverage_Report/` |
+| Birim, entegrasyon, sistem testleri (sesli olanlar yapay sesle); kapsam | Doğrulama (dinamik) | `05_Dynamic_Testing/*_Test_Report.pdf`, `Coverage_Report/` |
 | NFR ölçümleri (k6, gerçek Groq, Piper) | Doğrulama / geçerleme | `System_Test_Report.pdf` |
 | Hata yönetimi (GitHub Issues), CR, retest, regresyon | Bakım | `07_Defect_Management/` |
 | UAT (işverenin kabul kriterleriyle, eşleştirilmiş grup) | Geçerleme | `06_Validation/UAT_Report.pdf` (**henüz yapılmadı**) |
@@ -48,9 +48,9 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 
 | Kriter | Durum | Açıklama |
 |---|---|---|
-| 1. Bütün FR/NFR en az bir tamamlanmış testle değerlendirilmiş | **Karşılanmadı** | Yürütme kapsamı v1.1'de %88 (22/25). FR-02 ve NFR-05 yalnızca elle yapılacak testlerle kapsanıyor; NFR-01 v1.0'da ölçüldü (Pass), v1.1'de değişiklikten etkilenmediği için tekrarlanmadı |
-| 2. Açık Critical hata yok; açık High hatalar gerekçeli | **Karşılandı** | Açık hata yalnızca BUG-06 (Medium/P3) |
-| 3. Yürütülen testlerin ≥ %95'i Pass | **Karşılandı** | %99,3 |
+| 1. Bütün FR/NFR en az bir tamamlanmış testle değerlendirilmiş | **Karşılanmadı** | Yürütme kapsamı v1.0'da %96 (24/25), v1.1'de %92 (23/25). NFR-05 (kullanılabilirlik) yürütülmedi; NFR-01 v1.0'da ölçüldü (Pass), v1.1'de tekrarlanmadı |
+| 2. Açık Critical hata yok; açık High hatalar gerekçeli | **Karşılandı** | Açık hatalar BUG-06…09, hepsi Medium |
+| 3. Yürütülen testlerin ≥ %95'i Pass | **Karşılandı** | v1.0 %96,4, v1.1 %98,6 |
 | 4. Deyim ≥ %80, dal ≥ %70 | **Karşılandı** | %92,2 / %83,2 |
 | 5. UAT kararı "Kabul" veya "Koşullu kabul" | **Bekliyor** | UAT yapılmadı |
 
@@ -63,24 +63,28 @@ EmlakAsistan, SRS v2'deki 16 fonksiyonel ve 9 fonksiyonel olmayan gereksinime g�
 | BUG-03 (#6) "Bina" → 1000 | High / P1 | TC-N-02 | Resolved, retest Pass |
 | BUG-04 (#7) soru yutuluyor | Medium / P2 | TC-N-02 | Resolved, retest Pass |
 | BUG-05 (#8) özür seslendirilmiyor | Low / P4 | TC-N-07 | Resolved, retest Pass |
-| BUG-06 (#10) önceki turun saatleri engelleniyor | Medium / P3 | TC-N-02 (v1.1) | Açık |
+| BUG-06 (#10) grounding meşru sayıları engelliyor | Medium / P3 | TC-N-02 (v1.1), sesli testler | Açık |
+| BUG-07 (#11) semt ekli söylenince arama boş | Medium / P2 | TC-S-02 (sesli) | Açık |
+| BUG-08 (#12) taşımada telefon teyidi döngüsü | Medium / P2 | TC-S-05 (sesli) | Açık |
+| BUG-09 (#13) gün adı yanlış tarihe çevriliyor | Medium / P2 | TC-S-12 (sesli) | Açık |
 | CR-01 uç uca müsait aralıklar | Değişiklik talebi | Y-02 | Uygulandı (v1.1) |
 
-Hata yoğunluğu v1.0'da 2,20, v1.1'de 0,44 hata/KSLOC; kapanma oranı %83,3 (Quality_Metrics_Report).
+Hata yoğunluğu v1.0'da 3,52, v1.1'de 0,44 hata/KSLOC; kapanma oranı %55,6 (Quality_Metrics_Report).
 
 ## 5. Kalan riskler
 
 | Risk | Etki | Önerilen işlem |
 |---|---|---|
 | NFR-06 ölçütü karşılanmıyor (S26) | Yorum sorusunda asistan devretmek yerine ilanı okuyor; değerlendirme verisinde "3+1" izinli değil | Senaryo verisinin işverenle birlikte gözden geçirilmesi; yorum/değer soruları için devir kuralı (FR-11) değerlendirmesi |
-| BUG-06 açık | Randevu saatini soran bazı turlarda "bulamadım" cevabı | Önceki asistan turlarındaki sayıların izinli kümeye eklenmesi; önce test |
-| Sesli sistem testleri, NFR-05, NFR-08, UAT yapılmadı | Ürünün gerçek kullanıcıyla geçerlemesi eksik; tanıma doğruluğu bilinmiyor (gözlem: "3+1" → "3-1", "Ada parsel" → "Adaparsen") | Sunumdan önce yürütülmesi; sonuçlar bu rapora eklenir |
+| BUG-06…09 açık | Sesli akışta randevu, taşıma ve tarifle arama bazı durumlarda tamamlanamıyor; müşteri yanlış ya da anlamsız cevap alıyor | Hepsi Medium/P2–P3; sesli testlerin gösterdiği en etkili düzeltmeler: grounding izinli kümesinin genişletilmesi (BUG-06), semt eşleştirme (BUG-07), doğrulanmış telefonda teyidin atlanması (BUG-08), gün adı → tarih (BUG-09); her biri önce test |
+| Sesli testler yapay sesle yapıldı; v1.1'de 6'sı Blocked | Gerçek kullanıcı sesiyle davranış bilinmiyor; çok sıfırlı telefonlar sesle zor tanınıyor | UAT ve insanla sesli denemeler; kota açılınca v1.1 sesli testlerinin tekrarı; telefon için yazılı giriş seçeneğinin öne çıkarılması |
+| NFR-05, NFR-08, UAT yapılmadı | Ürünün gerçek kullanıcıyla geçerlemesi eksik; tanıma doğruluğu bilinmiyor (gözlem: "3+1" → "3-1", "Ada parsel" → "Adaparsen") | Sunumdan önce yürütülmesi; sonuçlar bu rapora eklenir |
 | Gerçek servis ölçümleri tek koşu | LLM aynı soruda farklı yol izleyebiliyor | Kritik ölçümlerin tekrarlanması |
 | Sohbet katmanında karmaşıklık artışı | Bakım | `_anlasilan_tur` yeniden düzenlenmesi |
 
 ## 6. Teslim değerlendirmesi
 
-v1.1, v1.0'a göre bütün ölçülerde iyileşmiştir ve regresyon göstermemiştir. Ancak STP'nin çıkış kriterlerinden ikisi (gereksinim yürütme kapsamı ve UAT) henüz karşılanmadığı ve NFR-06 Fail olduğu için **bu tarihte nihai kabul önerilmez**. Önerilen karar: UAT ve elle yapılacak testler tamamlandıktan sonra, NFR-06 ve BUG-06 kalan risk olarak kaydedilerek **koşullu kabul**. Bu rapor UAT sonuçlarıyla güncellenecektir.
+v1.1, v1.0'a göre otomatik testlerde, kod kapsamında ve NFR-06'da iyileşmiştir ve regresyon göstermemiştir. Ancak yapay sesli sistem testleri sesli akışta 4 başarısızlık ve 3 yeni hata (BUG-07…09) ortaya çıkardı, v1.1'in sesli testleri kota yüzünden tamamlanamadı, STP'nin iki çıkış kriteri (gereksinim yürütme kapsamı ve UAT) karşılanmadı ve NFR-06 Fail. Bu nedenle **bu tarihte nihai kabul önerilmez**. Önerilen karar: BUG-06…09 için düzeltme (v1.2) ya da kalan risk olarak kayıt, UAT ve kullanılabilirlik testi tamamlandıktan sonra **koşullu kabul**. Bu rapor UAT sonuçlarıyla güncellenecektir.
 
 ## 7. Onay
 
