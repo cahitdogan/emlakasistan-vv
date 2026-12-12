@@ -423,6 +423,25 @@ tc("TC-I-21b", ["NFR-03", "FR-13", "FR-12"], [], "Panel formlarında yetki hatas
    "EP", N, PRE_SEED + " D-1 girişli; D-2'nin aralığı ve devri var.", "D-2 adına aralık ekleme, silme, devir kapatma",
    "Üç form POST edilir", "Üçü de 403 ve HTML 'yetkiniz yok'; veri değişmez", "EP-5", AUTO)
 
+# ---------------------------------------------------------------- v1.1: hata düzeltmelerini yakalayan testler (BUG-01…BUG-04)
+tc("TC-U-94", ["NFR-08", "FR-06"], [], "'Bina' ve 'onu' sayıya dönüştürülmez (BUG-03)", UNIT, "Error Guessing", N,
+   "-", "'Bina kaç yaşında?', 'onu görmek istiyorum', 'on bine kadar', 'ikiye kadar'", "normallestir()",
+   "İlk ikisi aynen kalır; '10000 kadar'; '2 kadar'", "EG-1", AUTO)
+tc("TC-U-95", ["NFR-06", "NFR-08", "FR-06"], [], "Ayırıcılı, ondalıklı ve saat biçimli rakamlar bölünmez (BUG-01)", UNIT,
+   "Error Guessing", P, "Araç sonucu: fiyat 3200000; imar 'Konut, emsal 0,30'.",
+   "'3.200.000 TL', 'emsal 0,30', '18.000 TL', '14:30', '1,5 milyon'", "normallestir() ve dogrula_cevap()",
+   "İlk dördü aynen kalır; 1500000; doğru fiyat ve emsal içeren cevap geçer", "EG-2", AUTO)
+tc("TC-U-96", ["FR-06", "NFR-06"], ["AC-02.2"], "Model araç çağırmadan alan adı döndürürse 'ilanda yok' denir (BUG-02)",
+   UNIT, "Error Guessing", N, PRE_SEED + " 1024 onaylı.", "Sahte LLM'in araçsız cevabı: 'asansör', 'balkon', 'tadilat'",
+   "tur_isle()", "Cevap 'Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.'", "EG-2", AUTO)
+tc("TC-U-97", ["FR-03", "FR-06"], ["AC-01.1"], "Aday ilan numarasıyla sorulan soru aynı turda cevaplanır (BUG-04)", UNIT,
+   "State Transition", P, PRE_SEED + " Okunan adaylar 1025, 1026.", "'1025 numaralı ilanın fiyatı ne kadar?', '1026 olsun'",
+   "tur_isle()", "1025 onaylanır ve '1025 numaralı ilan fiyatı 3.200.000 TL.'; ikincisinde yalnızca seçim, LLM çağrılmaz",
+   "ST-1", AUTO)
+tc("TC-I-22", ["NFR-07", "FR-01"], [], "STT hatasında özür mesajı seslendirilir ve transkripte yazılır (BUG-05)", INT,
+   "Error Guessing", N, PRE_SEED + " Sahte STT hata verir.", "Geçerli 1 sn WAV", "POST /api/gorusme/{id}/ses",
+   "200; 'teknik bir sorun'; ses alanı dolu; transkriptin son turu asistanın özrü", "EG-4", AUTO)
+
 # ---------------------------------------------------------------- SYSTEM: fonksiyonel uçtan uca
 SYS_PRE = "Uygulama v1.0 çalışıyor; `seed --uat` verisi yüklü; gerçek STT/LLM/TTS; Chrome; mikrofon izni verildi."
 tc("TC-S-01", ["FR-01", "FR-02", "FR-03"], ["AC-01.1", "AC-01.3"], "Karşılama ve ilan numarasıyla tanıma (sesli)", SYS, "EP", P,

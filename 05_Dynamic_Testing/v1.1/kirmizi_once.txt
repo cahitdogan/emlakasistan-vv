@@ -1,0 +1,10 @@
+# v1.1 hata testleri, düzeltme ÖNCESİ: uygulama kodu v1.0 (b9de491) ile aynı, yalnız yeni testler eklendi. Beklenen: hepsi kırmızı.
+=========================== short test summary info ============================
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_94_bina_ve_onu_sayiya_donmez
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_95_ayiricili_ve_ondalikli_sayilar_bolunmez
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur[asans\xf6r]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur[balkon]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur[tadilat]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_97_aday_numarasiyla_sorulan_soru_cevaplanir
+FAILED tests/integration/test_sohbet_akislari.py::test_TC_I_22_stt_hatasinda_ozur_seslendirilir_ve_transkripte_yazilir
+================= 7 failed, 38 deselected, 1 warning in 1.05s ==================

@@ -212,3 +212,54 @@ def test_TC_U_93_randevu_sira_ile_secilir_id_ile_karismaz(session, clock, gorusm
     assert b.durum["bekleyen"] == {"islem": "iptal", "randevu_id": 5}
     assert randevu_iptal(b, sira=None).son_cevap.startswith("Hangi randevuyla")
     assert randevu_iptal(b, sira=7).son_cevap.startswith("Hangi randevuyla")
+
+
+# ------------------------------------------------------------------ v1.1 hata düzeltmelerinin testleri (BUG-01…BUG-04)
+def test_TC_U_94_bina_ve_onu_sayiya_donmez():
+    """BUG-03 (#6): tek harfli hâl eki alan sayı kökü eş sesli kelimeyle çakışmaz."""
+    assert normallestir("Bina kaç yaşında?") == "Bina kaç yaşında?"
+    assert normallestir("onu görmek istiyorum") == "onu görmek istiyorum"
+    # Sayının ek almış hâlleri çevrilmeye devam eder
+    assert normallestir("on bine kadar") == "10000 kadar"
+    assert normallestir("ikiye kadar") == "2 kadar"
+
+
+def test_TC_U_95_ayiricili_ve_ondalikli_sayilar_bolunmez():
+    """BUG-01 (#4): binlik ayırıcılı, ondalıklı ve saat biçimli rakamlar tek sayı kalır; doğru cevap engellenmez."""
+    assert normallestir("1025 numaralı ilan fiyatı 3.200.000 TL.") == "1025 numaralı ilan fiyatı 3.200.000 TL."
+    assert normallestir("imar durumu: Konut, emsal 0,30.") == "imar durumu: Konut, emsal 0,30."
+    assert normallestir("18.000 TL aidat") == "18.000 TL aidat"
+    assert normallestir("saat 14:30 olur mu") == "saat 14:30 olur mu"
+    assert normallestir("1,5 milyon") == "1500000"
+    assert dogrula_cevap("Fiyatı 3.200.000 TL.", izinli_degerler({"fiyat": 3200000}))
+    assert dogrula_cevap("Emsal 0,30.", izinli_degerler({"imar": "Konut, emsal 0,30"}))
+
+
+@pytest.mark.parametrize("model_cevabi", ["asansör", "balkon", "tadilat"])
+def test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur(asistan, gorusme, model_cevabi):
+    """BUG-02 (#5): model araç çağırmadan yalnızca alan adı döndürürse müşteriye 'ilanda yok' söylenir."""
+    from emlakasistan.adapters.llm import LLMCevabi, arac
+    asistan.adapters.llm.betik = [arac("ilan_onayla", ilan_no=1024), LLMCevabi(metin=model_cevabi)]
+    asistan.tur(gorusme, "1024 numaralı ilan")
+    s = asistan.tur(gorusme, f"{model_cevabi} var mı?")
+    assert s.cevap == T.ILANDA_YOK
+
+
+def test_TC_U_97_aday_numarasiyla_sorulan_soru_cevaplanir(asistan, gorusme, session):
+    """BUG-04 (#7): okunan adaylardan biri numarasıyla sorulursa ilan seçilir ve soru da cevaplanır."""
+    from emlakasistan.adapters.llm import arac
+    g = asistan.getir(gorusme)
+    g.durum_verisi = json.dumps({"aday_ilanlar": [1025, 1026]})
+    session.commit()
+    asistan.adapters.llm.betik = [arac("ilan_bilgisi", alanlar=["fiyat"])]
+    s = asistan.tur(gorusme, "1025 numaralı ilanın fiyatı ne kadar?")
+    assert durum(asistan, gorusme)["onayli_ilan"] == 1025
+    assert s.cevap == "1025 numaralı ilan fiyatı 3.200.000 TL."
+    # Yalnızca numara söylenirse eskisi gibi seçim yapılır, LLM çağrılmaz
+    gid, _ = asistan.baslat()
+    g = asistan.getir(gid)
+    g.durum_verisi = json.dumps({"aday_ilanlar": [1025, 1026]})
+    session.commit()
+    onceki = len(asistan.adapters.llm.cagrilar)
+    assert "Tamam, 1026 numaralı ilan" in asistan.tur(gid, "1026 olsun").cevap
+    assert len(asistan.adapters.llm.cagrilar) == onceki
