@@ -240,9 +240,9 @@ def test_TC_I_20_sohbetle_iptal_tasima_ve_sure_kurali(randevu_al, client, adapte
     yakin = randevu_al("10:30", tel="05550000001")
     uzak = randevu_al("14:00", 1, tel="05550000001")
     clock.set(dt(G, "09:00"))  # ilk randevuya 1 sa 30 dk kaldı (BR-03 ihlali)
-    adapters.llm.betik = [arac("randevularimi_bul", telefon="05550000001"), arac("randevu_iptal", randevu_id=1),
-                          arac("randevu_tasi", randevu_id=2, yeni_baslangic=dt(G, "10:00", 2).isoformat()),
-                          arac("randevu_iptal", randevu_id=1)]
+    adapters.llm.betik = [arac("randevularimi_bul", telefon="05550000001"), arac("randevu_iptal", sira=1),
+                          arac("randevu_tasi", sira=2, yeni_baslangic=dt(G, "10:00", 2).isoformat()),
+                          arac("randevu_iptal", sira=1)]
     gid = baslat(client)
     assert "sıfır beş beş beş" in soyle(client, gid, "randevumu iptal edeceğim, numaram 05550000001")["cevap"]
     liste = soyle(client, gid, "evet")["cevap"]

@@ -151,3 +151,64 @@ def test_TC_U_83_uc_farkli_numaradan_sonra_sorgu_kapanir(session, clock, asistan
         assert randevulari_listele(b, tel) == "Bu numaraya kayıtlı aktif bir randevu bulamadım."
     sonuc = randevularimi_bul(b, "05550000104")
     assert sonuc.veri == {"kod": "DENEME_SINIRI"} and "danışmanımıza aktarabilirim" in sonuc.son_cevap
+
+
+# ---------------------------------------------------------------- PR #3 code review sonrası (Cemil Can Öz)
+def test_TC_U_88_buyuk_harfle_baslayan_devir_cumlesi():
+    from emlakasistan.chat.handoff import devir_nedeni
+    assert devir_nedeni(normallestir("İndirim yapar mısınız?")) == "pazarlık"
+    assert devir_nedeni(normallestir("İnsanla görüşmek istiyorum")) == "insanla görüşme isteği"
+    assert devir_nedeni(normallestir("KREDİ kullanabilir miyim")) == "kredi"
+
+
+def test_TC_U_89_devir_yanlis_eslesmez():
+    from emlakasistan.chat.handoff import devir_nedeni
+    for metin in ("fiyatini öğrenebilir miyim", "bankaya yakın mı", "fiyatı ne kadar", "insaat yılı kaç"):
+        assert devir_nedeni(normallestir(metin)) is None, metin
+    assert devir_nedeni("fiyatı düşer mi") == "pazarlık"
+
+
+def test_TC_U_90_onay_kaliplari():
+    from emlakasistan.chat.conversation import evet_mi
+    assert evet_mi("sorun değil olur") is True
+    assert evet_mi("fark etmez") is True
+    assert evet_mi("doğru değil mi") is None
+    assert evet_mi("hayır, yanlış") is False
+    assert evet_mi("değil") is False
+
+
+def test_TC_U_91_es_sesli_kelimeler_sayiya_donmez():
+    assert normallestir("evin altı otopark mı") == "evin altı otopark mı"
+    assert normallestir("dairenin yüzü güneye mi") == "dairenin yüzü güneye mi"
+    assert normallestir("kira yüzde on artar mı") == "kira yüzde 10 artar mı"
+    assert normallestir("altı yüz bin lira") == "600000 lira"
+    assert normallestir("saat altıda") == "saat 18:00"
+
+
+def test_TC_U_92_devir_onerisi_yalnizca_sonraki_turda_gecerli(asistan, gorusme):
+    from emlakasistan.adapters.llm import arac
+    asistan.adapters.llm.betik = [arac("ilan_getir", ilan_no=1024)]
+    asistan.tur(gorusme, "", guven=0.0)
+    assert asistan.tur(gorusme, "", guven=0.0).cevap == T.DEVIR_ONERISI
+    assert "Bahsettiğiniz ilan bu mu" in asistan.tur(gorusme, "1024 numaralı ilan").cevap
+    s = asistan.tur(gorusme, "evet")
+    assert asistan.getir(gorusme).durum == "Asistanda" and "1024 numaralı ilan" in s.cevap
+    # Öneriden hemen sonra "evet" denirse devir yapılır
+    gid, _ = asistan.baslat()
+    asistan.tur(gid, "", guven=0.0)
+    asistan.tur(gid, "", guven=0.0)
+    asistan.tur(gid, "evet")
+    assert asistan.getir(gid).durum == "Devredildi"
+
+
+def test_TC_U_93_randevu_sira_ile_secilir_id_ile_karismaz(session, clock, gorusme):
+    from emlakasistan.chat.tools import randevu_iptal
+    g = session.get(Gorusme, gorusme)
+    b = Baglam(session, clock, g, {"dogrulanmis_telefon": "05550000001", "randevular": [2, 5]})
+    from unittest.mock import patch
+    with patch("emlakasistan.chat.tools.randevu_service.getir") as getir:
+        getir.return_value = type("R", (), {"ilan_no": 1024, "baslangic": clock.now()})()
+        randevu_iptal(b, sira=2)
+    assert b.durum["bekleyen"] == {"islem": "iptal", "randevu_id": 5}
+    assert randevu_iptal(b, sira=None).son_cevap.startswith("Hangi randevuyla")
+    assert randevu_iptal(b, sira=7).son_cevap.startswith("Hangi randevuyla")

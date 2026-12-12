@@ -61,12 +61,15 @@ ARACLAR = [
         "name": "randevularimi_bul", "description": "İptal veya taşıma için müşterinin telefon numarasını alır.",
         "parameters": {"type": "object", "properties": {"telefon": {"type": "string"}}, "required": ["telefon"]}}},
     {"type": "function", "function": {
-        "name": "randevu_iptal", "description": "Telefonu doğrulanmış müşterinin randevusunu iptal etmek için.",
-        "parameters": {"type": "object", "properties": {"randevu_id": {"type": "integer"}}}}},
+        "name": "randevu_iptal", "description": "Telefonu doğrulanmış müşterinin randevusunu iptal etmek için. "
+                                                "Müşteri 'ikincisi' gibi sıra söylerse sira ver.",
+        "parameters": {"type": "object", "properties": {"sira": {"type": "integer", "description": "okunan listedeki "
+                                                                                             "sıra, 1'den başlar"}}}}},
     {"type": "function", "function": {
         "name": "randevu_tasi", "description": "Telefonu doğrulanmış müşterinin randevusunu yeni saate taşımak için.",
         "parameters": {"type": "object", "properties": {
-            "randevu_id": {"type": "integer"}, "yeni_baslangic": {"type": "string", "description": "YYYY-AA-GGTSS:DD"}},
+            "sira": {"type": "integer", "description": "okunan listedeki sıra, 1'den başlar"},
+            "yeni_baslangic": {"type": "string", "description": "YYYY-AA-GGTSS:DD"}},
             "required": ["yeni_baslangic"]}}},
     {"type": "function", "function": {
         "name": "devret",
@@ -305,26 +308,25 @@ def randevulari_listele(b: Baglam, tel: str) -> str:
     return f"Bu numaraya kayıtlı {len(randevular)} randevu var: {liste}. Hangisiyle ilgili işlem yapmak istersiniz?"
 
 
-def _secili_randevu(b: Baglam, randevu_id: Any) -> tuple[int | None, str | None]:
+def _secili_randevu(b: Baglam, sira: Any) -> tuple[int | None, str | None]:
+    """Okunan listedeki sıraya göre randevu seçer (1'den başlar). Gerçek randevu ID'si LLM'e hiç verilmez;
+    böylece sıra numarası ile ID karışamaz. Tek randevu varsa sıra gerekmez."""
     if not b.durum.get("dogrulanmis_telefon"):
         return None, "Önce randevunuzun kayıtlı olduğu telefon numarasını söyler misiniz?"
     ids = b.durum.get("randevular", [])
-    if randevu_id is not None:
-        try:
-            rid = int(randevu_id)
-        except (TypeError, ValueError):
-            rid = None
-        if rid in ids:
-            return rid, None
-        if rid is not None and 1 <= rid <= len(ids):  # "ikincisi" -> sıra numarası
-            return ids[rid - 1], None
+    try:
+        s = int(sira) if sira is not None else None
+    except (TypeError, ValueError):
+        s = None
+    if s is not None and 1 <= s <= len(ids):
+        return ids[s - 1], None
     if len(ids) == 1:
         return ids[0], None
-    return None, "Hangi randevuyla ilgili işlem yapmak istediğinizi söyler misiniz?"
+    return None, "Hangi randevuyla ilgili işlem yapmak istediğinizi söyler misiniz? Sırasını söylemeniz yeterli."
 
 
-def randevu_iptal(b: Baglam, randevu_id: Any = None) -> AracSonucu:
-    rid, soru = _secili_randevu(b, randevu_id)
+def randevu_iptal(b: Baglam, sira: Any = None) -> AracSonucu:
+    rid, soru = _secili_randevu(b, sira)
     if rid is None:
         return AracSonucu({}, soru)
     r = randevu_service.getir(b.session, rid)
@@ -334,8 +336,8 @@ def randevu_iptal(b: Baglam, randevu_id: Any = None) -> AracSonucu:
                                                   "ediyorum, onaylıyor musunuz?")
 
 
-def randevu_tasi(b: Baglam, yeni_baslangic: Any, randevu_id: Any = None) -> AracSonucu:
-    rid, soru = _secili_randevu(b, randevu_id)
+def randevu_tasi(b: Baglam, yeni_baslangic: Any, sira: Any = None) -> AracSonucu:
+    rid, soru = _secili_randevu(b, sira)
     if rid is None:
         return AracSonucu({}, soru)
     yeni = _zaman(yeni_baslangic)
@@ -355,7 +357,7 @@ def devret(b: Baglam, neden: Any = "insanla görüşme isteği") -> AracSonucu:
     g = b.gorusme
     ilanlar = [int(x) for x in g.konusulan_ilanlar.split(",") if x]
     ilan_danismani = dict(b.session.execute(select(Ilan.ilan_no, Ilan.danisman_id)
-                                            .where(Ilan.ilan_no.in_(ilanlar))).tuples().all())
+                                            .where(Ilan.ilan_no.in_(ilanlar))).all())
     varsayilan = b.session.scalar(select(Danisman.id).where(Danisman.varsayilan.is_(True)))
     g.devir_danisman_id = devir_hedefi(ilanlar, ilan_danismani, varsayilan)
     g.devir_nedeni = str(neden)[:80]

@@ -14,8 +14,11 @@ SAYI = {"sıfır": 0, "bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "alt
 EKLER = ("de", "da", "te", "ta")
 # Saat bildirmeyen hâl ekleri ("bine", "yüzü", "ikiye"); sayıya çevrilirken atılır
 DIGER_EKLER = ("ye", "ya", "yi", "yı", "yu", "yü", "e", "a", "i", "ı", "u", "ü")
-# Ek almış hâli başka anlama gelen kelimeler sayı sayılmaz
-SAYI_DEGIL = {"ona", "biri", "bire"}
+# Ek almış hâli başka anlama gelen kelimeler sayı sayılmaz ("yüzde" = yüzdelik, "ona" = zamir)
+SAYI_DEGIL = {"ona", "biri", "bire", "yüzde", "yüzdesi"}
+# Tek başına geçtiğinde çoğunlukla sayı olmayan eş sesli kelimeler: "evin altı", "dairenin yüzü".
+# Başka bir sayıyla birlikte ("altı yüz bin") veya saat ekiyle ("altıda") geçerlerse sayı sayılır.
+ES_SESLI = {"altı", "yüz"}
 SABAH = {"sabah", "sabahleyin"}
 AKSAM = {"akşam", "öğleden", "öğlen"}
 KELIME_RE = re.compile(r"\d+|[^\W\d_]+|[+,.:;!?'’]|\S", re.UNICODE)
@@ -60,8 +63,12 @@ class _Parca:
             self.parcalar.append(0)
             return
         if self.son is not None:
+            # Yeni bir sayı başlar mı? Telefon gruplarında sayılar art arda söylenir ("on bir, on bir").
+            # "bir bir": art arda iki birler basamağı birleşemez.
             iki_birler = v < 10 and self.son < 10
+            # "on bir, on bir" ya da "beş on": onlar basamağı, önünde onlar/birler varken yeni sayıdır.
             onlar_cakisir = 10 <= v < 100 and self.son < 100
+            # "otuz iki, yüz on bir": "yüz" yalnızca tek basamaklı çarpanı büyütür ("beş yüz"), aksi hâlde yenidir.
             yuz_sonrasi = v == 100 and not self.mevcut < 10
             if iki_birler or onlar_cakisir or yuz_sonrasi:
                 self._bosalt()
@@ -108,18 +115,18 @@ def _sayi_metni(parcalar: list[int]) -> str:
     return " ".join(str(x) for x in parcalar)
 
 
-def _dizi_cevir(tokenler: list[tuple[str, int | None, bool]], onceki: list[str]) -> str:
+def _dizi_cevir(tokenler: list[tuple[str, int | None, bool, str]], onceki: list[str]) -> str:
     """Ardışık sayı tokenlerini tek bir metne çevirir."""
-    saat_eki = any(ek for _, _, ek in tokenler) or bool(onceki and onceki[-1] == "saat")
-    if len(tokenler) == 1 and tokenler[0][0] == "bir" and not saat_eki:
-        return "bir"  # belirsizlik tanımlığı: "bir ev"
+    saat_eki = any(t[2] for t in tokenler) or bool(onceki and onceki[-1] == "saat")
+    if len(tokenler) == 1 and not saat_eki and tokenler[0][0] in ES_SESLI | {"bir"}:
+        return tokenler[0][3]  # "bir ev" (tanımlık), "evin altı", "dairenin yüzü": kelime olduğu gibi kalır
     p = _Parca()
-    for _, v, _ in tokenler:
-        if v is not None:
-            p.ekle(v)
+    for t in tokenler:
+        if t[1] is not None:
+            p.ekle(t[1])
     parcalar = p.bitir()
     if saat_eki and parcalar:
-        bucuk = any(t == "buçuk" for t, _, _ in tokenler)
+        bucuk = any(t[0] == "buçuk" for t in tokenler)
         if (saat := _saat_metni(parcalar, bucuk, onceki)) is not None:
             return saat
     return _sayi_metni(parcalar)
@@ -144,7 +151,7 @@ def normallestir(metin: str) -> str:
         while i < len(tokenler):
             kok, ek = _kok(tokenler[i])
             if kok is not None:
-                dizi.append((kok, None if kok == "buçuk" else SAYI[kok], ek))
+                dizi.append((kok, None if kok == "buçuk" else SAYI[kok], ek, tokenler[i]))
                 i += 1
                 if ek:
                     break

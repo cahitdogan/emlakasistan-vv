@@ -38,6 +38,9 @@ GECMIS_MESAJ = 12
 BASARISIZ_SINIRI = 2  # FR-15
 
 HAYIR = re.compile(r"\b(hayır|hayir|yanlış|yanlis|değil|degil|istemiyorum|vazgeçtim)\b")
+# Günlük konuşmada onay anlamına gelen olumsuz kalıplar ("sorun değil") ve soru biçimi ("doğru değil mi")
+ONAY_KALIPLARI = re.compile(r"\b(sorun|problem|mahzur)(u)? (yok|değil|degil)\b|\bfark etmez\b|\bfarketmez\b")
+DEGIL_MI = re.compile(r"\b(değil|degil) m[ıi]\b")
 EVET = re.compile(r"\b(evet|doğru|dogru|aynen|onaylıyorum|onayliyorum|tamam|olur|uygun|he)\b")
 SORU = re.compile(r"\b(m[ıiuü]|m[ıiuü]s[ıiuü]n[ıiuü]z)\b|\?")
 
@@ -69,6 +72,9 @@ class TurSonucu:
 def evet_mi(metin: str) -> bool | None:
     """Sesli onay cevabı: True evet, False hayır, None belirsiz. 'Doğru değil' hayır sayılır."""
     k = tr_kucuk(metin)
+    if DEGIL_MI.search(k):  # "doğru değil mi?" belirsiz: tekrar sorulur
+        return None
+    k = ONAY_KALIPLARI.sub("evet", k)
     if HAYIR.search(k):
         return False
     if SORU.search(k):  # "olur mu?", "uygun mu?" onay değil sorudur
@@ -155,13 +161,15 @@ class Asistan:
     def _anlasilan_tur(self, g: Gorusme, durum: dict, metin: str) -> tuple[str, list]:
         normal = normallestir(metin)
         b = Baglam(self.session, self.clock, g, durum)
+        # Devir önerisi yalnızca hemen sonraki tur için geçerlidir; müşteri başka bir şey söylerse düşer.
+        devir_onerisi_vardi = durum.pop("devir_onerildi", False)
         if g.durum == DEVREDILDI:
             return self._devir_sonrasi(g, normal), []
         if durum.get("asama") == "onay_bekleniyor":
             cevap = self._onay(b, metin)
             if cevap is not None:
                 return cevap, []
-        if (neden := devir_nedeni(normal)) or (durum.get("devir_onerildi") and evet_mi(normal)):
+        if (neden := devir_nedeni(normal)) or (devir_onerisi_vardi and evet_mi(normal)):
             return ISLEYICILER["devret"](b, neden or "insanla görüşme isteği").son_cevap, []
         if (len(durum.get("aday_ilanlar") or []) >= 1) and (secim := self._aday_secimi(b, normal)):
             return secim.son_cevap, secim.kartlar
