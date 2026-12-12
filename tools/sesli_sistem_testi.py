@@ -10,7 +10,7 @@ raporda sınırlılık olarak belirtilir.
 Kullanım (03_Application içinde, sunucu `python -m emlakasistan --port 8790 2>&1 | tee sunucu.log` ile, taze
 `seed --uat` verisiyle çalışırken):
     python ../tools/sesli_sistem_testi.py --url http://127.0.0.1:8790 --cikti <klasör> [TC-S-01 ...]
-Her test için <klasör>/<TC>/ altına video (webm, sessiz), son ekran görüntüsü ve görüşme dökümü yazılır.
+Her test için <klasör>/<TC>/ altına her turdan sonraki ekran görüntüsü, görüşme dökümü ve tarayıcı konsolu yazılır.
 """
 import argparse
 import base64
@@ -158,8 +158,7 @@ def calistir(tc: str, url: str, cikti: Path, tts: PiperTTS, parola: str) -> None
     satirlar = [f"{tc} — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)", ""]
     with sync_playwright() as p:
         tarayici = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-        baglam = tarayici.new_context(record_video_dir=str(klasor), viewport={"width": 900, "height": 900},
-                                      permissions=["microphone"])
+        baglam = tarayici.new_context(viewport={"width": 900, "height": 900}, permissions=["microphone"])
         baglam.add_init_script(SAHTE_MIKROFON)
         page = baglam.new_page()
         konsol: list[str] = []
@@ -172,22 +171,18 @@ def calistir(tc: str, url: str, cikti: Path, tts: PiperTTS, parola: str) -> None
             page.goto(url)
             page.get_by_role("button", name="Ara").click()
             vad_durumu.append(page.evaluate("Boolean(window.vad && window.vad.MicVAD)"))
-            for adim, deger in gorusme:
+            for t, (adim, deger) in enumerate(gorusme, 1):
                 if adim == "soyle":
                     satirlar.append(f"[girdi] {deger}")
                     konus(page, tts.sentezle(deger))
                 else:
                     satirlar.append(f"[girdi] anlamsız ses: {deger}")
                     konus(page, anlamsiz_ses(deger))
-            page.screenshot(path=str(klasor / f"ekran_{g}.png"), full_page=True)
+                page.screenshot(path=str(klasor / f"ekran_g{g}_t{t:02d}.png"), full_page=True)
             satirlar += [f"== görüşme {g}", *dokum(page), ""]
             page.get_by_role("button", name="Kapat").click()
             time.sleep(1)
-        video = page.video
         baglam.close()
-        if video:
-            video.save_as(klasor / "video.webm")
-            video.delete()
         tarayici.close()
     satirlar += [f"Silero VAD yüklü: {vad_durumu}", "Tarayıcı konsolu (uyarı/hata):", *(konsol or ["(yok)"])]
     (klasor / "dokum.txt").write_text("\n".join(satirlar) + "\n", encoding="utf-8")
