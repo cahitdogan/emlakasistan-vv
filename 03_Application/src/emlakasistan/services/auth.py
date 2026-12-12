@@ -1,5 +1,6 @@
 """Panel girişi. Parolalar Argon2id özetiyle saklanır (SRS 6.3, NFR-03)."""
 import secrets
+from datetime import datetime, timedelta
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
@@ -9,6 +10,8 @@ from sqlalchemy.orm import Session
 from ..models import Danisman, Oturum
 
 _hasher = PasswordHasher()
+# Çıkış yapılmasa da oturum bu süreden sonra geçersiz olur (ortak bilgisayarda açık unutulan panel).
+OTURUM_SURESI = timedelta(hours=8)
 # Kullanıcı yoksa da aynı sürede cevap vermek için sahte özet (kullanıcı adı tahminini zorlaştırır).
 _SAHTE_OZET = _hasher.hash("kullanici-yok")
 
@@ -27,18 +30,25 @@ def giris(session: Session, kullanici_adi: str, parola: str) -> Danisman | None:
     return kullanici
 
 
-def oturum_ac(session: Session, danisman: Danisman, zaman) -> str:
+def oturum_ac(session: Session, danisman: Danisman, zaman: datetime) -> str:
     token = secrets.token_hex(32)
     session.add(Oturum(token=token, danisman_id=danisman.id, olusturulma=zaman))
     session.commit()
     return token
 
 
-def oturum_kullanicisi(session: Session, token: str | None) -> Danisman | None:
+def oturum_kullanicisi(session: Session, token: str | None, simdi: datetime) -> Danisman | None:
+    """Süresi dolmuş oturum silinir ve giriş yapılmamış sayılır."""
     if not token:
         return None
     oturum = session.get(Oturum, token)
-    return session.get(Danisman, oturum.danisman_id) if oturum else None
+    if oturum is None:
+        return None
+    if simdi - oturum.olusturulma > OTURUM_SURESI:
+        session.delete(oturum)
+        session.commit()
+        return None
+    return session.get(Danisman, oturum.danisman_id)
 
 
 def oturum_kapat(session: Session, token: str | None) -> None:

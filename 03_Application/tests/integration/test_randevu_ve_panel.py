@@ -4,7 +4,7 @@ import threading
 import pytest
 from sqlalchemy.orm import Session
 
-from emlakasistan.models import Randevu, RandevuDilimi
+from emlakasistan.models import Musteri, Randevu, RandevuDilimi
 from emlakasistan.services import KuralIhlali, randevu_service
 from tests.yardimci import G, dt
 
@@ -174,3 +174,104 @@ def test_ilan_api_numara_ve_sartla_sorgu(client):
                                                "max_fiyat": 20000}).json()
     assert [i["ilan_no"] for i in sonuc["ilanlar"]] == [1024, 1090]
     assert client.get("/api/ilanlar", params={"max_fiyat": -1}).status_code == 422
+    # Review bulgusu (NFR-04): tanımsız tür/işlem değeri boş sonuç değil 422 döner
+    assert client.get("/api/ilanlar", params={"tur": "ev"}).status_code == 422
+    assert client.get("/api/ilanlar", params={"islem": "devren"}).status_code == 422
+    assert client.get("/api/ilanlar", params={"tur": "arsa", "islem": "satılık"}).status_code == 200
+
+
+def test_TC_I_02b_ayni_yeni_musteri_iki_farkli_bos_saate(engine, clock, uat_araliklari):
+    """Review bulgusu: telefon tekilliği çakışması BR-01 ("saat doldu") olarak bildirilmemeli; ikisi de alınır."""
+    clock.set(dt(G, "09:00", -1))
+    sonuclar, kilit = [], threading.Lock()
+    baslama = threading.Barrier(2)
+
+    def istek(saat):
+        with Session(engine) as s:
+            baslama.wait()
+            try:
+                randevu_service.olustur(s, clock, ilan_no=1024, baslangic=dt(G, saat), ad="Deniz Kaya",
+                                        telefon="05550001234")
+                sonuc = "ok"
+            except KuralIhlali as e:
+                sonuc = e.kod
+            with kilit:
+                sonuclar.append((saat, sonuc))
+
+    for _ in range(5):  # yarış her koşuda oluşmayabilir; birkaç tur denenir
+        sonuclar.clear()
+        with Session(engine) as s:
+            s.query(RandevuDilimi).delete()
+            s.query(Randevu).delete()
+            s.query(Musteri).filter_by(telefon="05550001234").delete()
+            s.commit()
+        is_parcaciklari = [threading.Thread(target=istek, args=(saat,)) for saat in ("10:00", "14:00")]
+        for t in is_parcaciklari:
+            t.start()
+        for t in is_parcaciklari:
+            t.join()
+        assert sorted(sonuclar) == [("10:00", "ok"), ("14:00", "ok")]
+        with Session(engine) as s:
+            assert s.query(Musteri).filter_by(telefon="05550001234").count() == 1
+
+
+def test_TC_I_02c_musteri_yarisi_tekrar_denenir(randevu_al, session, clock, uat_araliklari, monkeypatch):
+    """Yarış kesin üretilir: ilk denemede müşteri yok görünür, eklerken telefon tekilliğine takılır."""
+    clock.set(dt(G, "09:00", -1))
+    randevu_al("10:00", tel="05550001234")  # müşteri artık kayıtlı
+    gercek_scalar = Session.scalar
+    ilk = {"atla": True}
+
+    def bir_kez_yok(self, stmt, *a, **k):
+        if ilk["atla"] and "musteri" in str(stmt):
+            ilk["atla"] = False
+            return None
+        return gercek_scalar(self, stmt, *a, **k)
+    monkeypatch.setattr(Session, "scalar", bir_kez_yok)
+    r = randevu_service.olustur(session, clock, ilan_no=1024, baslangic=dt(G, "14:00"), ad="Deniz Kaya",
+                                telefon="05550001234")
+    assert r.durum == "Aktif"
+    assert session.query(Musteri).filter_by(telefon="05550001234").count() == 1
+
+
+def test_TC_I_12b_oturum_8_saat_sonra_gecersiz(giris, session, clock):
+    """Review bulgusu (NFR-03): çıkış yapılmasa da oturum 8 saatten sonra geçersiz olur ve silinir."""
+    from datetime import timedelta
+
+    from emlakasistan.models import Oturum
+    clock.set(dt(G, "09:00", -1))
+    c = giris("d1")
+    clock.advance(hours=8)
+    assert c.get("/api/panel/randevular").status_code == 200  # tam 8 saat: hâlâ geçerli
+    clock.set(clock.now() + timedelta(minutes=1))
+    assert c.get("/api/panel/randevular").status_code == 401
+    assert session.query(Oturum).count() == 0
+
+
+def test_TC_I_21b_panel_formlarinda_yetki_hatasi_html(app, session, clock, uat_araliklari, danisman):
+    """Review bulgusu: başka danışman adına form gönderilince çıplak JSON değil, HTML hata sayfası (403) gelir."""
+    from fastapi.testclient import TestClient
+
+    from emlakasistan.models import Gorusme, MusaitAralik
+    clock.set(dt(G, "09:00", -1))
+    d2 = danisman("D-2").id
+    session.add(Gorusme(id="g-d2", baslangic=clock.now(), son_tur_zamani=clock.now(), durum="Devredildi",
+                        konusulan_ilanlar="1025", durum_verisi="{}", devir_danisman_id=d2,
+                        devir_nedeni="pazarlık", devir_ozeti="{}"))
+    session.commit()
+    d2_aralik = session.query(MusaitAralik).filter_by(danisman_id=d2).first()
+    with TestClient(app) as c:
+        c.post("/panel/giris", data={"kullanici_adi": "d1", "parola": "d1-test-parola"})
+        istekler = [
+            c.post("/panel/musaitlik", data={"danisman_id": d2, "tarih": G.isoformat(),
+                                             "baslangic": "19:00", "bitis": "20:00"}),
+            c.post(f"/panel/musaitlik/{d2_aralik.id}/sil"),
+            c.post("/panel/devirler/g-d2/kapat"),
+        ]
+        for r in istekler:
+            assert r.status_code == 403, r.request.url
+            assert r.headers["content-type"].startswith("text/html")
+            assert "yetkiniz yok" in r.text
+    session.expire_all()
+    assert session.get(Gorusme, "g-d2").durum == "Devredildi"
+    assert session.get(MusaitAralik, d2_aralik.id) is not None

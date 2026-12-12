@@ -1,11 +1,17 @@
 """Salt okunur ilan API'si: numarayla getirme ve şartlara göre arama (FR-03, FR-05). NFR-01 performans testi
 (k6) bu uç noktaları ölçer; görüşme ekranındaki ilan kartları da bu bilgiyle aynı servisten beslenir."""
+from typing import Literal
+
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from ..domain.validation import ilan_no_dogrula
 from ..services import ilan_service
 from .deps import get_session
+
+# NFR-04: geçersiz tür/işlem değeri boş sonuç yerine 422 döner (değerler seed_ortak.json ile aynı).
+IlanTuru = Literal["daire", "arsa"]
+IslemTuru = Literal["kiralık", "satılık"]
 
 router = APIRouter()
 
@@ -21,7 +27,7 @@ def ilan_getir(ilan_no: str, session: Session = Depends(get_session)):
 
 
 @router.get("/api/ilanlar")
-def ilan_ara(tur: str | None = None, islem: str | None = None, semt: str | None = Query(None, max_length=40),
+def ilan_ara(tur: IlanTuru | None = None, islem: IslemTuru | None = None, semt: str | None = Query(None, max_length=40),
              oda: str | None = Query(None, max_length=5), max_fiyat: int | None = Query(None, ge=0),
              session: Session = Depends(get_session)):
     sonuc = ilan_service.ara(session, {"tur": tur, "islem": islem, "semt": semt, "oda": oda, "max_fiyat": max_fiyat})

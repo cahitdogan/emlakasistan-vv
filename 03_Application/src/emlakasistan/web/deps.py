@@ -26,8 +26,9 @@ def get_clock(request: Request) -> Clock:
     return request.app.state.clock
 
 
-def aktif_kullanici(request: Request, session: Session = Depends(get_session)) -> Danisman | None:
-    return oturum_kullanicisi(session, request.session.get("token"))
+def aktif_kullanici(request: Request, session: Session = Depends(get_session),
+                    clock: Clock = Depends(get_clock)) -> Danisman | None:
+    return oturum_kullanicisi(session, request.session.get("token"), clock.now())
 
 
 def giris_gerekli(kullanici: Danisman | None = Depends(aktif_kullanici)) -> Danisman:

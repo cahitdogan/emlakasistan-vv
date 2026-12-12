@@ -177,6 +177,13 @@ def _sayfa(request: Request, ad: str, **ctx) -> HTMLResponse:
     return _templates().TemplateResponse(request, f"panel/{ad}.html", ctx)
 
 
+def _yetki_yok_sayfasi(request: Request, kullanici: Danisman,
+                       mesaj: str = "Bu kayda erişim yetkiniz yok.") -> HTMLResponse:
+    """Panel sayfalarında (GET ve form POST) yetki hatası JSON yerine HTML hata sayfasıyla gösterilir."""
+    return _templates().TemplateResponse(request, "panel/hata.html", {"kullanici": kullanici, "mesaj": mesaj},
+                                         status_code=403)
+
+
 @router.get("/panel/giris", response_class=HTMLResponse)
 def sayfa_giris(request: Request):
     return _sayfa(request, "giris", hata=None)
@@ -219,9 +226,7 @@ def sayfa_randevu(request: Request, randevu_id: int, kullanici: Danisman = Depen
     try:
         r = _randevu_erisimi(session, kullanici, randevu_id)
     except YetkiYok:
-        return _templates().TemplateResponse(request, "panel/hata.html",
-                                             {"kullanici": kullanici, "mesaj": "Bu kayda erişim yetkiniz yok."},
-                                             status_code=403)
+        return _yetki_yok_sayfasi(request, kullanici)
     return _sayfa(request, "randevu", kullanici=kullanici, r=r)
 
 
@@ -238,16 +243,18 @@ def sayfa_devir(request: Request, gorusme_id: str, kullanici: Danisman = Depends
     try:
         g = _devir_erisimi(session, kullanici, gorusme_id)
     except YetkiYok:
-        return _templates().TemplateResponse(request, "panel/hata.html",
-                                             {"kullanici": kullanici, "mesaj": "Bu kayda erişim yetkiniz yok."},
-                                             status_code=403)
+        return _yetki_yok_sayfasi(request, kullanici)
     return _sayfa(request, "devir", kullanici=kullanici, d=devir_json(g, transkript=True))
 
 
 @router.post("/panel/devirler/{gorusme_id}/kapat")
-def sayfa_devir_kapat(gorusme_id: str, kullanici: Danisman = Depends(giris_gerekli),
+def sayfa_devir_kapat(request: Request, gorusme_id: str, kullanici: Danisman = Depends(giris_gerekli),
                       session: Session = Depends(get_session)):
-    devri_kapat(session, _devir_erisimi(session, kullanici, gorusme_id))
+    try:
+        g = _devir_erisimi(session, kullanici, gorusme_id)
+    except YetkiYok:
+        return _yetki_yok_sayfasi(request, kullanici)
+    devri_kapat(session, g)
     return RedirectResponse(f"/panel/devirler/{gorusme_id}", status_code=303)
 
 
@@ -273,9 +280,7 @@ def sayfa_musaitlik(request: Request, danisman_id: int | None = None, kullanici:
     try:
         danismana_erisim(kullanici, hedef)
     except YetkiYok:
-        return _templates().TemplateResponse(request, "panel/hata.html",
-                                             {"kullanici": kullanici, "mesaj": "Bu sayfaya erişim yetkiniz yok."},
-                                             status_code=403)
+        return _yetki_yok_sayfasi(request, kullanici, "Bu sayfaya erişim yetkiniz yok.")
     return _musaitlik_sayfasi(request, kullanici, session, clock, hedef)
 
 
@@ -284,7 +289,10 @@ def sayfa_musaitlik_ekle(request: Request, danisman_id: int = Form(...), tarih: 
                          baslangic: time = Form(...), bitis: time = Form(...),
                          kullanici: Danisman = Depends(giris_gerekli), session: Session = Depends(get_session),
                          clock: Clock = Depends(get_clock)):
-    danismana_erisim(kullanici, danisman_id)
+    try:
+        danismana_erisim(kullanici, danisman_id)
+    except YetkiYok:
+        return _yetki_yok_sayfasi(request, kullanici, "Bu sayfaya erişim yetkiniz yok.")
     try:
         aralik_service.ekle(session, clock, danisman_id=danisman_id, tarih=tarih, baslangic=baslangic, bitis=bitis,
                             ekleyen_id=kullanici.id)
@@ -297,7 +305,10 @@ def sayfa_musaitlik_ekle(request: Request, danisman_id: int = Form(...), tarih: 
 def sayfa_musaitlik_sil(request: Request, aralik_id: int, kullanici: Danisman = Depends(giris_gerekli),
                         session: Session = Depends(get_session), clock: Clock = Depends(get_clock)):
     danisman_id = aralik_service.getir(session, aralik_id).danisman_id
-    danismana_erisim(kullanici, danisman_id)
+    try:
+        danismana_erisim(kullanici, danisman_id)
+    except YetkiYok:
+        return _yetki_yok_sayfasi(request, kullanici, "Bu sayfaya erişim yetkiniz yok.")
     try:
         aralik_service.sil(session, clock, aralik_id)
     except KuralIhlali as e:
@@ -309,9 +320,7 @@ def sayfa_musaitlik_sil(request: Request, aralik_id: int, kullanici: Danisman = 
 def sayfa_tum_randevular(request: Request, kullanici: Danisman = Depends(giris_gerekli),
                          session: Session = Depends(get_session), clock: Clock = Depends(get_clock)):
     if kullanici.rol != "yonetici":
-        return _templates().TemplateResponse(request, "panel/hata.html",
-                                             {"kullanici": kullanici, "mesaj": "Bu sayfaya erişim yetkiniz yok."},
-                                             status_code=403)
+        return _yetki_yok_sayfasi(request, kullanici, "Bu sayfaya erişim yetkiniz yok.")
     danismanlar = list(session.scalars(select(Danisman).where(Danisman.rol == "danisman").order_by(Danisman.kod)))
     return _sayfa(request, "randevular", kullanici=kullanici, baslik="Bütün randevular",
                   randevular=randevu_service.panel_randevulari(session, clock), danisman_sutunu=True,

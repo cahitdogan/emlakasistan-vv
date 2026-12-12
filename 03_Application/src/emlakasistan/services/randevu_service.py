@@ -78,9 +78,30 @@ def en_yakin_musait_gun(session: Session, clock: Clock, ilan: Ilan, gun: date) -
 
 # ------------------------------------------------------------------ oluşturma (FR-08)
 
+class _MusteriYarisi(Exception):
+    """Müşteri kaydı eklenirken telefon tekilliği çakıştı; saat dolu değil."""
+
+
+def _dilim_cakismasi_mi(e: IntegrityError) -> bool:
+    """Hata randevu_dilimi tekilliğinden mi (BR-01), yoksa başka bir kısıttan mı (musteri.telefon) geliyor?"""
+    mesaj = str(e.orig)
+    return "randevu_dilimi" in mesaj or "uq_danisman_dilim" in mesaj
+
+
 def olustur(session: Session, clock: Clock, *, ilan_no: int, baslangic: datetime, ad: str, telefon: str,
             kvkk_zamani: datetime | None = None) -> Randevu:
     ad, telefon = ad_dogrula(ad), telefon_dogrula(telefon)
+    # Aynı yeni müşteri eş zamanlı başka istekte kaydedilirse kayıtlı müşteriyle kurallar bir kez daha denetlenir.
+    for _deneme in range(2):
+        try:
+            return _olustur(session, clock, ilan_no, baslangic, ad, telefon, kvkk_zamani)
+        except _MusteriYarisi:
+            continue
+    raise KuralIhlali("GECICI", "İşlem şu an tamamlanamadı. Lütfen tekrar deneyin.")
+
+
+def _olustur(session: Session, clock: Clock, ilan_no: int, baslangic: datetime, ad: str, telefon: str,
+             kvkk_zamani: datetime | None) -> Randevu:
     simdi = clock.now()
     ilan = ilan_getir(session, ilan_no)
     ihlal = rules.randevu_kurallarini_kontrol_et(
@@ -104,8 +125,10 @@ def olustur(session: Session, clock: Clock, *, ilan_no: int, baslangic: datetime
         session.flush()
         _dilim_ekle(session, randevu)
         session.commit()
-    except IntegrityError:
+    except IntegrityError as e:
         session.rollback()
+        if not _dilim_cakismasi_mi(e):
+            raise _MusteriYarisi from None
         raise KuralIhlali("BR-01", "Seçtiğiniz saat az önce doldu.") from None
     return randevu
 
