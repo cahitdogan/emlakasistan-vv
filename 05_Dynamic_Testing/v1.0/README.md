@@ -5,7 +5,7 @@ Ham araç çıktılarıdır; elle düzenlenmez. Yürütme kaydı: `02_Test_Plann
 | Dosya | Araç | İçerik |
 |---|---|---|
 | `junit_unit_integration.xml`, `pytest_unit_integration.txt` | pytest 9.2 | 126 birim + entegrasyon testi |
-| `coverage.xml`, `coverage_html/`, `kapsam_esigi.txt` | coverage.py 7.18 (branch) | Deyim %91,8 (1728/1882), dal %82,1 (345/420) |
+| `../Coverage_Report/v1.0_coverage.xml`, `../Coverage_Report/v1.0_html/`, `kapsam_esigi.txt` | coverage.py 7.18 (branch) | Deyim %91,8 (1728/1882), dal %82,1 (345/420) |
 | `junit_system.xml`, `pytest_system.txt` | pytest-playwright 0.10, Chromium | 6 sistem testi (TC-S-07…10, TC-N-03, TC-N-04) |
 | `k6_ilan_sorgu.txt`, `k6_ilan_sorgu_ozet.json` | k6 2.4.0 | NFR-01: 20 VU, 60 sn, p95 134,57 ms, hata %0 |
 
