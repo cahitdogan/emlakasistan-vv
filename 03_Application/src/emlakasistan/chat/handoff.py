@@ -6,7 +6,8 @@ DEVIR_KONULARI = {
     "sözleşme": r"s[öo]zle[şs]me|tapu|kapora",
     "kredi": r"kredi|banka",
     "şikayet": r"[şs]ikayet|memnun de[ğg]il",
-    "insanla görüşme isteği": r"insan|ger[çc]ek (bir )?ki[şs]i|yetkili|temsilci|dan[ıi][şs]man(la|a) (g[öo]r[üu][şs]|ba[ğg]la|aktar)",
+    "insanla görüşme isteği": (r"insan|ger[çc]ek (bir )?ki[şs]i|yetkili|temsilci"
+                               r"|dan[ıi][şs]man(la|a) (g[öo]r[üu][şs]|ba[ğg]la|aktar)"),
 }
 
 

@@ -29,7 +29,7 @@ from . import templates_tr as T
 from .grounding import ENGEL_CEVABI, dogrula_cevap, izinli_degerler, kisa_mi, kisalt
 from .handoff import devir_nedeni
 from .normalize import normallestir, tr_kucuk
-from .states import ASISTANDA, BITTI, DEVREDILDI, HAREKETSIZLIK_DK, gorusme_gecisi
+from .states import ASISTANDA, DEVREDILDI, HAREKETSIZLIK_DK, gorusme_gecisi
 from .tools import ARACLAR, ISLEYICILER, AracSonucu, Baglam, ilan_dict, ilan_onayla, randevulari_listele
 
 log = logging.getLogger("emlakasistan.sohbet")

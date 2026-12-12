@@ -88,30 +88,41 @@ def _saat(deger: int, dakika: int, onceki: list[str]) -> str:
     return f"{saat:02d}:{dakika:02d}"
 
 
-def _dizi_cevir(tokenler: list[tuple[str, int | None, bool]], onceki: list[str]) -> str:
-    """Ardışık sayı tokenlerini tek bir metne çevirir."""
-    degerler = [v for _, v, _ in tokenler if v is not None]
-    bucuk = any(t == "buçuk" for t, _, _ in tokenler)
-    saat_eki = any(ek for _, _, ek in tokenler) or (onceki and onceki[-1] == "saat")
-    if len(tokenler) == 1 and tokenler[0][0] == "bir" and not saat_eki:
-        return "bir"  # belirsizlik tanımlığı: "bir ev"
-    p = _Parca()
-    for v in degerler:
-        p.ekle(v)
-    parcalar = p.bitir()
-    if saat_eki and parcalar:
-        if bucuk:
-            return _saat(parcalar[0], 30, onceki)
-        if len(parcalar) == 2 and parcalar[1] in (0, 15, 30, 45) and parcalar[0] <= 23:
-            return _saat(parcalar[0], parcalar[1], onceki)
-        if len(parcalar) == 1 and parcalar[0] <= 23:
-            return _saat(parcalar[0], 0, onceki)
+def _saat_metni(parcalar: list[int], bucuk: bool, onceki: list[str]) -> str | None:
+    """'ikide' -> 14:00, 'iki buçukta' -> 14:30, 'on beş otuzda' -> 15:30; saat değilse None."""
+    if bucuk:
+        return _saat(parcalar[0], 30, onceki)
+    saat_dakika = len(parcalar) == 2 and parcalar[1] in (0, 15, 30, 45)
+    if (saat_dakika or len(parcalar) == 1) and parcalar[0] <= 23:
+        return _saat(parcalar[0], parcalar[1] if saat_dakika else 0, onceki)
+    return None
+
+
+def _sayi_metni(parcalar: list[int]) -> str:
+    """Telefon (05 ile başlayan 11 hane), oda sayısı (3+1) veya düz sayı(lar)."""
     rakamlar = "".join(str(x) for x in parcalar)
     if len(parcalar) >= 2 and len(rakamlar) == 11 and rakamlar.startswith("05"):
         return rakamlar
     if len(parcalar) == 2 and 1 <= parcalar[0] <= 6 and parcalar[1] in (1, 2):
         return f"{parcalar[0]}+{parcalar[1]}"
     return " ".join(str(x) for x in parcalar)
+
+
+def _dizi_cevir(tokenler: list[tuple[str, int | None, bool]], onceki: list[str]) -> str:
+    """Ardışık sayı tokenlerini tek bir metne çevirir."""
+    saat_eki = any(ek for _, _, ek in tokenler) or bool(onceki and onceki[-1] == "saat")
+    if len(tokenler) == 1 and tokenler[0][0] == "bir" and not saat_eki:
+        return "bir"  # belirsizlik tanımlığı: "bir ev"
+    p = _Parca()
+    for _, v, _ in tokenler:
+        if v is not None:
+            p.ekle(v)
+    parcalar = p.bitir()
+    if saat_eki and parcalar:
+        bucuk = any(t == "buçuk" for t, _, _ in tokenler)
+        if (saat := _saat_metni(parcalar, bucuk, onceki)) is not None:
+            return saat
+    return _sayi_metni(parcalar)
 
 
 def normallestir(metin: str) -> str:
@@ -161,5 +172,6 @@ def _rakamli_kaliplar(metin: str) -> str:
     metin = re.sub(r"\b(\d)\s*(?:artı|\+)\s*(\d|bir|iki)\b",
                    lambda m: f"{m.group(1)}+{ {'bir': '1', 'iki': '2'}.get(m.group(2), m.group(2))}", metin)
     # Rakamla söylenmiş telefon: "0555 000 00 02" -> "05550000002"
-    metin = re.sub(r"\b0\s*5\d{2}[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}\b", lambda m: re.sub(r"\D", "", m.group(0)), metin)
+    telefon = r"\b0\s*5\d{2}[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}\b"
+    metin = re.sub(telefon, lambda m: re.sub(r"\D", "", m.group(0)), metin)
     return metin

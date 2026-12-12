@@ -48,7 +48,8 @@ ARACLAR = [
         "description": "Onaylanan ilan için danışmanın boş randevu saatlerini bulur. Müşteri gün veya saat "
                        "söylediyse ver.",
         "parameters": {"type": "object", "properties": {
-            "gun": {"type": "string", "description": "YYYY-AA-GG"}, "saat": {"type": "string", "description": "SS:DD"}}}}},
+            "gun": {"type": "string", "description": "YYYY-AA-GG"},
+            "saat": {"type": "string", "description": "SS:DD"}}}}},
     {"type": "function", "function": {
         "name": "randevu_bilgileri",
         "description": "Müşteri saat seçip adını ve telefonunu söylediğinde. Sesli onay için tekrar edilir.",
