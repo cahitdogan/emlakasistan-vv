@@ -197,7 +197,7 @@ tc("TC-U-43", ["FR-13"], [], "Aralık süresi sınırı 60 dk (Y-03)", UNIT, "BV
    "Ret ('en az 60 dakika'), kabul", "BVA-11", AUTO)
 tc("TC-U-44", ["FR-13"], [], "Aynı günde çakışan aralık reddedilir", UNIT, "EP", N,
    "D-2'nin G 10:00-12:00 aralığı var.", "G 11:30-14:00", "aralik_dogrula()", "Geçersiz; çakışma", "EP-7", AUTO)
-tc("TC-U-45", ["FR-13"], [], "Uç uca aralık kabul edilir, birleştirilmez (Y-02)", UNIT, "EP", P,
+tc("TC-U-45", ["FR-13"], [], "Uç uca aralık kabul edilir, kayıtta ayrı kalır (Y-02, CR-01)", UNIT, "EP", P,
    "D-2'nin G 10:00-12:00 aralığı var.", "G 12:00-14:00", "aralik_dogrula() ve kaydet", "Geçerli; iki ayrı aralık", "EP-7", AUTO)
 tc("TC-U-46", ["FR-13", "BR-02"], [], "Gün penceresi: bugün+14 kabul, bugün+15 ret (Y-03)", UNIT, "BVA", N,
    "Şimdi G 09:00.", "G+14 10:00-12:00 (kabul), G+15 10:00-12:00 (ret)", "aralik_dogrula()", "Kabul, ret", "BVA-11", AUTO)
@@ -441,6 +441,23 @@ tc("TC-U-97", ["FR-03", "FR-06"], ["AC-01.1"], "Aday ilan numarasıyla sorulan s
 tc("TC-I-22", ["NFR-07", "FR-01"], [], "STT hatasında özür mesajı seslendirilir ve transkripte yazılır (BUG-05)", INT,
    "Error Guessing", N, PRE_SEED + " Sahte STT hata verir.", "Geçerli 1 sn WAV", "POST /api/gorusme/{id}/ses",
    "200; 'teknik bir sorun'; ses alanı dolu; transkriptin son turu asistanın özrü", "EG-4", AUTO)
+
+# ---------------------------------------------------------------- v1.1: CR-01 uç uca aralıkların birleştirilmesi (Y-02)
+tc("TC-U-98", ["BR-02", "FR-08", "FR-13"], ["AC-03.7"], "Uç uca aralıkların sınırını geçen randevu kabul edilir (CR-01)",
+   UNIT, "BVA", P, "Şimdi G-2 09:00. Aralıklar G 10:00-12:00 ve 12:00-14:00.",
+   "11:30, 13:00, 13:30; boşluklu (12:30-14:00) ve başka güne ait ikinci aralıkla 11:30",
+   "randevu_kurallarini_kontrol_et()", "Kabul, kabul, BR-02; boşluklu ve başka gün BR-02", "BVA-1", AUTO)
+tc("TC-U-99", ["FR-07", "BR-02"], [], "Boş saatler uç uca aralıkların birleşik hâlinden hesaplanır (CR-01)", UNIT, "BVA",
+   P, "Şimdi G-1 09:00. Aralıklar G 10:00-12:00 ve 12:00-14:00; randevu yok.", "-", "bos_baslangiclar()",
+   "10:00…13:00, 30 dk arayla 7 saat (11:30 dahil)", "Y-01", AUTO)
+tc("TC-U-100", ["BR-06", "FR-13"], [], "Sınırdan taşan randevunun uzandığı ikinci aralık silinemez (CR-01)", UNIT,
+   "Decision Table", N, "Aralık G 12:00-14:00; G 11:30'da aktif randevu.", "Aralığı sil; randevu 11:00 iken sil",
+   "aralik_silme_ihlali()", "BR-06; 11:00 randevusunda silinir", "DT-5", AUTO)
+tc("TC-I-23", ["BR-02", "BR-06", "FR-08", "FR-13"], ["AC-03.7"],
+   "Uç uca aralıklarda 11:30 randevusu kaydedilir, ikinci aralık silinemez (CR-01)", INT, "Decision Table", P,
+   PRE_SEED + " D-1'in G 10:00-12:00 ve 12:00-14:00 aralıkları var; D-1 girişli.", "1024 için G 11:30",
+   "randevu_service.olustur(), sonra DELETE /api/panel/araliklar/{ikinci}", "Randevu ve 2 dilim kaydedilir; silme 409",
+   "DT-5", AUTO)
 
 # ---------------------------------------------------------------- SYSTEM: fonksiyonel uçtan uca
 SYS_PRE = "Uygulama v1.0 çalışıyor; `seed --uat` verisi yüklü; gerçek STT/LLM/TTS; Chrome; mikrofon izni verildi."

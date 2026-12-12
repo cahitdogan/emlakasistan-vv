@@ -1,0 +1,7 @@
+# CR-01 testleri, değişiklikten ÖNCE (uygulama kodu 6bf45a9 = v1.0 + BUG düzeltmeleri). Beklenen: hepsi kırmızı.
+=========================== short test summary info ============================
+FAILED tests/integration/test_randevu_ve_panel.py::test_TC_I_23_uc_uca_araliklarda_sinir_randevusu_ve_silme
+FAILED tests/unit/test_musait_aralik.py::test_TC_U_100_sinirdan_tasan_randevunun_ikinci_araligi_silinemez
+FAILED tests/unit/test_randevu_kurallari.py::test_TC_U_98_uc_uca_araliklarin_sinirindaki_randevu_kabul
+FAILED tests/unit/test_saat_onerisi.py::test_TC_U_99_uc_uca_araliklarda_sinir_saati_onerilir
+================= 4 failed, 139 deselected, 1 warning in 0.55s =================

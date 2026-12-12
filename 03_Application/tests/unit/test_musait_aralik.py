@@ -63,3 +63,12 @@ def test_TC_U_59_aktif_randevusu_olmayan_aralik_silinir():
 def test_TC_U_60_suren_randevulu_aralik_silinemez():
     i = aralik_silme_ihlali(ARALIK, [("Aktif", dt(G, "14:00"))], dt(G, "14:20"))
     assert i and i.kod == "BR-06"
+
+
+def test_TC_U_100_sinirdan_tasan_randevunun_ikinci_araligi_silinemez():
+    """CR-01: 11:30 randevusu 12:00-14:00 aralığının ilk yarım saatini de kullanır; o aralık da silinemez."""
+    ikinci = Aralik(G, time(12), time(14))
+    i = aralik_silme_ihlali(ikinci, [("Aktif", dt(G, "11:30"))], ONCEKI_GUN)
+    assert i and i.kod == "BR-06"
+    # Aralığın hemen öncesinde biten randevu engellemez
+    assert aralik_silme_ihlali(ikinci, [("Aktif", dt(G, "11:00"))], ONCEKI_GUN) is None

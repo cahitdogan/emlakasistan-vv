@@ -275,3 +275,17 @@ def test_TC_I_21b_panel_formlarinda_yetki_hatasi_html(app, session, clock, uat_a
     session.expire_all()
     assert session.get(Gorusme, "g-d2").durum == "Devredildi"
     assert session.get(MusaitAralik, d2_aralik.id) is not None
+
+
+def test_TC_I_23_uc_uca_araliklarda_sinir_randevusu_ve_silme(client, giris, session, clock, aralik_ekle):
+    """CR-01: servis 11:30 randevusunu kaydeder; randevunun uzandığı ikinci aralık panelden silinemez."""
+    from emlakasistan.models import MusaitAralik
+    clock.set(dt(G, "09:00", -1))
+    aralik_ekle("D-1", G, "10:00", "12:00")
+    aralik_ekle("D-1", G, "12:00", "14:00")
+    r = randevu_service.olustur(session, clock, ilan_no=1024, baslangic=dt(G, "11:30"), ad="Deniz Kaya",
+                                telefon="05550000001")
+    assert r.id and session.query(RandevuDilimi).count() == 2
+    ikinci = session.query(MusaitAralik).filter_by(tarih=G).order_by(MusaitAralik.baslangic).all()[1]
+    yanit = giris("d1").delete(f"/api/panel/araliklar/{ikinci.id}")
+    assert yanit.status_code == 409 and session.query(MusaitAralik).filter_by(tarih=G).count() == 2

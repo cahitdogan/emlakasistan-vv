@@ -141,3 +141,20 @@ def test_TC_U_29_ilk_bozulan_kural_doner():
 
 def test_TC_U_30_butun_kosullar_saglaninca_gecerli():
     assert kontrol(dt(G, "10:00"), sayi=0, mevcut=[]) is None
+
+
+# ------------------------------------------------------------------ CR-01 (v1.1): uç uca aralıklar birleşik sayılır
+UC_UCA = [Aralik(G, time(10), time(12)), Aralik(G, time(12), time(14))]
+
+
+def test_TC_U_98_uc_uca_araliklarin_sinirindaki_randevu_kabul():
+    """CR-01: 10:00-12:00 + 12:00-14:00'te sınırı geçen 11:30 kabul; birleşik aralığın sonu yine sınırdır."""
+    assert kontrol(dt(G, "11:30"), araliklar=UC_UCA) is None
+    assert kontrol(dt(G, "13:00"), araliklar=UC_UCA) is None
+    assert kod(kontrol(dt(G, "13:30"), araliklar=UC_UCA)) == "BR-02"
+    # Aralarında boşluk olan aralıklar birleşmez
+    bosluklu = [Aralik(G, time(10), time(12)), Aralik(G, time(12, 30), time(14))]
+    assert kod(kontrol(dt(G, "11:30"), araliklar=bosluklu)) == "BR-02"
+    # Başka günün aralığıyla birleşmez
+    assert kod(kontrol(dt(G, "11:30"), araliklar=[UC_UCA[0], Aralik(G.fromordinal(G.toordinal() + 1),
+                                                                         time(12), time(14))])) == "BR-02"

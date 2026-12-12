@@ -35,3 +35,10 @@ def test_TC_U_51_dolu_saatler_oneriye_girmez():
 
 def test_TC_U_52_bos_saat_yoksa_bos_liste():
     assert onerilecek_saatler(bos_baslangiclar([], [], SIMDI)) == []
+
+
+def test_TC_U_99_uc_uca_araliklarda_sinir_saati_onerilir():
+    """CR-01: boş saatler birleşik aralıktan hesaplanır; 11:30 da önerilir."""
+    araliklar = [Aralik(G, time(10), time(12)), Aralik(G, time(12), time(14))]
+    assert saatler(bos_baslangiclar(araliklar, [], SIMDI)) == ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30",
+                                                                 "13:00"]
