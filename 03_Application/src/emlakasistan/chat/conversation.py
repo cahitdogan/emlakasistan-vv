@@ -351,8 +351,19 @@ class Asistan:
             log.warning("Araç parametre hatası %s: %s", ad, e)
             return AracSonucu({"hata": "parametreler geçersiz"})
 
+    @staticmethod
+    def _alan_adi_kacmis(metin: str, normal: str) -> bool:
+        """BUG-02: araç çağrısı metne kaçmış mı? Model 1-2 küçük harfli kelime döndürdü, müşteri bir soru sordu ve
+        bu kelime(ler) sorunun içinde geçiyor ("asansör var mı?" → "asansör"). "tamam", "rica ederim" gibi normal
+        kısa cevaplar bu üç koşulu birlikte sağlamaz (PR #9 incelemesi, TC-U-106)."""
+        kelimeler = metin.strip()
+        if not ALAN_ADI_CEVABI.fullmatch(kelimeler):
+            return False
+        soru = tr_kucuk(normal)
+        return bool(ILAN_SORUSU.search(soru)) and all(k in soru for k in kelimeler.split())
+
     def _serbest_cevap(self, b: Baglam, metin: str, sonuclar: list[AracSonucu], normal: str) -> str:
-        if not sonuclar and ALAN_ADI_CEVABI.fullmatch(metin.strip()):
+        if not sonuclar and self._alan_adi_kacmis(metin, normal):
             # BUG-02: araç çağrısı metne kaçmış; alan ilanda varsa değeri, yoksa "bu bilgi ilanda yok" söylenir
             log.warning("ARAC_YERINE_METIN gorusme=%s cevap=%r", b.gorusme.id, metin)
             no = re.search(r"\b\d{4}\b", normal)  # ilan onaylanmadıysa müşterinin söylediği numara
