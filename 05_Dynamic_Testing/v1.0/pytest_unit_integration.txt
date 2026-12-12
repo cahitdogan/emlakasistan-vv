@@ -1,0 +1,173 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/claude-501/-Users-cahitdogan-Desktop-ydg/69d68f96-c20a-482d-9e99-9f2bbb647330/scratchpad/v1.0/03_Application
+configfile: pyproject.toml
+testpaths: tests/unit, tests/integration
+plugins: cov-7.1.0, playwright-0.10.0, anyio-4.16.0
+collected 126 items
+
+tests/unit/test_altyapi.py ....                                          [  3%]
+tests/unit/test_durum_gecisleri.py ......                                [  7%]
+tests/unit/test_girdi_dogrulama.py ..........                            [ 15%]
+tests/unit/test_gorusme_durumlari.py ....                                [ 19%]
+tests/unit/test_ilan_ve_arama.py .........                               [ 26%]
+tests/unit/test_musait_aralik.py ..........                              [ 34%]
+tests/unit/test_randevu_kurallari.py ...........................         [ 55%]
+tests/unit/test_saat_onerisi.py .....                                    [ 59%]
+tests/unit/test_sohbet_birim.py .......................                  [ 77%]
+tests/integration/test_randevu_ve_panel.py .............                 [ 88%]
+tests/integration/test_sohbet_akislari.py .............../Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ast.py:54: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e3a8a90>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ast.py:54: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e66cf40>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/ast.py:54: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e5133d0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+                [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../../Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_randevu_ve_panel.py::test_TC_I_21b_panel_formlarinda_yetki_hatasi_html
+  <string>:8: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e21ea70>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_randevu_ve_panel.py::test_TC_I_21b_panel_formlarinda_yetki_hatasi_html
+  <string>:8: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e4ad5d0>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_05_sohbette_tasima_hatasi_5xx_degil
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/sql/compiler.py:8358: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e4adb70>
+    def quote(self, ident: str) -> str:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_10_ses_ve_metin_ayni_cevap
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/sql/type_api.py:2481: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e21ff10>
+    pass
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_10_ses_ve_metin_ayni_cevap
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/sql/type_api.py:2481: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e514f40>
+    pass
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_10_ses_ve_metin_ayni_cevap
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/sql/type_api.py:2481: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e3aa5c0>
+    pass
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_14_yonetici_danisman_adina_aralik_ekler
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:575: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e516b60>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_14_yonetici_danisman_adina_aralik_ekler
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:575: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e21ec50>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py:388: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e21f880>
+    yield state
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/orm/unitofwork.py:388: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10dd216c0>
+    yield state
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/engine/result.py:288: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10df1ca90>
+    for index, (name, extras) in enumerate(zip(self._keys, extra))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/engine/result.py:288: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10dfc2f20>
+    for index, (name, extras) in enumerate(zip(self._keys, extra))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/engine/result.py:288: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e33b880>
+    for index, (name, extras) in enumerate(zip(self._keys, extra))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/engine/result.py:288: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10df767a0>
+    for index, (name, extras) in enumerate(zip(self._keys, extra))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/engine/result.py:288: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e3aa3e0>
+    for index, (name, extras) in enumerate(zip(self._keys, extra))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir
+  /Users/cahitdogan/Desktop/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/engine/result.py:288: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e3aba60>
+    for index, (name, extras) in enumerate(zip(self._keys, extra))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/cahitdogan/Desktop/emlakasistan-vv/05_Dynamic_Testing/v1.0/junit_unit_integration.xml -
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.2-final-0 _______________
+
+Name                                           Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------------
+src/emlakasistan/__init__.py                       1      0      0      0   100%
+src/emlakasistan/adapters/__init__.py             34      2      0      0    94%   25-26
+src/emlakasistan/adapters/llm.py                  52      2      6      0    97%   36-37
+src/emlakasistan/adapters/stt.py                  39     14     10      1    57%   30-40, 45-46, 69
+src/emlakasistan/adapters/tts.py                  21      1      2      0    96%   23
+src/emlakasistan/chat/__init__.py                  0      0      0      0   100%
+src/emlakasistan/chat/conversation.py            265     37     80     19    83%   107, 109-110, 114-119, 126, 140, 170->172, 183-192, 200, 201->208, 206-207, 214, 220, 242-243, 254-255, 257, 259, 263, 288->311, 304->297, 306->288, 319, 322-324
+src/emlakasistan/chat/grounding.py                50      5     20      3    89%   21, 30-31, 65, 71
+src/emlakasistan/chat/handoff.py                  19      0     10      2    93%   29->28, 36->38
+src/emlakasistan/chat/normalize.py               130      1     60      2    98%   105, 130->132
+src/emlakasistan/chat/states.py                   10      0      0      0   100%
+src/emlakasistan/chat/templates_tr.py             42      2      6      0    96%   62-71
+src/emlakasistan/chat/tools.py                   227     43     60     16    78%   120-121, 134-135, 144-145, 149-150, 159-169, 177-178, 180, 190, 193-194, 200->202, 217, 221, 227, 229, 239-240, 244-245, 258, 261, 264-265, 267, 283-284, 297->299, 319-320, 342, 345, 368->370
+src/emlakasistan/clock.py                         17      0      0      0   100%
+src/emlakasistan/config.py                        29      0      6      0   100%
+src/emlakasistan/db.py                            22      0      2      1    96%   14->22
+src/emlakasistan/domain/__init__.py                0      0      0      0   100%
+src/emlakasistan/domain/rules.py                 112      4     50      4    95%   128, 138, 142, 165
+src/emlakasistan/domain/search.py                 39      0     10      0   100%
+src/emlakasistan/domain/slots.py                  24      0     12      0   100%
+src/emlakasistan/domain/validation.py             35      0     12      0   100%
+src/emlakasistan/models.py                       102      0      0      0   100%
+src/emlakasistan/services/__init__.py             11      0      0      0   100%
+src/emlakasistan/services/aralik_service.py       38      3      8      2    89%   47, 58-59
+src/emlakasistan/services/auth.py                 39      1      8      2    94%   46, 55->exit
+src/emlakasistan/services/ilan_service.py         15      0      2      0   100%
+src/emlakasistan/services/randevu_service.py     127      9     28      3    91%   64-67, 100, 147, 179-180, 201
+src/emlakasistan/web/__init__.py                   0      0      0      0   100%
+src/emlakasistan/web/app.py                       67      5      4      1    92%   45, 63-64, 79-80
+src/emlakasistan/web/chat_routes.py               74      7      4      1    90%   39-40, 45-46, 68, 96-97
+src/emlakasistan/web/deps.py                      28      0      6      0   100%
+src/emlakasistan/web/ilan_routes.py               18      0      0      0   100%
+src/emlakasistan/web/panel_routes.py             195     18     14      4    89%   57, 69, 86, 93-94, 123-125, 170-171, 212, 228-229, 245-246, 264, 301, 316
+------------------------------------------------------------------------------------------
+TOTAL                                           1882    154    420     61    90%
+Coverage HTML written to dir /Users/cahitdogan/Desktop/emlakasistan-vv/05_Dynamic_Testing/v1.0/coverage_html
+Coverage XML written to file /Users/cahitdogan/Desktop/emlakasistan-vv/05_Dynamic_Testing/v1.0/coverage.xml
+======================= 126 passed, 17 warnings in 8.28s =======================

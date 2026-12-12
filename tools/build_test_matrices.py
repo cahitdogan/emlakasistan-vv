@@ -88,12 +88,12 @@ def build_test_cases(cs, executions, rp):
 
     ex = wb.create_sheet("Yürütme Kaydı")
     ex.append(["Test ID", "Sürüm", "Commit", "Tarih", "Yürüten", "Gerçek sonuç", "Durum", "Kanıt", "Bug ID"])
-    if executions:
-        for e in executions:
-            ex.append([e["test_id"], e["surum"], e["commit"], e["tarih"], e["yurutten"], e["gercek_sonuc"],
-                       e["durum"], e["kanit"], e["bug_id"]])
-    else:
-        for c in cs:
+    for e in executions:
+        ex.append([e["test_id"], e["surum"], e["commit"], e["tarih"], e["yurutten"], e["gercek_sonuc"],
+                   e["durum"], e["kanit"], e["bug_id"]])
+    yurutulen = {e["test_id"] for e in executions}
+    for c in cs:  # hiç yürütülmemiş testler ayrıca Not Run olarak görünür
+        if c["id"] not in yurutulen:
             ex.append([c["id"], "v1.0", "", "", "", "", "Not Run", "", ""])
     style(ex, [10, 8, 12, 12, 14, 50, 10, 40, 10], status_col="G")
     dv = DataValidation(type="list", formula1='"' + ",".join(STATUSES) + '"', allow_blank=False)
