@@ -60,7 +60,8 @@ def _yarim_saate_yuvarla(t: datetime) -> datetime:
     return t + timedelta(minutes=(30 - t.minute % 30) % 30)
 
 
-def randevu_yaz(session: Session, *, ilan: Ilan, baslangic: datetime, ad: str, telefon: str, simdi: datetime) -> Randevu:
+def randevu_yaz(session: Session, *, ilan: Ilan, baslangic: datetime, ad: str, telefon: str,
+                simdi: datetime) -> Randevu:
     musteri = session.query(Musteri).filter_by(telefon=telefon).one_or_none() or Musteri(ad=ad, telefon=telefon,
                                                                                          kvkk_zamani=simdi)
     r = Randevu(ilan_no=ilan.ilan_no, danisman_id=ilan.danisman_id, musteri=musteri, baslangic=baslangic, durum=AKTIF,
@@ -103,7 +104,8 @@ def perf_verisi(session: Session, simdi: datetime, adet: int = 200) -> None:
     dolu: set[tuple[int, datetime]] = set()
     while adet:
         ilan = rnd.choice(ilanlar)
-        t = datetime.combine(simdi.date() + timedelta(days=rnd.randint(1, 14)), time(rnd.randint(9, 16), rnd.choice([0, 30])))
+        gun = simdi.date() + timedelta(days=rnd.randint(1, 14))
+        t = datetime.combine(gun, time(rnd.randint(9, 16), rnd.choice([0, 30])))
         if any((ilan.danisman_id, d) in dolu for d in dilimler(t)):
             continue
         dolu.update((ilan.danisman_id, d) for d in dilimler(t))

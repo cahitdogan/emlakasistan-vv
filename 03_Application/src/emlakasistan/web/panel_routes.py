@@ -10,8 +10,7 @@ from sqlalchemy.orm import Session
 
 from ..clock import Clock
 from ..models import Danisman, Gorusme, MusaitAralik, Randevu
-from ..services import Bulunamadi, KuralIhlali, YetkiYok
-from ..services import aralik_service, auth, randevu_service
+from ..services import Bulunamadi, KuralIhlali, YetkiYok, aralik_service, auth, randevu_service
 from .deps import danismana_erisim, get_clock, get_session, giris_gerekli, yonetici_gerekli
 
 router = APIRouter()
