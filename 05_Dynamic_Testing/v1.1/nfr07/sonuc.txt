@@ -1,0 +1,7 @@
+Senaryo: GROQ_API_KEY geçersiz (servis 401 döndürüyor), SERVISLER=gercek, Piper çalışıyor (v1.1 aday, 493f6e1)
+1) Ses turu (STT hatası): 200 | cevap: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin. | ses: var
+2) Metin turu (LLM hatası): 200 | cevap: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin. | ses: var
+3) Transkript korunuyor mu: True | tur sayısı: 4
+   transkript: [('asistan', "Merhaba, Örnek Emlak Ofisi'ne hoş geldin"), ('asistan', 'Özür dilerim, şu anda teknik bir sorun y'), ('musteri', '1024 numaralı ilan için aradım'), ('asistan', 'Özür dilerim, şu anda teknik bir sorun y')]
+4) Sonraki tur da çalışıyor: 200
+5) STT hatasındaki özür transkriptte asistan turu olarak var mı: True

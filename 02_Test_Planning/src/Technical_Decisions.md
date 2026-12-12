@@ -7,7 +7,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman ID | EA-TD |
-| Sürüm | 1.1 (4.3 kısaltma yöntemi koda göre güncellendi) |
+| Sürüm | 1.2 (Y-02, v1.1 Change Request CR-01 ile güncellendi; önceki: 1.1, 4.3 kısaltma yöntemi koda göre güncellendi) |
 | Tarih | 12.12.2026 |
 | Hazırlayan | Geliştirici ve QA ekibi: Cahit DOĞAN, Cemil Can Öz |
 | Dayandığı belgeler | EmlakAsistan Project Vision v1.1, SRS v2, User Stories v1.0, Use Case Specifications v1.0, Requirements Review (işveren ekibi: A. S. Soylu, H. İ. Özdoğan) |

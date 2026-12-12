@@ -1,0 +1,298 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/emlakasistan-vv/.venv/bin/python3.13
+rootdir: /home/user/emlakasistan-vv/03_Application
+configfile: pyproject.toml
+testpaths: tests/unit, tests/integration
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collecting ... collected 137 items
+
+tests/unit/test_altyapi.py::test_sabit_saat_ilerletilir_ve_ayarlanir PASSED [  0%]
+tests/unit/test_altyapi.py::test_sistem_saati_saat_dilimsiz_ve_saniye_hassasiyetinde PASSED [  1%]
+tests/unit/test_altyapi.py::test_ayarlar_varsayilan_olarak_sahte_servis_kullanir PASSED [  2%]
+tests/unit/test_altyapi.py::test_dotenv_ortamdaki_degeri_ezmez PASSED    [  2%]
+tests/unit/test_durum_gecisleri.py::test_TC_U_61_aktif_iptal_gecerli PASSED [  3%]
+tests/unit/test_durum_gecisleri.py::test_TC_U_62_son_durumlardan_gecis_yok PASSED [  4%]
+tests/unit/test_durum_gecisleri.py::test_TC_U_63_baslangictan_60_dk_sonra_tamamlandi PASSED [  5%]
+tests/unit/test_durum_gecisleri.py::test_TC_U_84_pasif_ilanin_randevusu_tasinamaz_iptal_edilebilir PASSED [  5%]
+tests/unit/test_durum_gecisleri.py::test_TC_U_85_ayni_saate_tasima_ret PASSED [  6%]
+tests/unit/test_durum_gecisleri.py::test_TC_U_86_uc_aktif_randevulu_numara_tasiyabilir PASSED [  7%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_31_gecerli_telefon PASSED  [  8%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_32_on_haneli_telefon_ret PASSED [  8%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_33_on_iki_haneli_telefon_ret PASSED [  9%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_34_bicim_disi_telefon_ret PASSED [ 10%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_35_ad_uzunluk_sinirlari PASSED [ 10%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_36_turkce_harfli_ad_kabul PASSED [ 11%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_37_rakam_html_sql_iceren_ad_ret PASSED [ 12%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_38_metin_uzunluk_sinirlari PASSED [ 13%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_39_ses_suresi_sinirlari PASSED [ 13%]
+tests/unit/test_girdi_dogrulama.py::test_TC_U_40_ilan_numarasi_yalnizca_rakam PASSED [ 14%]
+tests/unit/test_gorusme_durumlari.py::test_TC_U_64_asistanda_devredildi_kapandi PASSED [ 15%]
+tests/unit/test_gorusme_durumlari.py::test_TC_U_65_asistanda_kapat_bitti PASSED [ 16%]
+tests/unit/test_gorusme_durumlari.py::test_TC_U_66_devredildi_iken_kapat_degistirmez PASSED [ 16%]
+tests/unit/test_gorusme_durumlari.py::test_TC_U_67_gecersiz_gorusme_gecisleri PASSED [ 17%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_27_olmayan_ilan_bulunamaz PASSED [ 18%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_28_aktif_ilan_numarayla_bulunur PASSED [ 18%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_53_sartlarla_arama_yalnizca_uyan_aktifler PASSED [ 19%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_54_en_ucuz_uc_ve_esitlikte_kucuk_numara PASSED [ 20%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_55_tek_engelleyen_sart_butce PASSED [ 21%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_56_iki_engelleyen_sart PASSED [ 21%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_57_hicbir_sart_tek_basina_yetmiyor PASSED [ 22%]
+tests/unit/test_ilan_ve_arama.py::test_TC_U_24_iptal_ve_baslamis_randevular_sayilmaz PASSED [ 23%]
+tests/unit/test_ilan_ve_arama.py::test_ilan_bulusma_noktasi_dairede_adres_arsada_konum PASSED [ 24%]
+tests/unit/test_musait_aralik.py::test_TC_U_41_bitis_baslangictan_once_ret PASSED [ 24%]
+tests/unit/test_musait_aralik.py::test_TC_U_42_bitis_baslangica_esit_ret PASSED [ 25%]
+tests/unit/test_musait_aralik.py::test_TC_U_43_aralik_suresi_sinir_60_dk PASSED [ 26%]
+tests/unit/test_musait_aralik.py::test_TC_U_44_ayni_gunde_cakisan_aralik_ret PASSED [ 27%]
+tests/unit/test_musait_aralik.py::test_TC_U_45_uc_uca_aralik_kabul PASSED [ 27%]
+tests/unit/test_musait_aralik.py::test_TC_U_46_gun_penceresi_bugun_arti_on_dort PASSED [ 28%]
+tests/unit/test_musait_aralik.py::test_TC_U_47_saat_listesi_disi_ret PASSED [ 29%]
+tests/unit/test_musait_aralik.py::test_TC_U_58_aktif_randevulu_aralik_silinemez PASSED [ 29%]
+tests/unit/test_musait_aralik.py::test_TC_U_59_aktif_randevusu_olmayan_aralik_silinir PASSED [ 30%]
+tests/unit/test_musait_aralik.py::test_TC_U_60_suren_randevulu_aralik_silinemez PASSED [ 31%]
+tests/unit/test_musait_aralik.py::test_TC_U_100_sinirdan_tasan_randevunun_ikinci_araligi_silinemez PASSED [ 32%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_01_aralik_baslangici_kabul PASSED [ 32%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_02_son_gecerli_baslangic_kabul PASSED [ 33%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_03_aralik_sonunu_asan_ret PASSED [ 34%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_04_aralik_oncesi_ret PASSED [ 35%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_05_araligi_olmayan_gun_ret PASSED [ 35%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_06_dakika_00_30_disi_ret PASSED [ 36%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_07_dakika_30_kabul PASSED [ 37%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_08_tam_iki_saat_kabul PASSED [ 37%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_09_iki_saatten_bir_saniye_eksik_ret PASSED [ 38%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_10_iki_saatten_bir_saniye_fazla_kabul PASSED [ 39%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_11_tam_on_dort_gun_kabul PASSED [ 40%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_12_on_dort_gunu_asan_ret PASSED [ 40%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_13_on_dort_gunden_once_kabul PASSED [ 41%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_14_mevcut_randevu_basinda_biten_kabul PASSED [ 42%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_15_otuz_dk_once_baslayan_cakisir PASSED [ 43%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_16_ortasinda_baslayan_cakisir PASSED [ 43%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_17_bittiginde_baslayan_kabul PASSED [ 44%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_18_baska_danismana_ayni_saat_kabul PASSED [ 45%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_19_iki_saatten_bir_saniye_eksik_iptal_ret PASSED [ 45%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_20_tam_iki_saat_kala_iptal_kabul PASSED [ 46%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_21_iki_saatten_fazla_kala_tasima_kabul PASSED [ 47%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_22_iki_aktif_randevuya_ucuncu_kabul PASSED [ 48%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_23_uc_aktif_randevuda_dorduncu_ret PASSED [ 48%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_25_satilmis_ilana_randevu_yok PASSED [ 49%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_26_pasif_ilana_randevu_yok PASSED [ 50%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_29_ilk_bozulan_kural_doner PASSED [ 51%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_30_butun_kosullar_saglaninca_gecerli PASSED [ 51%]
+tests/unit/test_randevu_kurallari.py::test_TC_U_98_uc_uca_araliklarin_sinirindaki_randevu_kabul PASSED [ 52%]
+tests/unit/test_saat_onerisi.py::test_TC_U_48_zaman_belirtilmezse_en_erken_uc PASSED [ 53%]
+tests/unit/test_saat_onerisi.py::test_TC_U_49_gecersiz_saatte_en_yakin_uc_kronolojik PASSED [ 54%]
+tests/unit/test_saat_onerisi.py::test_TC_U_50_ac_03_7_ornegi PASSED      [ 54%]
+tests/unit/test_saat_onerisi.py::test_TC_U_51_dolu_saatler_oneriye_girmez PASSED [ 55%]
+tests/unit/test_saat_onerisi.py::test_TC_U_52_bos_saat_yoksa_bos_liste PASSED [ 56%]
+tests/unit/test_saat_onerisi.py::test_TC_U_99_uc_uca_araliklarda_sinir_saati_onerilir PASSED [ 56%]
+tests/unit/test_sohbet_birim.py::test_TC_U_68_stt_guven_esigi_sinirlari PASSED [ 57%]
+tests/unit/test_sohbet_birim.py::test_TC_U_69_bos_sonucta_tekrar_istenir_arac_cagrilmaz PASSED [ 58%]
+tests/unit/test_sohbet_birim.py::test_TC_U_70_art_arda_iki_basarisizlikta_devir_onerisi PASSED [ 59%]
+tests/unit/test_sohbet_birim.py::test_TC_U_71_basarili_tur_sayaci_sifirlar PASSED [ 59%]
+tests/unit/test_sohbet_birim.py::test_TC_U_72_devir_son_konusulan_ilanin_danismanina PASSED [ 60%]
+tests/unit/test_sohbet_birim.py::test_TC_U_73_ilan_yoksa_varsayilan_danisman PASSED [ 61%]
+tests/unit/test_sohbet_birim.py::test_TC_U_87_telefon_vermeyen_musteri_devri PASSED [ 62%]
+tests/unit/test_sohbet_birim.py::test_TC_U_74_telefon_rakam_rakam_okunur PASSED [ 62%]
+tests/unit/test_sohbet_birim.py::test_TC_U_75_onay_reddedilirse_kayit_yok PASSED [ 63%]
+tests/unit/test_sohbet_birim.py::test_TC_U_76_sozlu_telefon PASSED       [ 64%]
+tests/unit/test_sohbet_birim.py::test_TC_U_77_sozlu_fiyat PASSED         [ 64%]
+tests/unit/test_sohbet_birim.py::test_TC_U_78_oda_sayisi PASSED          [ 65%]
+tests/unit/test_sohbet_birim.py::test_TC_U_79_sozlu_saat PASSED          [ 66%]
+tests/unit/test_sohbet_birim.py::test_TC_U_80_arac_sonucundaki_sayilar_gecer PASSED [ 67%]
+tests/unit/test_sohbet_birim.py::test_TC_U_81_arac_sonucunda_olmayan_sayi_engellenir PASSED [ 67%]
+tests/unit/test_sohbet_birim.py::test_TC_U_82_uzun_cevap_kisaltilir PASSED [ 68%]
+tests/unit/test_sohbet_birim.py::test_TC_U_83_uc_farkli_numaradan_sonra_sorgu_kapanir PASSED [ 69%]
+tests/unit/test_sohbet_birim.py::test_TC_U_88_buyuk_harfle_baslayan_devir_cumlesi PASSED [ 70%]
+tests/unit/test_sohbet_birim.py::test_TC_U_89_devir_yanlis_eslesmez PASSED [ 70%]
+tests/unit/test_sohbet_birim.py::test_TC_U_90_onay_kaliplari PASSED      [ 71%]
+tests/unit/test_sohbet_birim.py::test_TC_U_91_es_sesli_kelimeler_sayiya_donmez PASSED [ 72%]
+tests/unit/test_sohbet_birim.py::test_TC_U_92_devir_onerisi_yalnizca_sonraki_turda_gecerli PASSED [ 72%]
+tests/unit/test_sohbet_birim.py::test_TC_U_93_randevu_sira_ile_secilir_id_ile_karismaz PASSED [ 73%]
+tests/unit/test_sohbet_birim.py::test_TC_U_94_bina_ve_onu_sayiya_donmez PASSED [ 74%]
+tests/unit/test_sohbet_birim.py::test_TC_U_95_ayiricili_ve_ondalikli_sayilar_bolunmez PASSED [ 75%]
+tests/unit/test_sohbet_birim.py::test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur[asans\xf6r] PASSED [ 75%]
+tests/unit/test_sohbet_birim.py::test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur[balkon] PASSED [ 76%]
+tests/unit/test_sohbet_birim.py::test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur[tadilat] PASSED [ 77%]
+tests/unit/test_sohbet_birim.py::test_TC_U_97_aday_numarasiyla_sorulan_soru_cevaplanir PASSED [ 78%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_02_es_zamanli_on_istekten_yalnizca_biri PASSED [ 78%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_03_tasimada_yeni_saat_doluysa_eski_degismez PASSED [ 79%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_04_kendi_saatiyle_cakisan_tasima_basarili PASSED [ 80%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_05_tasima_ortasinda_hata_geri_alinir PASSED [ 81%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_06_iptal_edilen_saat_yeniden_alinabilir PASSED [ 81%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_12_erisim_matrisi PASSED [ 82%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_18_satilan_ilan_aramadan_cikar_randevusu_kalir PASSED [ 83%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_21_panel_sayfalari PASSED [ 83%]
+tests/integration/test_randevu_ve_panel.py::test_ilan_api_numara_ve_sartla_sorgu PASSED [ 84%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_02b_ayni_yeni_musteri_iki_farkli_bos_saate PASSED [ 85%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_02c_musteri_yarisi_tekrar_denenir PASSED [ 86%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_12b_oturum_8_saat_sonra_gecersiz PASSED [ 86%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_21b_panel_formlarinda_yetki_hatasi_html PASSED [ 87%]
+tests/integration/test_randevu_ve_panel.py::test_TC_I_23_uc_uca_araliklarda_sinir_randevusu_ve_silme PASSED [ 88%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_01_randevu_olusur_ve_panelde_gorunur PASSED [ 89%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_05_sohbette_tasima_hatasi_5xx_degil PASSED [ 89%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_07_llm_hatasinda_kibar_mesaj_transkript_korunur PASSED [ 90%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_08_llm_zaman_asimi PASSED [ 91%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_09_stt_ve_tts_hatasi PASSED [ 91%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_10_ses_ve_metin_ayni_cevap PASSED [ 92%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_11_gecersiz_girdiler_4xx PASSED [ 93%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_13_eklenen_aralik_sonraki_oneride_kullanilir PASSED [ 94%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_14_yonetici_danisman_adina_aralik_ekler PASSED [ 94%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_15_devir_ozeti_dogru_danisman_panelinde PASSED [ 95%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_16_uydurma_deger_musteriye_ulasmaz PASSED [ 96%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_17_kvkk_bilgilendirme_zamani_kaydedilir PASSED [ 97%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_19_baska_telefonla_iptal_edilemez PASSED [ 97%]
+tests/integration/test_sohbet_akislari.py::test_wav_suresi_okunur PASSED [ 98%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_20_sohbetle_iptal_tasima_ve_sure_kurali PASSED [ 99%]
+tests/integration/test_sohbet_akislari.py::test_TC_I_22_stt_hatasinda_ozur_seslendirilir_ve_transkripte_yazilir PASSED [100%]/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a79f4c0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769aed75b0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a154a90>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:452: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769ae18e50>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:452: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769aed64d0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:452: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769aed7100>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:452: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7699d707c0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:452: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a5b6a70>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+
+=============================== warnings summary ===============================
+../.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_randevu_ve_panel.py::test_ilan_api_numara_ve_sartla_sorgu
+  /usr/local/lib/python3.13/inspect.py:775: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a9031f0>
+    def unwrap(func, *, stop=None):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_randevu_ve_panel.py::test_TC_I_23_uc_uca_araliklarda_sinir_randevusu_ve_silme
+  /usr/local/lib/python3.13/weakref.py:428: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7699d72b60>
+    self.data[ref(key, self._remove)] = value
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_randevu_ve_panel.py::test_TC_I_23_uc_uca_araliklarda_sinir_randevusu_ve_silme
+  /usr/local/lib/python3.13/weakref.py:428: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769aed7a60>
+    self.data[ref(key, self._remove)] = value
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_05_sohbette_tasima_hatasi_5xx_degil
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/orm/loading.py:120: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a5b4040>
+    query_entity.row_processor(context, cursor)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_05_sohbette_tasima_hatasi_5xx_degil
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/orm/loading.py:120: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a6d98a0>
+    query_entity.row_processor(context, cursor)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_10_ses_ve_metin_ayni_cevap
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:575: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7699d73f10>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_10_ses_ve_metin_ayni_cevap
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:575: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7699d718a0>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_10_ses_ve_metin_ayni_cevap
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:575: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769aed48b0>
+    ctr = cls.__dict__.get("__init__", False)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_14_yonetici_danisman_adina_aralik_ekler
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/sql/base.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769aed4310>
+    if set(other).difference(self._cache_attrs):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_14_yonetici_danisman_adina_aralik_ekler
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/sql/base.py:1041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7699d733d0>
+    if set(other).difference(self._cache_attrs):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_19_baska_telefonla_iptal_edilemez
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py:4059: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a213e20>
+    queue = deque(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_19_baska_telefonla_iptal_edilemez
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py:4059: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7699d73b50>
+    queue = deque(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_sohbet_akislari.py::test_TC_I_19_baska_telefonla_iptal_edilemez
+  /home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py:4059: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f769a213790>
+    queue = deque(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/user/emlakasistan-vv/05_Dynamic_Testing/v1.1/junit_unit_integration.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                           Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------------
+src/emlakasistan/__init__.py                       1      0      0      0   100%
+src/emlakasistan/adapters/__init__.py             34      2      0      0    94%   25-26
+src/emlakasistan/adapters/llm.py                  52      2      6      0    97%   36-37
+src/emlakasistan/adapters/stt.py                  39     14     10      1    57%   30-40, 45-46, 69
+src/emlakasistan/adapters/tts.py                  21      1      2      0    96%   23
+src/emlakasistan/chat/__init__.py                  0      0      0      0   100%
+src/emlakasistan/chat/conversation.py            280     36     84     18    85%   111, 113-114, 118-123, 130, 144, 181->183, 199-208, 217->224, 222-223, 230, 236, 258-259, 270-271, 273, 275, 279, 304->327, 320->313, 322->304, 335, 338-340
+src/emlakasistan/chat/grounding.py                50      4     20      2    91%   30-31, 65, 71
+src/emlakasistan/chat/handoff.py                  19      0     10      2    93%   29->28, 36->38
+src/emlakasistan/chat/normalize.py               130      1     60      2    98%   107, 132->134
+src/emlakasistan/chat/states.py                   10      0      0      0   100%
+src/emlakasistan/chat/templates_tr.py             42      0      6      0   100%
+src/emlakasistan/chat/tools.py                   227     43     60     15    78%   120-121, 134-135, 144-145, 149-150, 159-169, 177-178, 180, 190, 193-194, 217, 221, 227, 229, 239-240, 244-245, 258, 261, 264-265, 267, 283-284, 297->299, 319-320, 342, 345, 368->370
+src/emlakasistan/clock.py                         17      0      0      0   100%
+src/emlakasistan/config.py                        29      0      6      0   100%
+src/emlakasistan/db.py                            22      0      2      1    96%   14->22
+src/emlakasistan/domain/__init__.py                0      0      0      0   100%
+src/emlakasistan/domain/rules.py                 120      4     54      4    95%   141, 151, 155, 178
+src/emlakasistan/domain/search.py                 39      0     10      0   100%
+src/emlakasistan/domain/slots.py                  24      0     12      0   100%
+src/emlakasistan/domain/validation.py             35      0     12      0   100%
+src/emlakasistan/models.py                       102      0      0      0   100%
+src/emlakasistan/services/__init__.py             11      0      0      0   100%
+src/emlakasistan/services/aralik_service.py       38      3      8      2    89%   47, 58-59
+src/emlakasistan/services/auth.py                 39      1      8      2    94%   46, 55->exit
+src/emlakasistan/services/ilan_service.py         15      0      2      0   100%
+src/emlakasistan/services/randevu_service.py     127      9     28      3    91%   64-67, 100, 147, 179-180, 201
+src/emlakasistan/web/__init__.py                   0      0      0      0   100%
+src/emlakasistan/web/app.py                       67      4      4      1    93%   63-64, 79-80
+src/emlakasistan/web/chat_routes.py               73      7      4      1    90%   38-39, 44-45, 67, 95-96
+src/emlakasistan/web/deps.py                      28      0      6      0   100%
+src/emlakasistan/web/ilan_routes.py               18      0      0      0   100%
+src/emlakasistan/web/panel_routes.py             195     17     14      4    90%   57, 69, 86, 93-94, 123-125, 171, 212, 228-229, 245-246, 264, 301, 316
+------------------------------------------------------------------------------------------
+TOTAL                                           1904    148    428     58    91%
+Coverage HTML written to dir ../05_Dynamic_Testing/Coverage_Report/v1.1_html
+Coverage XML written to file ../05_Dynamic_Testing/Coverage_Report/v1.1_coverage.xml
+====================== 137 passed, 14 warnings in 19.88s =======================

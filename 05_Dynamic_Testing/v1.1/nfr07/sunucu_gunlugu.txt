@@ -1,0 +1,23 @@
+INFO:     Started server process [10814]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8768 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46226 - "GET /kvkk HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46226 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 17:20:42,483 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 401 Unauthorized"
+2026-12-12 17:20:42,485 WARNING emlakasistan.ses: STT hatası: Client error '401 Unauthorized' for url 'https://api.groq.com/openai/v1/audio/transcriptions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:46226 - "POST /api/gorusme/5bd20373-2b32-46dc-adf8-1ef4f1794d86/ses HTTP/1.1" 200 OK
+2026-12-12 17:20:44,241 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-12 17:20:44,243 WARNING emlakasistan.sohbet: LLM hatası: Client error '401 Unauthorized' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:46226 - "POST /api/gorusme/5bd20373-2b32-46dc-adf8-1ef4f1794d86/metin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46226 - "GET /api/gorusme/5bd20373-2b32-46dc-adf8-1ef4f1794d86 HTTP/1.1" 200 OK
+2026-12-12 17:20:45,800 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-12 17:20:45,802 WARNING emlakasistan.sohbet: LLM hatası: Client error '401 Unauthorized' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+INFO:     127.0.0.1:46226 - "POST /api/gorusme/5bd20373-2b32-46dc-adf8-1ef4f1794d86/metin HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10814]

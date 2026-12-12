@@ -1,0 +1,89 @@
+INFO:     Started server process [12231]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8770 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40516 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 17:22:33,756 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:22:34,509 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:22:35,387 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=1337 llm_ms=753 tts_ms=867 toplam_ms=2965
+INFO:     127.0.0.1:40516 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:22:44,834 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:22:45,869 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=750 llm_ms=0 tts_ms=1021 toplam_ms=1784
+INFO:     127.0.0.1:57434 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:22:56,236 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:22:57,054 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:22:57,815 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=1633 llm_ms=814 tts_ms=755 toplam_ms=3208
+INFO:     127.0.0.1:39476 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:23:07,196 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:23:07,856 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:23:08,622 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=692 llm_ms=658 tts_ms=761 toplam_ms=2117
+INFO:     127.0.0.1:46112 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:23:17,976 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:23:18,770 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:23:19,505 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=636 llm_ms=798 tts_ms=724 toplam_ms=2162
+INFO:     127.0.0.1:45554 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:23:29,052 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:23:30,047 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:23:31,250 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=817 llm_ms=1000 tts_ms=1190 toplam_ms=3014
+INFO:     127.0.0.1:36592 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:23:40,589 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:23:41,381 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:23:41,386 WARNING emlakasistan.sohbet: GROUNDING_RED gorusme=e691df8b-dc51-42de-84a8-caaea8111edc cevap='Üzgünüm, 14:00 şu an uygun değil. 09:00, 09:30 veya 10:00 seçeneklerinden birini tercih edebilir misiniz?'
+2026-12-12 17:23:42,213 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=640 llm_ms=791 tts_ms=825 toplam_ms=2261
+INFO:     127.0.0.1:57764 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:23:52,161 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:23:52,964 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:23:54,429 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=1086 llm_ms=784 tts_ms=1460 toplam_ms=3351
+INFO:     127.0.0.1:43798 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:24:03,757 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:24:04,617 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:24:05,732 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=592 llm_ms=859 tts_ms=1108 toplam_ms=2565
+INFO:     127.0.0.1:56250 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:24:15,127 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:24:15,970 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:24:17,164 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=635 llm_ms=841 tts_ms=1190 toplam_ms=2671
+INFO:     127.0.0.1:33824 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:24:26,589 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:24:27,351 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:24:28,302 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=700 llm_ms=760 tts_ms=946 toplam_ms=2412
+INFO:     127.0.0.1:38242 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:24:37,707 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:24:38,569 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:24:39,338 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=738 llm_ms=861 tts_ms=763 toplam_ms=2367
+INFO:     127.0.0.1:46452 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:24:49,016 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:24:49,825 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:24:50,556 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=923 llm_ms=807 tts_ms=726 toplam_ms=2461
+INFO:     127.0.0.1:57558 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:25:00,083 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:25:00,914 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:25:01,665 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=876 llm_ms=828 tts_ms=746 toplam_ms=2455
+INFO:     127.0.0.1:59872 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:25:11,285 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:25:12,492 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:25:13,432 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=853 llm_ms=1208 tts_ms=931 toplam_ms=2998
+INFO:     127.0.0.1:41380 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:25:23,088 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:25:24,205 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:25:25,375 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=935 llm_ms=1134 tts_ms=1146 toplam_ms=3220
+INFO:     127.0.0.1:49398 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:25:34,884 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:25:35,678 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:25:36,444 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=728 llm_ms=791 tts_ms=761 toplam_ms=2286
+INFO:     127.0.0.1:40790 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:25:46,220 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:25:47,062 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:25:48,035 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=1051 llm_ms=839 tts_ms=968 toplam_ms=2863
+INFO:     127.0.0.1:33202 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:25:57,431 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:25:58,180 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:25:59,080 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=714 llm_ms=746 tts_ms=894 toplam_ms=2361
+INFO:     127.0.0.1:38132 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+2026-12-12 17:26:08,600 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 17:26:09,413 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 17:26:10,171 INFO emlakasistan.ses: SURE gorusme=e691df8b-dc51-42de-84a8-caaea8111edc stt_ms=766 llm_ms=811 tts_ms=753 toplam_ms=2335
+INFO:     127.0.0.1:50644 - "POST /api/gorusme/e691df8b-dc51-42de-84a8-caaea8111edc/ses HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [12231]
