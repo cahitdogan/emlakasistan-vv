@@ -1,0 +1,22 @@
+:root { --mavi: #0b3d63; --acik: #e6eef5; --kenar: #c9d6e2; --kirmizi: #b42318; --yesil: #1a7f37; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #f6f8fa; }
+header { background: var(--mavi); color: #fff; padding: 10px 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+header a, header button { color: #fff; text-decoration: none; font-size: 15px; background: none; border: 0; cursor: pointer; padding: 0; }
+header .baslik { font-weight: 700; margin-right: auto; }
+main { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+h1 { font-size: 22px; color: var(--mavi); }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid var(--kenar); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--acik); }
+.hata { background: #fdecea; border-left: 4px solid var(--kirmizi); padding: 10px 12px; margin: 12px 0; }
+.bilgi { background: #eef6ee; border-left: 4px solid var(--yesil); padding: 10px 12px; margin: 12px 0; }
+form.satir { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; background: #fff; padding: 12px; border: 1px solid var(--kenar); }
+label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
+input, select, button { font-size: 15px; padding: 6px 8px; }
+button.ana { background: var(--mavi); color: #fff; border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+button.sil { background: #fff; color: var(--kirmizi); border: 1px solid var(--kirmizi); border-radius: 4px; cursor: pointer; }
+.gun { background: #fff; border: 1px solid var(--kenar); margin: 6px 0; padding: 8px 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.gun .tarih { width: 150px; font-weight: 600; }
+.aralik { display: inline-flex; gap: 6px; align-items: center; background: var(--acik); padding: 3px 8px; border-radius: 4px; }
+.giris { max-width: 360px; margin: 60px auto; background: #fff; padding: 24px; border: 1px solid var(--kenar); display: flex; flex-direction: column; gap: 12px; }

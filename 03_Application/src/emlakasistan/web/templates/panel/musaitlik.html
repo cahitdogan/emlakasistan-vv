@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block baslik %}Müsaitlik — EmlakAsistan{% endblock %}
+{% block ust %}{% include "panel/_ust.html" %}{% endblock %}
+{% block icerik %}
+<h1>{% if hedef.id == kullanici.id %}Müsaitliğim{% else %}{{ hedef.ad }} — müsaitlik{% endif %}</h1>
+{% if hata %}<div class="hata" role="alert">{{ hata }}</div>{% endif %}
+<form class="satir" method="post" action="/panel/musaitlik">
+  <input type="hidden" name="danisman_id" value="{{ hedef.id }}">
+  <label>Gün
+    <select name="tarih">{% for g, _ in gunler %}<option value="{{ g.isoformat() }}">{{ g.strftime("%d.%m.%Y") }} {{ ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"][g.weekday()] }}</option>{% endfor %}</select>
+  </label>
+  <label>Başlangıç <select name="baslangic">{% for s in baslangiclar %}<option>{{ s }}</option>{% endfor %}</select></label>
+  <label>Bitiş <select name="bitis">{% for s in bitisler %}<option {% if s == "18:00" %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+  <button class="ana" type="submit">Ekle</button>
+</form>
+{% for g, araliklar in gunler %}
+<div class="gun" data-tarih="{{ g.isoformat() }}">
+  <span class="tarih">{{ g.strftime("%d.%m.%Y") }} {{ ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"][g.weekday()] }}</span>
+  {% for a in araliklar %}
+  <form method="post" action="/panel/musaitlik/{{ a.id }}/sil" class="aralik">
+    <span>{{ a.baslangic.strftime("%H:%M") }}-{{ a.bitis.strftime("%H:%M") }}</span>
+    <button class="sil" type="submit" aria-label="{{ a.baslangic.strftime('%H:%M') }} aralığını sil">Sil</button>
+  </form>
+  {% else %}<span class="bos">Müsait aralık yok</span>{% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

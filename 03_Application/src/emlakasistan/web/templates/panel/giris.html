@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block baslik %}Giriş — EmlakAsistan{% endblock %}
+{% block icerik %}
+<form class="giris" method="post" action="/panel/giris">
+  <h1>Panel girişi</h1>
+  {% if hata %}<div class="hata" role="alert">{{ hata }}</div>{% endif %}
+  <label>Kullanıcı adı <input name="kullanici_adi" autocomplete="username" required></label>
+  <label>Parola <input name="parola" type="password" autocomplete="current-password" required></label>
+  <button class="ana" type="submit">Giriş yap</button>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+<header>
+  <span class="baslik">EmlakAsistan Paneli</span>
+  {% if kullanici.rol == "yonetici" %}
+    <a href="/panel/yonetici/randevular">Bütün randevular</a>
+  {% else %}
+    <a href="/panel/randevular">Randevularım</a>
+    <a href="/panel/devirler">Devredilen görüşmeler</a>
+    <a href="/panel/musaitlik">Müsaitliğim</a>
+  {% endif %}
+  <span>{{ kullanici.ad }}</span>
+  <form method="post" action="/panel/cikis"><button type="submit">Çıkış</button></form>
+</header>

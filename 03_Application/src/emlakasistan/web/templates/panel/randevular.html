@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block baslik %}{{ baslik }} — EmlakAsistan{% endblock %}
+{% block ust %}{% include "panel/_ust.html" %}{% endblock %}
+{% block icerik %}
+<h1>{{ baslik }}</h1>
+{% if danismanlar %}
+<p>Müsaitlik düzenle:
+  {% for d in danismanlar %}<a href="/panel/musaitlik?danisman_id={{ d.id }}">{{ d.ad }} ({{ d.kod }})</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+{% endif %}
+{% if randevular %}
+<table id="randevu-tablosu">
+  <thead><tr><th>Tarih</th><th>Saat</th>{% if danisman_sutunu %}<th>Danışman</th>{% endif %}<th>İlan</th><th>Müşteri</th><th>Telefon</th><th>Buluşma noktası</th></tr></thead>
+  <tbody>
+  {% for r in randevular %}
+    <tr data-randevu="{{ r.id }}">
+      <td>{{ r.baslangic.strftime("%d.%m.%Y") }}</td><td>{{ r.baslangic.strftime("%H:%M") }}</td>
+      {% if danisman_sutunu %}<td>{{ r.danisman.ad }}</td>{% endif %}
+      <td><a href="/panel/randevular/{{ r.id }}">{{ r.ilan_no }}</a></td>
+      <td>{{ r.musteri.ad }}</td><td>{{ r.musteri.telefon }}</td><td>{{ r.ilan.bulusma }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Aktif randevu yok.</p>
+{% endif %}
+{% endblock %}
