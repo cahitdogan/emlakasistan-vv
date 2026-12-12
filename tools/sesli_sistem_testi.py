@@ -105,6 +105,19 @@ def anlamsiz_ses(tur: str) -> bytes:
                  for i in range(n)])
 
 
+def vad_hazir(page: Page, url: str, deneme: int = 3) -> None:
+    """Silero VAD ve onnxruntime CDN'den yüklenmeden görüşme başlatılmaz; ağ hatasında sayfa yenilenir."""
+    for _ in range(deneme):
+        page.goto(url)
+        try:
+            page.wait_for_function("typeof window.ort === 'object' && Boolean(window.vad && window.vad.MicVAD)",
+                                   timeout=20_000)
+            return
+        except Exception:  # noqa: BLE001, S112 - yeniden denenir
+            continue
+    raise RuntimeError("VAD dosyaları yüklenemedi; test yürütülmedi (ortam sorunu).")
+
+
 def dinlemeyi_bekle(page: Page, zaman_asimi_s: float = 90) -> None:
     page.wait_for_function("document.getElementById('durum').textContent.startsWith('Dinliyor')",
                            timeout=zaman_asimi_s * 1000)
@@ -168,9 +181,10 @@ def calistir(tc: str, url: str, cikti: Path, tts: PiperTTS, parola: str) -> None
             if gorusme[0][0] == "panel":
                 satirlar += panel(page, url, gorusme[0][1], parola) + [""]
                 continue
-            page.goto(url)
+            vad_hazir(page, url)
             page.get_by_role("button", name="Ara").click()
-            vad_durumu.append(page.evaluate("Boolean(window.vad && window.vad.MicVAD)"))
+            page.wait_for_timeout(3000)
+            vad_durumu.append(page.evaluate("Boolean(window.ort && window.vad && window.vad.MicVAD)"))
             for t, (adim, deger) in enumerate(gorusme, 1):
                 if adim == "soyle":
                     satirlar.append(f"[girdi] {deger}")
@@ -184,7 +198,7 @@ def calistir(tc: str, url: str, cikti: Path, tts: PiperTTS, parola: str) -> None
             time.sleep(1)
         baglam.close()
         tarayici.close()
-    satirlar += [f"Silero VAD yüklü: {vad_durumu}", "Tarayıcı konsolu (uyarı/hata):", *(konsol or ["(yok)"])]
+    satirlar += [f"Silero VAD ve onnxruntime yüklü (her görüşme): {vad_durumu}", "Tarayıcı konsolu (uyarı/hata):", *(konsol or ["(yok)"])]
     (klasor / "dokum.txt").write_text("\n".join(satirlar) + "\n", encoding="utf-8")
     print("\n".join(satirlar), flush=True)
 
