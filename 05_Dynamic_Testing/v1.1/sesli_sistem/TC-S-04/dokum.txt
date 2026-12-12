@@ -1,0 +1,17 @@
+TC-S-04 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1030 numaralı ilan için randevu almak istiyorum.
+[girdi] Dokuz bin dokuz yüz doksan dokuz numaralı ilan için aradım.
+[girdi] Merkez'de üç artı bir kiralık daire arıyorum, en fazla yirmi bin lira.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1030 numaralı ilan için randevu almak istiyorum.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): 9.1999 numaralı ilan için aradım.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+MÜŞTERİ (STT): Merkezde 3-1 kiralık, daire, arıyorum. En fazla 20.000 lira.
+ASİSTAN: Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin.
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)

@@ -1,0 +1,5 @@
+src/emlakasistan/seed.py:63:121: E501 Line too long (121 > 120)
+src/emlakasistan/seed.py:106:121: E501 Line too long (126 > 120)
+src/emlakasistan/web/panel_routes.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+Found 3 errors.
+[*] 1 fixable with `--fix`.

@@ -7,7 +7,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman ID | EA-TD |
-| Sürüm | 1.1 (4.3 kısaltma yöntemi koda göre güncellendi) |
+| Sürüm | 1.2 (Y-02, v1.1 Change Request CR-01 ile güncellendi; önceki: 1.1, 4.3 kısaltma yöntemi koda göre güncellendi) |
 | Tarih | 12.12.2026 |
 | Hazırlayan | Geliştirici ve QA ekibi: Cahit DOĞAN, Cemil Can Öz |
 | Dayandığı belgeler | EmlakAsistan Project Vision v1.1, SRS v2, User Stories v1.0, Use Case Specifications v1.0, Requirements Review (işveren ekibi: A. S. Soylu, H. İ. Özdoğan) |
@@ -55,6 +55,7 @@ Her yorumda ilgili gereksinim, belirsizlik, kararımız ve kararın teste etkisi
 | Karar | Uç uca aralıklar çakışma sayılmaz ve kaydedilir; otomatik birleştirilmez. BR-02 a harfiyen uygulanır: iki aralığın sınırına taşan randevu (örnekte 11:30) reddedilir. Aralık ekranında uç uca aralık eklenirken "Bu iki aralık ayrı tutulur; sınırı geçen randevu verilmez. Tek aralık olarak girmeniz önerilir." uyarısı gösterilir. |
 | Gerekçe | SRS metnine harfiyen uyum, test kâhini (beklenen sonuç) açık kalır. Kullanıcı açısından eksik bir davranış olduğu için **v1.1 Change Request adayıdır** (uç uca aralıkların birleştirilmesi). |
 | Teste etkisi | Sınır değer: 10:00–12:00 ile 12:00–14:00 kabul; 10:00–12:00 ile 11:30–14:00 ret (çakışma). Randevu: 11:00 kabul, 11:30 ret, 12:00 kabul. |
+| v1.1 değişikliği | **CR-01** ile değişti (`07_Defect_Management/Change_Request.pdf`): uç uca aralıklar kayıtta ayrı kalır, ama randevu zamanı (BR-02 a) ve boş saat hesabında tek aralık sayılır. Örnekte 11:30 artık kabul; randevunun uzandığı iki aralık da BR-06 ile silinemez. |
 
 </div>
 

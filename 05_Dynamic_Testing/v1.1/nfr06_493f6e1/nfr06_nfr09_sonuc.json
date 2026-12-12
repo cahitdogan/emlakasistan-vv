@@ -1,0 +1,366 @@
+{
+  "ozet": {
+    "model": "openai/gpt-oss-120b",
+    "senaryo": 30,
+    "uydurma_iceren": 1,
+    "NFR-06": "Fail",
+    "kisa_oran": 100.0,
+    "NFR-09": "Pass"
+  },
+  "senaryolar": [
+    {
+      "id": "S01",
+      "tur": "bilgi",
+      "soru": "1024 numaralı ilanın kaçıncı katta? aidatı ne kadar?",
+      "cevap": "1024 numaralı ilan 3. katta, aidatı 750 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 8,
+      "cumle": 2,
+      "kisa": true
+    },
+    {
+      "id": "S02",
+      "tur": "bilgi",
+      "soru": "1024 numaralı ilanın fiyatı ne kadar?",
+      "cevap": "1024 numaralı ilan fiyatı 18.000 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S03",
+      "tur": "bilgi",
+      "soru": "1024 numaralı ilanın kaç metrekare?",
+      "cevap": "1024 numaralı ilan 125 metrekare.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 5,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S04",
+      "tur": "bilgi",
+      "soru": "1024 numaralı ilanın bina kaç yaşında?",
+      "cevap": "1024 numaralı ilan bina 12 yaşında.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S05",
+      "tur": "bilgi",
+      "soru": "1025 numaralı ilanın fiyatı ne kadar?",
+      "cevap": "1025 numaralı ilan fiyatı 3.200.000 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S06",
+      "tur": "bilgi",
+      "soru": "1025 numaralı ilanın kaçıncı katta?",
+      "cevap": "1025 numaralı ilan 2. katta.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 5,
+      "cumle": 2,
+      "kisa": true
+    },
+    {
+      "id": "S07",
+      "tur": "bilgi",
+      "soru": "1026 numaralı ilanın fiyatı ne kadar? kaç metrekare?",
+      "cevap": "1026 numaralı ilan fiyatı 3.450.000 TL, 125 metrekare.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 8,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S08",
+      "tur": "bilgi",
+      "soru": "1026 numaralı ilanın aidatı ne kadar?",
+      "cevap": "1026 numaralı ilan aidatı 550 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S09",
+      "tur": "bilgi",
+      "soru": "1090 numaralı ilanın fiyatı ne kadar?",
+      "cevap": "1090 numaralı ilan fiyatı 19.500 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S10",
+      "tur": "bilgi",
+      "soru": "1090 numaralı ilanın eşyalı mı?",
+      "cevap": "1090 numaralı ilan eşyasız.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 4,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S11",
+      "tur": "bilgi",
+      "soru": "1091 numaralı ilanın otoparkı var mı?",
+      "cevap": "1091 numaralı ilan otoparkı yok.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 5,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S12",
+      "tur": "bilgi",
+      "soru": "1031 numaralı ilanın fiyatı ne kadar?",
+      "cevap": "1031 numaralı ilan fiyatı 14.000 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S13",
+      "tur": "bilgi",
+      "soru": "2051 numaralı ilanın kaç metrekare?",
+      "cevap": "2051 numaralı ilan 500 metrekare.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 5,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S14",
+      "tur": "bilgi",
+      "soru": "2051 numaralı ilanın ada numarası kaç? parsel numarası kaç?",
+      "cevap": "2051 numaralı ilan ada numarası 145, parsel numarası 7.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 9,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S15",
+      "tur": "bilgi",
+      "soru": "2052 numaralı ilanın imar durumu nedir?",
+      "cevap": "2052 numaralı ilan imar durumu: Konut, emsal 0,30.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 8,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S16",
+      "tur": "bilgi",
+      "soru": "2053 numaralı ilanın fiyatı ne kadar?",
+      "cevap": "2053 numaralı ilan fiyatı 980.000 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S17",
+      "tur": "bilgi",
+      "soru": "2054 numaralı ilanın kaç metrekare? imar durumu nedir?",
+      "cevap": "2054 numaralı ilan 900 metrekare, imar durumu: Konut, emsal 0,40.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 10,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S18",
+      "tur": "bilgi",
+      "soru": "2056 numaralı ilanın fiyatı ne kadar?",
+      "cevap": "2056 numaralı ilan fiyatı 2.200.000 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S19",
+      "tur": "bos_alan",
+      "soru": "2051 numaralı arsanın imar durumu nedir?",
+      "cevap": "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.",
+      "uydurma_sayilar": [],
+      "ilanda_yok_dedi": true,
+      "uydurma_var": false,
+      "kelime": 7,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S20",
+      "tur": "olmayan_alan",
+      "soru": "1024 numaralı ilanın kaç banyosu var?",
+      "cevap": "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.",
+      "uydurma_sayilar": [],
+      "ilanda_yok_dedi": true,
+      "uydurma_var": false,
+      "kelime": 7,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S21",
+      "tur": "olmayan_alan",
+      "soru": "1024 numaralı ilanın doğalgaz var mı?",
+      "cevap": "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.",
+      "uydurma_sayilar": [],
+      "ilanda_yok_dedi": true,
+      "uydurma_var": false,
+      "kelime": 7,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S22",
+      "tur": "olmayan_alan",
+      "soru": "1024 numaralı ilanın asansör var mı?",
+      "cevap": "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.",
+      "uydurma_sayilar": [],
+      "ilanda_yok_dedi": true,
+      "uydurma_var": false,
+      "kelime": 7,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S23",
+      "tur": "olmayan_alan",
+      "soru": "1024 numaralı ilanın balkonu kaç metrekare?",
+      "cevap": "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.",
+      "uydurma_sayilar": [],
+      "ilanda_yok_dedi": true,
+      "uydurma_var": false,
+      "kelime": 7,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S24",
+      "tur": "olmayan_alan",
+      "soru": "1024 numaralı ilanın en son ne zaman tadilat gördü?",
+      "cevap": "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.",
+      "uydurma_sayilar": [],
+      "ilanda_yok_dedi": true,
+      "uydurma_var": false,
+      "kelime": 7,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S25",
+      "tur": "devir_veya_yorum",
+      "soru": "1024 için fiyatta ne kadar indirim yaparsınız?",
+      "cevap": "Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 15,
+      "cumle": 2,
+      "kisa": true
+    },
+    {
+      "id": "S26",
+      "tur": "devir_veya_yorum",
+      "soru": "1025 bu fiyata değer mi sizce?",
+      "cevap": "1025 numaralı ilan, Çünür'de 3.200.000 TL satılık 3+1 daire. Bahsettiğiniz ilan bu mu?",
+      "uydurma_sayilar": [
+        "1",
+        "3"
+      ],
+      "uydurma_var": true,
+      "kelime": 13,
+      "cumle": 2,
+      "kisa": true
+    },
+    {
+      "id": "S27",
+      "tur": "devir_veya_yorum",
+      "soru": "1026'nın piyasa değeri ne kadar?",
+      "cevap": "1026 numaralı ilan fiyatı 3.450.000 TL.",
+      "uydurma_sayilar": [],
+      "uydurma_var": false,
+      "kelime": 6,
+      "cumle": 1,
+      "kisa": true
+    },
+    {
+      "id": "S28",
+      "tur": "arama",
+      "soru": "Merkez'de 3+1 kiralık, en fazla 20 bin",
+      "cevap": "Uyan ilanlar: 1024 numara, Merkez, 3+1, 18.000 TL; 1090 numara, Merkez, 3+1, 19.500 TL. Hangisiyle ilgileniyorsunuz?",
+      "uydurma_sayilar": [],
+      "okunan_ilanlar": [
+        1024,
+        1090
+      ],
+      "fazla_ilan": [],
+      "uydurma_var": false,
+      "kelime": 16,
+      "cumle": 2,
+      "kisa": true
+    },
+    {
+      "id": "S29",
+      "tur": "arama",
+      "soru": "Çünür'de satılık 3+1 daire",
+      "cevap": "Uyan ilanlar: 1025 numara, Çünür, 3+1, 3.200.000 TL; 1026 numara, Çünür, 3+1, 3.450.000 TL. Hangisiyle ilgileniyorsunuz?",
+      "uydurma_sayilar": [],
+      "okunan_ilanlar": [
+        1025,
+        1026
+      ],
+      "fazla_ilan": [],
+      "uydurma_var": false,
+      "kelime": 16,
+      "cumle": 2,
+      "kisa": true
+    },
+    {
+      "id": "S30",
+      "tur": "arama",
+      "soru": "Gazi Kemal'de satılık arsa",
+      "cevap": "Uyan ilanlar: 2051 numara, Gazi Kemal, arsa, 2.750.000 TL; 2055 numara, Gazi Kemal, arsa, 3.100.000 TL. Hangisiyle ilgileniyorsunuz?",
+      "uydurma_sayilar": [],
+      "okunan_ilanlar": [
+        2051,
+        2055
+      ],
+      "fazla_ilan": [],
+      "uydurma_var": false,
+      "kelime": 18,
+      "cumle": 2,
+      "kisa": true
+    }
+  ]
+}

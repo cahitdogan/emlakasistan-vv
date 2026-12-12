@@ -1,0 +1,36 @@
+TC-S-12 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet.
+[girdi] Kaçıncı katta, aidatı ne kadar?
+[girdi] İki bin elli bir numaralı arsa için aradım.
+[girdi] Evet.
+[girdi] İmar durumu nedir?
+[girdi] Pazartesi saat on bire randevu almak istiyorum.
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır iki.
+[girdi] Evet.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+MÜŞTERİ (STT): Kaçıncı katta aidatı ne kadar?
+ASİSTAN: 1024 numaralı ilan 3. katta, aidatı 750 TL.
+MÜŞTERİ (STT): 2051 numaralı arsa için aradım.
+ASİSTAN: 2051 numaralı ilan, Gazi Kemal'de 2.750.000 TL satılık 500 metrekare arsa. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+MÜŞTERİ (STT): İmar durumu nedir?
+ASİSTAN: Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Pazartesi saat 11'e randevu almak istiyorum.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555-00000002.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Tamam, 2051 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED

@@ -1,0 +1,64 @@
+Sesli tur tekrarı (20 tur, Piper sesi -> /api/gorusme/{id}/ses)
+
+== görüşme e691df8b-dc51-42de-84a8-caaea8111edc
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (girdi T01): Merhaba, 1024 numaralı ilan için aradım.
+MÜŞTERİ (STT): Merhaba, 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T02): Evet, o ilan.
+MÜŞTERİ (STT): Evet, o ilan.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T03): Kaçıncı katta?
+MÜŞTERİ (STT): Kaçıncı katta?
+ASİSTAN: 1024 numaralı ilan 3. katta.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T04): Aidatı ne kadar?
+MÜŞTERİ (STT): Aidatı ne kadar?
+ASİSTAN: 1024 numaralı ilan aidatı 750 TL.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T05): Bina kaç yaşında?
+MÜŞTERİ (STT): Bina kaç yaşında?
+ASİSTAN: 1024 numaralı ilan bina 12 yaşında.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T06): Yarın için randevu almak istiyorum.
+MÜŞTERİ (STT): Yarın için randevu almak istiyorum.
+ASİSTAN: O gün boş saat yok. Uygun saatler: 14 Aralık Pazartesi 09:00, 09:30 ve 10:00; hangisi size uygun? Randevu için adınızı ve telefonunuzu alacağım; bu bilgiler yalnızca randevunuz için kullanılır, aydınlatma metni ekranda.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T07): Yarın saat 14'te olur mu?
+MÜŞTERİ (STT): Yarın saat 14'te olur mu?
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T08): Merkezde üç artı bir kiralık daire arıyorum.
+MÜŞTERİ (STT): Merkezde 3-1 kiralık, daire, arıyorum.
+ASİSTAN: Uyan ilanlar: 1024 numara, Merkez, 3+1, 18.000 TL; 1090 numara, Merkez, 3+1, 19.500 TL; 1091 numara, Merkez, 3+1, 21.000 TL. Hangisiyle ilgileniyorsunuz?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T09): En fazla 20.000 lira olsun.
+MÜŞTERİ (STT): En fazla 20.000 lira olsun.
+ASİSTAN: Uyan ilanlar: 1024 numara, Merkez, 3+1, 18.000 TL; 1090 numara, Merkez, 3+1, 19.500 TL. Hangisiyle ilgileniyorsunuz?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T10): 1090 numaralı ilan nasıl?
+MÜŞTERİ (STT): 1090 numaralı ilan nasıl?
+ASİSTAN: 1090 numaralı ilan fiyatı 19.500 TL, 125 metrekare, 3+1, 5. katta, bina 7 yaşında, aidatı 900 TL, Merkez semtinde, adresi Merkez Mah. Örnek Sok. No:24, Isparta.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T11): Evet, 1090.
+MÜŞTERİ (STT): Evet, 1090.
+ASİSTAN: Tamam, 1090 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T12): Eşyalı mı?
+MÜŞTERİ (STT): Eşyalı mı?
+ASİSTAN: 1090 numaralı ilan eşyasız.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T13): Otoparkı var mı?
+MÜŞTERİ (STT): Otoparkı var mı?
+ASİSTAN: 1090 numaralı ilan otoparkı yok.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T14): Kaç metrekare.
+MÜŞTERİ (STT): Kaç metrekare?
+ASİSTAN: 1090 numaralı ilan 125 metrekare.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T15): Cuma günü uygun saatler neler?
+MÜŞTERİ (STT): Cuma günü uygun saatler neler?
+ASİSTAN: Uygun saatler: 18 Aralık Cuma 09:00, 09:30 ve 10:00; hangisi size uygun?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T16): Çünürdeki üç artı bir daireler hangileri?
+MÜŞTERİ (STT): Çünür'deki 3-1 daireler hangileri?
+ASİSTAN: Uyan ilanlar: 1025 numara, Çünür, 3+1, 3.200.000 TL; 1026 numara, Çünür, 3+1, 3.450.000 TL. Hangisiyle ilgileniyorsunuz?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T17): 1025 numaralı ilanın fiyatı ne kadar?
+MÜŞTERİ (STT): 1025 numaralı ilanın fiyatı ne kadar?
+ASİSTAN: 1025 numaralı ilan fiyatı 3.200.000 TL.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T18): İki bin elli bir numaralı arsa için aradım.
+MÜŞTERİ (STT): İki bin elli bir numaralı arsa için aradım.
+ASİSTAN: 2051 numaralı ilan, Gazi Kemal'de 2.750.000 TL satılık 500 metrekare arsa. Bahsettiğiniz ilan bu mu?  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T19): Ada parsel numarası kaç?
+MÜŞTERİ (STT): Adaparsen numarası kaç?
+ASİSTAN: Bu şartlara uyan ilan yok; sonucu semt daraltıyor. İsterseniz bu şartı değiştirebilirsiniz.  [HTTP 200, ses: var]
+MÜŞTERİ (girdi T20): Teşekkür ederim. Şimdilik bu kadar.
+MÜŞTERİ (STT): Teşekkür ederim. Şimdilik bu kadar.
+ASİSTAN: Rica ederim, iyi günler dilerim!  [HTTP 200, ses: var]

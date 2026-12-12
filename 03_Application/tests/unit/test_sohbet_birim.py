@@ -212,3 +212,128 @@ def test_TC_U_93_randevu_sira_ile_secilir_id_ile_karismaz(session, clock, gorusm
     assert b.durum["bekleyen"] == {"islem": "iptal", "randevu_id": 5}
     assert randevu_iptal(b, sira=None).son_cevap.startswith("Hangi randevuyla")
     assert randevu_iptal(b, sira=7).son_cevap.startswith("Hangi randevuyla")
+
+
+# ------------------------------------------------------------------ v1.1 hata düzeltmelerinin testleri (BUG-01…BUG-04)
+def test_TC_U_94_bina_ve_onu_sayiya_donmez():
+    """BUG-03 (#6): tek harfli hâl eki alan sayı kökü eş sesli kelimeyle çakışmaz."""
+    assert normallestir("Bina kaç yaşında?") == "Bina kaç yaşında?"
+    assert normallestir("onu görmek istiyorum") == "onu görmek istiyorum"
+    # Sayının ek almış hâlleri çevrilmeye devam eder
+    assert normallestir("on bine kadar") == "10000 kadar"
+    assert normallestir("ikiye kadar") == "2 kadar"
+
+
+def test_TC_U_95_ayiricili_ve_ondalikli_sayilar_bolunmez():
+    """BUG-01 (#4): binlik ayırıcılı, ondalıklı ve saat biçimli rakamlar tek sayı kalır; doğru cevap engellenmez."""
+    assert normallestir("1025 numaralı ilan fiyatı 3.200.000 TL.") == "1025 numaralı ilan fiyatı 3.200.000 TL."
+    assert normallestir("imar durumu: Konut, emsal 0,30.") == "imar durumu: Konut, emsal 0,30."
+    assert normallestir("18.000 TL aidat") == "18.000 TL aidat"
+    assert normallestir("saat 14:30 olur mu") == "saat 14:30 olur mu"
+    assert normallestir("1,5 milyon") == "1500000"
+    assert dogrula_cevap("Fiyatı 3.200.000 TL.", izinli_degerler({"fiyat": 3200000}))
+    assert dogrula_cevap("Emsal 0,30.", izinli_degerler({"imar": "Konut, emsal 0,30"}))
+
+
+@pytest.mark.parametrize("model_cevabi", ["asansör", "balkon", "tadilat"])
+def test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur(asistan, gorusme, model_cevabi):
+    """BUG-02 (#5): model araç çağırmadan yalnızca alan adı döndürürse müşteriye 'ilanda yok' söylenir."""
+    from emlakasistan.adapters.llm import LLMCevabi, arac
+    asistan.adapters.llm.betik = [arac("ilan_onayla", ilan_no=1024), LLMCevabi(metin=model_cevabi)]
+    asistan.tur(gorusme, "1024 numaralı ilan")
+    s = asistan.tur(gorusme, f"{model_cevabi} var mı?")
+    assert s.cevap == T.ILANDA_YOK
+    # İlan onaylanmamışsa numara müşterinin cümlesinden alınır (v1.1 NFR-06 ölçümünde S21, S23, S24)
+    gid, _ = asistan.baslat()
+    asistan.adapters.llm.betik = [LLMCevabi(metin=model_cevabi)]
+    assert asistan.tur(gid, f"1024 numaralı ilanın {model_cevabi} var mı?").cevap == T.ILANDA_YOK
+
+
+def test_TC_U_97_aday_numarasiyla_sorulan_soru_cevaplanir(asistan, gorusme, session):
+    """BUG-04 (#7): okunan adaylardan biri numarasıyla sorulursa ilan seçilir ve soru da cevaplanır."""
+    from emlakasistan.adapters.llm import arac
+    g = asistan.getir(gorusme)
+    g.durum_verisi = json.dumps({"aday_ilanlar": [1025, 1026]})
+    session.commit()
+    asistan.adapters.llm.betik = [arac("ilan_bilgisi", alanlar=["fiyat"])]
+    s = asistan.tur(gorusme, "1025 numaralı ilanın fiyatı ne kadar?")
+    assert durum(asistan, gorusme)["onayli_ilan"] == 1025
+    assert s.cevap == "1025 numaralı ilan fiyatı 3.200.000 TL."
+    # Yalnızca numara söylenirse eskisi gibi seçim yapılır, LLM çağrılmaz
+    gid, _ = asistan.baslat()
+    g = asistan.getir(gid)
+    g.durum_verisi = json.dumps({"aday_ilanlar": [1025, 1026]})
+    session.commit()
+    onceki = len(asistan.adapters.llm.cagrilar)
+    assert "Tamam, 1026 numaralı ilan" in asistan.tur(gid, "1026 olsun").cevap
+    assert len(asistan.adapters.llm.cagrilar) == onceki
+
+
+# ------------------------------------------------------------------ BUG-06…09 (sesli sistem testlerinde bulunanlar)
+def test_TC_U_102_dogrulanmis_telefonla_tasima_dongusu_yok(asistan, gorusme, session, clock, aralik_ekle):
+    """BUG-08 (#12): numara doğrulandıktan sonra model randevu bulmayı yeniden çağırsa da taşıma aynı turda sorulur."""
+    from emlakasistan.adapters.llm import arac
+    from emlakasistan.services import randevu_service
+    from tests.yardimci import G, dt
+    aralik_ekle("D-1", G, "09:00", "18:00")
+    randevu_service.olustur(session, clock, ilan_no=1024, baslangic=dt(G, "14:00"), ad="Deniz Kaya",
+                            telefon="05550000001")
+    llm = asistan.adapters.llm
+    llm.betik = [arac("randevularimi_bul", telefon="05550000001")]
+    assert "doğru mu" in asistan.tur(gorusme, "randevumu taşımak istiyorum, telefonum 0555 000 00 01").cevap
+    assert "İptal etmek mi" in asistan.tur(gorusme, "evet").cevap
+    llm.betik = [arac("randevularimi_bul", telefon="05550000001"),
+                 arac("randevu_tasi", sira=1, yeni_baslangic=f"{G.isoformat()}T11:00")]
+    s = asistan.tur(gorusme, "Pazartesi saat 11'e taşıyabilir misiniz?")
+    assert "taşıyorum, onaylıyor musunuz" in s.cevap
+
+
+def test_TC_U_103_sistem_mesajinda_gun_adlari_tarihle_verilir(asistan, gorusme, session, clock):
+    """BUG-09 (#13): model gün adını tarihe çevirmek için önümüzdeki 7 günün tarihini sistem mesajında görür."""
+    from emlakasistan.chat.tools import Baglam
+    g = session.get(Gorusme, gorusme)
+    mesaj = asistan._sistem_mesaji(Baglam(session, clock, g, {}))
+    # Şimdi G-2 = 2 Ocak 2027 Cumartesi; Pazartesi 4 Ocak (yarın değil)
+    assert "Pazartesi=2027-01-04" in mesaj and "Pazar=2027-01-03" in mesaj and "Cumartesi=2027-01-02" in mesaj
+    assert "Cuma=2027-01-08" in mesaj
+
+
+@pytest.mark.parametrize("musteri, model", [
+    ("Pazartesi saat 14'te olur mu?", "Pazartesi 14:00 için önce hangi ilanı görmek istediğinizi söyler misiniz?"),
+    ("telefonum 0555 000 001", "Telefon numaranız 05 ile başlayan 11 haneli olmalı; yeniden söyler misiniz?"),
+])
+def test_TC_U_104_mesru_sayilar_grounding_e_takilmaz(asistan, gorusme, musteri, model):
+    """BUG-06 (#10): müşterinin söylediği saatin 14:00 yazılışı ve telefon biçimi kuralı engellenmez."""
+    from emlakasistan.adapters.llm import LLMCevabi
+    asistan.adapters.llm.betik = [LLMCevabi(metin=model)]
+    assert asistan.tur(gorusme, musteri).cevap == model
+
+
+def test_TC_U_105_onceki_turda_okunan_saatler_tekrar_edilebilir(asistan, gorusme, aralik_ekle):
+    """BUG-06 (#10): önceki turda araçla okunan saatleri tekrar eden cevap engellenmez; uydurma saat hâlâ engellenir."""
+    from emlakasistan.adapters.llm import LLMCevabi, arac
+    from tests.yardimci import G
+    aralik_ekle("D-1", G, "09:00", "18:00")
+    llm = asistan.adapters.llm
+    llm.betik = [arac("ilan_onayla", ilan_no=1024), arac("bos_saatleri_bul", gun=G.isoformat())]
+    asistan.tur(gorusme, "1024 numaralı ilan")
+    okunan = asistan.tur(gorusme, "randevu almak istiyorum").cevap
+    assert "09:00" in okunan and "09:30" in okunan
+    llm.betik = [LLMCevabi(metin="09:00 veya 09:30 seçebilirsiniz.")]
+    assert asistan.tur(gorusme, "hangi saatler vardı?").cevap == "09:00 veya 09:30 seçebilirsiniz."
+    llm.betik = [LLMCevabi(metin="16:45 de uygun.")]
+    assert asistan.tur(gorusme, "başka?").cevap == ENGEL_CEVABI
+
+
+@pytest.mark.parametrize("musteri, model", [
+    ("teşekkürler", "tamam"),
+    ("sağ olun", "rica ederim"),
+    ("merhaba", "merhaba"),
+    ("1024 numaralı ilanı düşüneceğim", "anladım"),
+])
+def test_TC_U_106_kisa_normal_cevap_alan_adi_sanilmaz(asistan, gorusme, musteri, model):
+    """PR #9 incelemesi (BUG-02 düzeltmesinin gerilemesi): modelin kısa normal cevabı ilan sorusu sayılmaz;
+    yalnızca müşteri soru sorduysa ve modelin kelimesi sorunun içinde geçiyorsa alan adı sayılır."""
+    from emlakasistan.adapters.llm import LLMCevabi
+    asistan.adapters.llm.betik = [LLMCevabi(metin=model)]
+    assert asistan.tur(gorusme, musteri).cevap == model

@@ -43,6 +43,10 @@ ONAY_KALIPLARI = re.compile(r"\b(sorun|problem|mahzur)(u)? (yok|değil|degil)\b|
 DEGIL_MI = re.compile(r"\b(değil|degil) m[ıi]\b")
 EVET = re.compile(r"\b(evet|doğru|dogru|aynen|onaylıyorum|onayliyorum|tamam|olur|uygun|he)\b")
 SORU = re.compile(r"\b(m[ıiuü]|m[ıiuü]s[ıiuü]n[ıiuü]z)\b|\?")
+# Aday ilan seçilirken cümlede ayrıca bir soru olup olmadığı ("1025'in fiyatı ne kadar?", "1026'da otopark var mı")
+ILAN_SORUSU = re.compile(r"\?|\b(ne|neler|nedir|kaç|nasıl|nerede|nereye|hangi|var m[ıi]|yok mu)\b")
+# Model araç çağırmadan yalnızca bir alan adı döndürdüğünde ("asansör", "balkon"): cümle değil, küçük harfli 1-2 kelime
+ALAN_ADI_CEVABI = re.compile(r"[a-zçğıöşü_]+(?: [a-zçğıöşü_]+)?")
 
 SISTEM = """Sen {ofis} emlak ofisinin Türkçe sesli asistanısın. Görevin: müşterinin ilgilendiği ilanı anlamak,
 ilan sorularını cevaplamak ve gösterim randevusu almasına yardım etmek.
@@ -55,6 +59,7 @@ Kurallar:
 - Pazarlık, indirim, sözleşme, kredi, şikayet veya insanla görüşme isteğinde devret.
 - İlanı övme, pazarlama yapma. En fazla 3 kısa cümle kur. Tarihleri YYYY-AA-GG, saatleri SS:DD ver.
 Şu an: {simdi} ({gun}). Yarın: {yarin}.
+Önümüzdeki günler: {gunler}. Müşteri gün adı söylerse ("Pazartesi") tarihi bu listeden al; kendin hesaplama.
 Durum: onaylı ilan={onayli}, okunan adaylar={adaylar}, doğrulanmış telefon={telefon}."""
 
 
@@ -147,6 +152,13 @@ class Asistan:
         self.session.commit()
         return self._sonuc(g, cevap, kartlar)
 
+    def teknik_sorun_turu(self, gorusme_id: str) -> TurSonucu:
+        """STT servisi çalışmadığında (NFR-07, BUG-05): özür mesajı transkripte yazılır ve seslendirilir."""
+        g = self.getir(gorusme_id)
+        self._tur_yaz(g, "asistan", T.TEKNIK_SORUN)
+        self.session.commit()
+        return self._sonuc(g, T.TEKNIK_SORUN)
+
     def basarisiz_tur(self, gorusme_id: str) -> TurSonucu:
         """Ses API'si kısa/uzun/boş kaydı reddettiğinde (Y-15) tur başarısız sayılır."""
         return self.tur(gorusme_id, "", guven=0.0)
@@ -172,7 +184,12 @@ class Asistan:
         if (neden := devir_nedeni(normal)) or (devir_onerisi_vardi and evet_mi(normal)):
             return ISLEYICILER["devret"](b, neden or "insanla görüşme isteği").son_cevap, []
         if (len(durum.get("aday_ilanlar") or []) >= 1) and (secim := self._aday_secimi(b, normal)):
-            return secim.son_cevap, secim.kartlar
+            secildi = secim.veri.get("ilan_no") is not None and secim.veri.get("ilan_no") == durum.get("onayli_ilan")
+            if not (secildi and ILAN_SORUSU.search(tr_kucuk(normal))):
+                return secim.son_cevap, secim.kartlar
+            # BUG-04: "1025 numaralı ilanın fiyatı ne kadar?" ilanı seçer, soru da aynı turda cevaplanır
+            cevap, kartlar = self._llm_turu(b, normal)
+            return cevap, secim.kartlar + kartlar
         return self._llm_turu(b, normal)
 
     # ------------------------------------------------------------------ deterministik adımlar
@@ -268,8 +285,19 @@ class Asistan:
         simdi = b.simdi
         return SISTEM.format(ofis=self.settings.office_name, simdi=simdi.isoformat(timespec="minutes"),
                              gun=T.GUNLER[simdi.weekday()], yarin=(simdi + timedelta(days=1)).date().isoformat(),
+                             gunler=self._gun_tablosu(simdi),
                              onayli=b.durum.get("onayli_ilan") or "yok", adaylar=b.durum.get("aday_ilanlar") or "yok",
                              telefon="var" if b.durum.get("dogrulanmis_telefon") else "yok")
+
+    @staticmethod
+    def _gun_tablosu(simdi: datetime) -> str:
+        """BUG-09: bugünden itibaren 7 gün, 'Pazartesi=2027-01-04' biçiminde (gün adı → tarih modele bırakılmaz)."""
+        gunler = []
+        for i in range(7):
+            t = (simdi + timedelta(days=i)).date()
+            ek = " (bugün)" if i == 0 else " (yarın)" if i == 1 else ""
+            gunler.append(f"{T.GUNLER[t.weekday()]}={t.isoformat()}{ek}")
+        return ", ".join(gunler)
 
     def _llm_turu(self, b: Baglam, normal: str) -> tuple[str, list]:
         baslangic = time.perf_counter()
@@ -323,10 +351,29 @@ class Asistan:
             log.warning("Araç parametre hatası %s: %s", ad, e)
             return AracSonucu({"hata": "parametreler geçersiz"})
 
+    @staticmethod
+    def _alan_adi_kacmis(metin: str, normal: str) -> bool:
+        """BUG-02: araç çağrısı metne kaçmış mı? Model 1-2 küçük harfli kelime döndürdü, müşteri bir soru sordu ve
+        bu kelime(ler) sorunun içinde geçiyor ("asansör var mı?" → "asansör"). "tamam", "rica ederim" gibi normal
+        kısa cevaplar bu üç koşulu birlikte sağlamaz (PR #9 incelemesi, TC-U-106)."""
+        kelimeler = metin.strip()
+        if not ALAN_ADI_CEVABI.fullmatch(kelimeler):
+            return False
+        soru = tr_kucuk(normal)
+        return bool(ILAN_SORUSU.search(soru)) and all(k in soru for k in kelimeler.split())
+
     def _serbest_cevap(self, b: Baglam, metin: str, sonuclar: list[AracSonucu], normal: str) -> str:
+        if not sonuclar and self._alan_adi_kacmis(metin, normal):
+            # BUG-02: araç çağrısı metne kaçmış; alan ilanda varsa değeri, yoksa "bu bilgi ilanda yok" söylenir
+            log.warning("ARAC_YERINE_METIN gorusme=%s cevap=%r", b.gorusme.id, metin)
+            no = re.search(r"\b\d{4}\b", normal)  # ilan onaylanmadıysa müşterinin söylediği numara
+            return ISLEYICILER["ilan_bilgisi"](b, alanlar=[metin.strip().replace(" ", "_")],
+                                               ilan_no=no.group(0) if no else None).son_cevap
         ilanlar = [self.session.get(Ilan, no) for no in
                    [b.durum.get("onayli_ilan"), *(b.durum.get("aday_ilanlar") or [])] if no]
-        izinli = izinli_degerler([s.veri for s in sonuclar], [ilan_dict(i) for i in ilanlar if i], normal)
+        # BUG-06: bu görüşmede önceden söylenenler (denetlenmiş asistan cevapları, müşteri cümleleri) de izinli
+        onceki = [m["content"] for m in b.durum.get("gecmis", []) if m.get("content")]
+        izinli = izinli_degerler([s.veri for s in sonuclar], [ilan_dict(i) for i in ilanlar if i], normal, onceki)
         if not dogrula_cevap(metin, izinli):
             log.warning("GROUNDING_RED gorusme=%s cevap=%r", b.gorusme.id, metin)
             return ENGEL_CEVABI

@@ -1,0 +1,9 @@
+# BUG-06…09 testleri, düzeltme ÖNCESİ (uygulama kodu 493f6e1 = v1.1 aday). Beklenen: hepsi kırmızı.
+=========================== short test summary info ============================
+FAILED tests/unit/test_ilan_ve_arama.py::test_TC_U_101_semt_ekli_soylenince_de_eslesir
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_102_dogrulanmis_telefonla_tasima_dongusu_yok
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_103_sistem_mesajinda_gun_adlari_tarihle_verilir
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_104_mesru_sayilar_grounding_e_takilmaz[Pazartesi saat 14'te olur mu?-Pazartesi 14:00 i\xe7in \xf6nce hangi ilan\u0131 g\xf6rmek istedi\u011finizi s\xf6yler misiniz?]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_104_mesru_sayilar_grounding_e_takilmaz[telefonum 0555 000 001-Telefon numaran\u0131z 05 ile ba\u015flayan 11 haneli olmal\u0131; yeniden s\xf6yler misiniz?]
+FAILED tests/unit/test_sohbet_birim.py::test_TC_U_105_onceki_turda_okunan_saatler_tekrar_edilebilir
+================= 6 failed, 107 deselected, 1 warning in 1.31s =================

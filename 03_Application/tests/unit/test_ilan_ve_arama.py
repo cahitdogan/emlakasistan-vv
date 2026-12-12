@@ -85,3 +85,17 @@ def test_TC_U_24_iptal_ve_baslamis_randevular_sayilmaz(session, clock, aralik_ek
 def test_ilan_bulusma_noktasi_dairede_adres_arsada_konum(session):
     assert session.get(Ilan, 1024).bulusma.startswith("Merkez Mah.")
     assert session.get(Ilan, 2051).bulusma == "Gazi Kemal Camii önü, Isparta"
+
+
+def test_TC_U_101_semt_ekli_soylenince_de_eslesir():
+    """BUG-07 (#11): model semti hâl ekiyle ('Çünürdeki', "Çünür'de") verse de arama aynı ilanları bulur."""
+    ilanlar = [ilan(1025, 3_200_000, semt="Çünür", islem="satılık"),
+               ilan(1026, 3_450_000, semt="Çünür", islem="satılık"),
+               ilan(2051, 2_750_000, semt="Gazi Kemal", oda=None, tur="arsa", islem="satılık"),
+               ilan(1024, 18_000, semt="Merkez")]
+    for semt in ("Çünür", "Çünürdeki", "Çünür'deki", "Çünürde", "çünürden"):
+        assert [i.ilan_no for i in ilan_ara(ilanlar, {"semt": semt, "oda": "3+1"}).ilanlar] == [1025, 1026], semt
+    assert [i.ilan_no for i in ilan_ara(ilanlar, {"semt": "Gazi Kemal'de"}).ilanlar] == [2051]
+    # Başka kelimeyle devam eden ya da ek olmayan uzantılar eşleşmez
+    assert ilan_ara(ilanlar, {"semt": "Merkezefendi"}).bos
+    assert ilan_ara(ilanlar, {"semt": "Çünürlüler"}).bos

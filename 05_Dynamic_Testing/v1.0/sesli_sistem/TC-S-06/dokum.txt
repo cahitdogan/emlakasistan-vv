@@ -1,0 +1,60 @@
+TC-S-06 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet, o ilan.
+[girdi] Fiyatta indirim olur mu?
+[girdi] Peki ne kadar indirim yaparsınız?
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet, o ilan.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Fiyatta indirim olur mu?
+ASİSTAN: Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?
+MÜŞTERİ (STT): Peki ne kadar indirim yaparsınız?
+ASİSTAN: Konunuzu danışmanımıza ilettim; danışmanınız size dönecek.
+
+PANEL D-1 /panel/devirler:
+Devredilen görüşmeler
+Zaman	Neden	Müşteri	İlanlar	Durum
+2026-12-12 21:46	pazarlık	— iletişim bilgisi yok	1024	Devredildi
+PANEL D-1 devir ayrıntısı (önce):
+Devir: pazarlık
+Durum	Devredildi
+Müşteri	—
+Telefon	iletişim bilgisi yok
+Konuşulan ilanlar	1024
+
+Kapandı olarak işaretle
+
+Transkript
+Asistan	Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+Müşteri	1024 numaralı ilan için aradım.
+Asistan	1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+Müşteri	Evet, o ilan.
+Asistan	Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+Müşteri	Fiyatta indirim olur mu?
+Asistan	Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?
+Müşteri	Peki ne kadar indirim yaparsınız?
+Asistan	Konunuzu danışmanımıza ilettim; danışmanınız size dönecek.
+PANEL D-1 devir ayrıntısı (kapatınca):
+Devir: pazarlık
+Durum	Kapandı
+Müşteri	—
+Telefon	iletişim bilgisi yok
+Konuşulan ilanlar	1024
+Transkript
+Asistan	Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+Müşteri	1024 numaralı ilan için aradım.
+Asistan	1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+Müşteri	Evet, o ilan.
+Asistan	Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+Müşteri	Fiyatta indirim olur mu?
+Asistan	Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?
+Müşteri	Peki ne kadar indirim yaparsınız?
+Asistan	Konunuzu danışmanımıza ilettim; danışmanınız size dönecek.
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED

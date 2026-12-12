@@ -1,0 +1,21 @@
+INFO:     Started server process [13435]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56364 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56374 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56374 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56376 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56374 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56374 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:47:29,968 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:47:30,573 INFO emlakasistan.ses: SURE gorusme=2929323e-8281-4884-82b6-5a812c72745d stt_ms=473 llm_ms=0 tts_ms=595 toplam_ms=1076
+INFO:     127.0.0.1:56380 - "POST /api/gorusme/2929323e-8281-4884-82b6-5a812c72745d/ses HTTP/1.1" 200 OK
+2026-12-12 18:47:37,614 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:47:38,403 INFO emlakasistan.ses: SURE gorusme=2929323e-8281-4884-82b6-5a812c72745d stt_ms=350 llm_ms=0 tts_ms=784 toplam_ms=1138
+INFO:     127.0.0.1:49436 - "POST /api/gorusme/2929323e-8281-4884-82b6-5a812c72745d/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37128 - "POST /api/gorusme/2929323e-8281-4884-82b6-5a812c72745d/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13435]

@@ -1,0 +1,24 @@
+INFO:     Started server process [10125]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:36632 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36642 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36642 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36654 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36648 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36648 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:36:03,541 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:36:04,173 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:36:05,229 INFO emlakasistan.ses: SURE gorusme=84a0db5d-2e33-4183-b48c-1eee60f93dca stt_ms=576 llm_ms=632 tts_ms=1045 toplam_ms=2262
+INFO:     127.0.0.1:53378 - "POST /api/gorusme/84a0db5d-2e33-4183-b48c-1eee60f93dca/ses HTTP/1.1" 200 OK
+2026-12-12 18:36:24,290 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:36:25,153 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:36:25,158 WARNING emlakasistan.sohbet: GROUNDING_RED gorusme=84a0db5d-2e33-4183-b48c-1eee60f93dca cevap='Hangi ilanı görmek istersiniz? 1025 ya da 1026 numaralı dairelerden birini seçebilir, ardından Pazartesi\u202f14:00\u202fsaatinde randevu ayarlayabiliriz.'
+2026-12-12 18:36:25,875 INFO emlakasistan.ses: SURE gorusme=84a0db5d-2e33-4183-b48c-1eee60f93dca stt_ms=1171 llm_ms=862 tts_ms=716 toplam_ms=2754
+INFO:     127.0.0.1:46476 - "POST /api/gorusme/84a0db5d-2e33-4183-b48c-1eee60f93dca/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46476 - "POST /api/gorusme/84a0db5d-2e33-4183-b48c-1eee60f93dca/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10125]

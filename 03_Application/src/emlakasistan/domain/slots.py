@@ -2,14 +2,14 @@
 from collections.abc import Iterable
 from datetime import date, datetime, time
 
-from .rules import DILIM, RANDEVU_SURESI, Aralik, cakisiyor_mu, zaman_ihlali
+from .rules import DILIM, RANDEVU_SURESI, Aralik, birlestir, cakisiyor_mu, zaman_ihlali
 
 ONERI_SAYISI = 3
 
 
 def bos_baslangiclar(araliklar: Iterable[Aralik], dolu: Iterable[datetime], simdi: datetime) -> list[datetime]:
     """Müsait aralıklar içinde BR-01 ve BR-02'ye uyan bütün başlangıçlar, kronolojik."""
-    araliklar, dolu = list(araliklar), list(dolu)
+    araliklar, dolu = birlestir(araliklar), list(dolu)  # CR-01: uç uca aralıklar tek aralık
     sonuc = []
     for a in araliklar:
         t = a.bas_dt

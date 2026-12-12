@@ -1,0 +1,14 @@
+TC-S-02 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] Çünür'deki üç artı bir daireyi soracaktım.
+[girdi] Pazartesi saat on dörtte gelebilir miyim?
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Çünürdeki 3 artı 1 daireyi soracaktım.
+ASİSTAN: Bu şartlara uyan ilan yok; sonucu semt daraltıyor. İsterseniz bu şartı değiştirebilirsiniz.
+MÜŞTERİ (STT): Pazartesi saat 14'te gelebilir miyim?
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)

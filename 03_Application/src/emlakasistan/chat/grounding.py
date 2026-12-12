@@ -49,8 +49,25 @@ def izinli_degerler(*kaynaklar: object) -> set[str]:
     return out
 
 
+# Telefon biçimi kuralı ("05 ile başlayan 11 haneli"): yalnızca cevap telefondan söz ediyorsa izinli (BUG-06)
+TELEFON_KURALI = {"5", "11"}
+TELEFON_SOZU = re.compile(r"telefon|numara", re.I)
+
+
+def baglam_izinleri(cevap: str, izinli: set[str]) -> set[str]:
+    """Cevabın kendi bağlamından gelen meşru sayılar (BUG-06): izinli bir saatin 'SS:00' yazılışındaki 00 ve
+    telefondan söz eden cevapta telefon biçimi kuralı."""
+    ek: set[str] = set()
+    if any(_sade(m.group(1)) in izinli for m in re.finditer(r"\b(\d{1,2}):00\b", cevap)):
+        ek.add("0")
+    if TELEFON_SOZU.search(cevap):
+        ek |= TELEFON_KURALI
+    return ek
+
+
 def dogrula_cevap(cevap: str, izinli: set[str]) -> bool:
-    return sayilar(normallestir(cevap)) <= izinli
+    normal = normallestir(cevap)
+    return sayilar(normal) <= izinli | baglam_izinleri(normal, izinli)
 
 
 def cumleler(metin: str) -> list[str]:

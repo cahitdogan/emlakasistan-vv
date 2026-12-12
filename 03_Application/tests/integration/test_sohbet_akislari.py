@@ -260,3 +260,14 @@ def test_TC_I_20_sohbetle_iptal_tasima_ve_sure_kurali(randevu_al, client, adapte
     assert soyle(client, gid, "evet")["cevap"] == "Randevunuz iptal edildi."
     session.expire_all()
     assert session.get(Randevu, yakin.id).durum == "İptal"
+
+
+def test_TC_I_22_stt_hatasinda_ozur_seslendirilir_ve_transkripte_yazilir(app, client):
+    """BUG-05 (#8): STT hatasındaki özür mesajı diğer cevaplar gibi seslendirilir ve asistan turu olarak kaydedilir."""
+    app.state.adapters.stt = FakeSTT([STTHatasi("sahte")])
+    gid = baslat(client)
+    r = client.post(f"/api/gorusme/{gid}/ses", files={"ses": ("t.wav", sessiz_wav(1.0), "audio/wav")})
+    assert r.status_code == 200 and "teknik bir sorun" in r.json()["cevap"]
+    assert r.json()["ses"] is not None
+    tr = client.get(f"/api/gorusme/{gid}").json()["transkript"]
+    assert tr[-1]["konusan"] == "asistan" and "teknik bir sorun" in tr[-1]["metin"]

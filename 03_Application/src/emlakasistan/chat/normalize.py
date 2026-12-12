@@ -14,14 +14,16 @@ SAYI = {"sıfır": 0, "bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "alt
 EKLER = ("de", "da", "te", "ta")
 # Saat bildirmeyen hâl ekleri ("bine", "yüzü", "ikiye"); sayıya çevrilirken atılır
 DIGER_EKLER = ("ye", "ya", "yi", "yı", "yu", "yü", "e", "a", "i", "ı", "u", "ü")
-# Ek almış hâli başka anlama gelen kelimeler sayı sayılmaz ("yüzde" = yüzdelik, "ona" = zamir)
-SAYI_DEGIL = {"ona", "biri", "bire", "yüzde", "yüzdesi"}
+# Ek almış hâli başka anlama gelen kelimeler sayı sayılmaz ("yüzde" = yüzdelik, "ona"/"onu" = zamir,
+# "bina" = yapı; BUG-03)
+SAYI_DEGIL = {"ona", "onu", "biri", "bire", "bina", "yüzde", "yüzdesi"}
 # Tek başına geçtiğinde çoğunlukla sayı olmayan eş sesli kelimeler: "evin altı", "dairenin yüzü".
 # Başka bir sayıyla birlikte ("altı yüz bin") veya saat ekiyle ("altıda") geçerlerse sayı sayılır.
 ES_SESLI = {"altı", "yüz"}
 SABAH = {"sabah", "sabahleyin"}
 AKSAM = {"akşam", "öğleden", "öğlen"}
-KELIME_RE = re.compile(r"\d+|[^\W\d_]+|[+,.:;!?'’]|\S", re.UNICODE)
+# Rakamla yazılmış sayı tek token: binlik ayırıcı (3.200.000), ondalık (0,30) ve saat (14:30) bölünmez (BUG-01)
+KELIME_RE = re.compile(r"\d+(?:[.,:]\d+)*|[^\W\d_]+|[+,.:;!?'’]|\S", re.UNICODE)
 
 
 def tr_kucuk(s: str) -> str:
@@ -133,8 +135,9 @@ def _dizi_cevir(tokenler: list[tuple[str, int | None, bool, str]], onceki: list[
 
 
 def normallestir(metin: str) -> str:
-    # Rakamla söylenip "bin"/"milyon" ile biten tutarlar: "20 bin" -> 20000
-    metin = re.sub(r"\b(\d+)\s+(bin|milyon)\b", lambda m: str(int(m.group(1)) * SAYI[m.group(2)]), metin)
+    # Rakamla söylenip "bin"/"milyon" ile biten tutarlar: "20 bin" -> 20000, "1,5 milyon" -> 1500000
+    metin = re.sub(r"(?<![\d.,])(\d+(?:,\d+)?)\s+(bin|milyon)\b",
+                   lambda m: str(round(float(m.group(1).replace(",", ".")) * SAYI[m.group(2)])), metin)
     tokenler = KELIME_RE.findall(metin)
     cikti: list[str] = []
     onceki: list[str] = []

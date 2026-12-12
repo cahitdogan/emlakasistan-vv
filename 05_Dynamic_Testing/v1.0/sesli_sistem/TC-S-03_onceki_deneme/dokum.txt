@@ -1,0 +1,36 @@
+TC-S-03 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet, o ilan.
+[girdi] Pazartesi saat on dörtte gelebilir miyim?
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[girdi] Hayır, yanlış.
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[girdi] Evet, doğru.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet, o ilan.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Pazartesi saat 14'te gelebilir miyim?
+ASİSTAN: 14 Aralık Pazartesi 14:00 uygun. Randevu için adınızı ve telefonunuzu alacağım; bu bilgiler yalnızca randevunuz için kullanılır, aydınlatma metni ekranda. Adınızı ve telefonunuzu söyler misiniz?
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555-0000001.
+ASİSTAN: Kontrol ediyorum: adınız Deniz Kaya, telefonunuz sıfır beş beş beş sıfır sıfır sıfır sıfır sıfır sıfır bir. 1024 numaralı ilan için 14 Aralık Pazartesi 14:00. Doğru mu?
+MÜŞTERİ (STT): Hayır, yanlış.
+ASİSTAN: Anladım, kaydetmedim. Telefon numaranızı ve gerekiyorsa adınızı yeniden söyler misiniz?
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555-0000-0001.
+ASİSTAN: Kontrol ediyorum: adınız Deniz Kaya, telefonunuz sıfır beş beş beş sıfır sıfır sıfır sıfır sıfır sıfır bir. 1024 numaralı ilan için 14 Aralık Pazartesi 14:00. Doğru mu?
+MÜŞTERİ (STT): Evet doğru.
+ASİSTAN: Randevunuz oluşturuldu: 1024 numaralı ilan, 14 Aralık Pazartesi 14:00. Buluşma noktası: Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta. Danışmanınız Selin Aydın.
+
+PANEL D-1 /panel/randevular:
+Randevularım
+Tarih	Saat	İlan	Müşteri	Telefon	Buluşma noktası
+12.12.2026	23:00	1024	Can Yıldız	05550000012	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+13.12.2026	01:00	1024	Ayşe Demir	05550000011	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+14.12.2026	14:00	1024	Deniz Kaya	05550000001	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED

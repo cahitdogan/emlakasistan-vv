@@ -1,0 +1,6 @@
+src/emlakasistan/chat/conversation.py:32:32: F401 [*] `.states.BITTI` imported but unused
+src/emlakasistan/chat/handoff.py:9:121: E501 Line too long (134 > 120)
+src/emlakasistan/chat/normalize.py:164:121: E501 Line too long (121 > 120)
+src/emlakasistan/chat/tools.py:51:121: E501 Line too long (123 > 120)
+Found 4 errors.
+[*] 1 fixable with `--fix`.

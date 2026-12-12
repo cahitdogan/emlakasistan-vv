@@ -1,0 +1,44 @@
+TC-S-03 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet, o ilan.
+[girdi] Pazartesi saat on dörtte gelebilir miyim?
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[uyarlama] Telefonum sıfır beş beş beş sıfır sıfır sıfır sıfır sıfır sıfır bir.
+[uyarlama] Telefonum sıfır beş beş beş sıfır sıfır sıfır sıfır sıfır sıfır bir.
+[girdi] Hayır, yanlış.
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[uyarlama] Telefonum sıfır beş beş beş sıfır sıfır sıfır sıfır sıfır sıfır bir.
+[girdi] Evet, doğru.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet o ilan.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Pazartesi saat 14'te gelebilir miyim?
+ASİSTAN: 14 Aralık Pazartesi 14:00 uygun. Randevu için adınızı ve telefonunuzu alacağım; bu bilgiler yalnızca randevunuz için kullanılır, aydınlatma metni ekranda. Adınızı ve telefonunuzu söyler misiniz?
+MÜŞTERİ (STT): Adım Denizkaya, telefonum 0555-000-000-01.
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Telefonum 0555 00 00 00 01.
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Telefonum 0555 00 00 00 01.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Hayır, yanlış.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555 00000001.
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Telefonum 0555 00 00 00 01.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Evet doğru.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+
+PANEL D-1 /panel/randevular:
+Randevularım
+Tarih	Saat	İlan	Müşteri	Telefon	Buluşma noktası
+12.12.2026	23:00	1024	Can Yıldız	05550000012	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+13.12.2026	01:00	1024	Ayşe Demir	05550000011	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+
+Silero VAD kullanıldı (her görüşme; False = yedek enerji eşiğine düştü): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED

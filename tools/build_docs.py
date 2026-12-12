@@ -8,6 +8,7 @@ Kullanım:
 Akış: diagrams/*.dot -> SVG (Graphviz), *.md -> HTML (python-markdown) -> PDF (Chrome headless).
 Her klasörün kaynakları <klasör>/src altında, PDF'leri klasörün kendisindedir.
 """
+import os
 import re
 import subprocess
 import sys
@@ -23,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Her NN_Klasör/src altındaki Markdown kaynakları NN_Klasör/ altına PDF olarak üretilir.
 TARGETS = sorted(p.parent for p in ROOT.glob("[0-9][0-9]_*/src"))
 CSS = Path(__file__).resolve().parent / "doc.css"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# macOS varsayılanı; Windows/Linux'ta CHROME ortam değişkeniyle Chrome/Chromium yolu verilir.
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>{title}</title>
@@ -65,7 +67,7 @@ def build_pdf(md_file: Path, out: Path) -> Path:
     pdf = out_dir / f"{md_file.stem}.pdf"
     try:
         subprocess.run(
-            [CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+            [CHROME, "--headless", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
              "--allow-file-access-from-files", f"--print-to-pdf={pdf}", tmp_path.as_uri()],
             check=True, capture_output=True,
         )
