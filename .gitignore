@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Gizli bilgiler: API anahtarları yalnızca .env içinde tutulur
+.env
+
+# Yerel veritabanı ve geçici dosyalar
+*.db
+*.sqlite3
+*.tmp*.html
+.DS_Store
