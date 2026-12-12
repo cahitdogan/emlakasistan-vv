@@ -1,0 +1,28 @@
+INFO:     Started server process [5959]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55704 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55718 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55718 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55740 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55732 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38894 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38894 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:19:42,445 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:19:43,195 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:19:44,050 INFO emlakasistan.ses: SURE gorusme=802f9f9a-c845-4fe6-a6db-4ba9631893d1 stt_ms=577 llm_ms=746 tts_ms=848 toplam_ms=2179
+INFO:     127.0.0.1:50176 - "POST /api/gorusme/802f9f9a-c845-4fe6-a6db-4ba9631893d1/ses HTTP/1.1" 200 OK
+2026-12-12 18:19:58,343 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:19:59,137 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:19:59,830 INFO emlakasistan.ses: SURE gorusme=802f9f9a-c845-4fe6-a6db-4ba9631893d1 stt_ms=726 llm_ms=792 tts_ms=685 toplam_ms=2210
+INFO:     127.0.0.1:34800 - "POST /api/gorusme/802f9f9a-c845-4fe6-a6db-4ba9631893d1/ses HTTP/1.1" 200 OK
+2026-12-12 18:20:14,883 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:20:15,801 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:20:16,715 INFO emlakasistan.ses: SURE gorusme=802f9f9a-c845-4fe6-a6db-4ba9631893d1 stt_ms=666 llm_ms=953 tts_ms=874 toplam_ms=2496
+INFO:     127.0.0.1:51824 - "POST /api/gorusme/802f9f9a-c845-4fe6-a6db-4ba9631893d1/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47064 - "POST /api/gorusme/802f9f9a-c845-4fe6-a6db-4ba9631893d1/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5959]

@@ -1,0 +1,50 @@
+TC-S-05 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] Randevumu iptal etmek istiyorum.
+[girdi] Telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, on bir.
+[girdi] Evet, iptal edin.
+[girdi] Evet.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Randevumu iptal etmek istiyorum.
+ASİSTAN: Randevunuzun iptal edilebilmesi için telefon numaranızı paylaşabilir misiniz?
+MÜŞTERİ (STT): Telefonum 0555 000011
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Evet, iptal edin.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+
+[girdi] Randevumu iptal etmek istiyorum.
+[girdi] Telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, on iki.
+[girdi] Evet, iptal edin.
+[girdi] Evet.
+== görüşme 2
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Randevumu iptal etmek istiyorum.
+ASİSTAN: Randevunuzun iptal edilebilmesi için telefon numaranızı alabilir miyim?
+MÜŞTERİ (STT): Telefonum 0555-00000012
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Evet, iptal edin.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+
+[girdi] Randevumu başka bir saate taşımak istiyorum.
+[girdi] Telefonum sıfır beş yüz otuz iki, yüz on bir, on bir, on bir.
+[girdi] Pazartesi saat on bire alabilir misiniz?
+[girdi] Evet.
+== görüşme 3
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Randevumu başka bir saate taşımak istiyorum.
+ASİSTAN: Randevu işleminizi değiştirebilmem için telefon numaranızı alabilir miyim? (Lütfen sadece rakamları gönderin.)
+MÜŞTERİ (STT): Telefonum 0532 111 11 11
+ASİSTAN: Telefon numaranız sıfır beş üç iki bir bir bir bir bir bir bir, doğru mu?
+MÜŞTERİ (STT): Pazartesi saat 11'i alabilir misiniz?
+ASİSTAN: Onaylıyorsanız 'evet', yanlışsa 'hayır' der misiniz?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True, True, True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)

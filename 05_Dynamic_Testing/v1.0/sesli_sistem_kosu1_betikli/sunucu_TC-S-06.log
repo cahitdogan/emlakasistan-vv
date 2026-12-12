@@ -1,0 +1,35 @@
+INFO:     Started server process [7206]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48426 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48442 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48442 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48450 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48442 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48442 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:23:50,205 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:23:51,072 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:23:51,738 INFO emlakasistan.ses: SURE gorusme=b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc stt_ms=565 llm_ms=859 tts_ms=660 toplam_ms=2091
+INFO:     127.0.0.1:48454 - "POST /api/gorusme/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc/ses HTTP/1.1" 200 OK
+2026-12-12 18:24:03,143 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:24:03,933 INFO emlakasistan.ses: SURE gorusme=b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc stt_ms=699 llm_ms=0 tts_ms=784 toplam_ms=1488
+INFO:     127.0.0.1:51386 - "POST /api/gorusme/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc/ses HTTP/1.1" 200 OK
+2026-12-12 18:24:17,075 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:24:17,849 INFO emlakasistan.ses: SURE gorusme=b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc stt_ms=372 llm_ms=0 tts_ms=760 toplam_ms=1144
+INFO:     127.0.0.1:34340 - "POST /api/gorusme/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc/ses HTTP/1.1" 200 OK
+2026-12-12 18:24:31,757 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:24:32,394 INFO emlakasistan.ses: SURE gorusme=b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc stt_ms=1326 llm_ms=0 tts_ms=631 toplam_ms=1961
+INFO:     127.0.0.1:45956 - "POST /api/gorusme/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45956 - "POST /api/gorusme/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc/kapat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45956 - "GET /panel/giris HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45956 - "POST /panel/giris HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:45956 - "GET /panel/randevular HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45956 - "GET /panel/devirler HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45956 - "GET /panel/devirler/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45956 - "POST /panel/devirler/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc/kapat HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:45956 - "GET /panel/devirler/b8b5c73f-e0aa-4de8-9f17-0dbd9bf67ccc HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7206]

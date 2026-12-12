@@ -1,0 +1,24 @@
+INFO:     Started server process [4845]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8790 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35192 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35194 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35194 - "GET /static/site.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35200 - "GET /static/gorusme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35196 - "GET /static/gorusme.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35196 - "POST /api/gorusme HTTP/1.1" 200 OK
+2026-12-12 18:16:24,426 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:16:25,104 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:16:25,776 INFO emlakasistan.ses: SURE gorusme=1b1d86d0-fde3-464f-9e0e-547a0487494a stt_ms=789 llm_ms=677 tts_ms=664 toplam_ms=2137
+INFO:     127.0.0.1:54452 - "POST /api/gorusme/1b1d86d0-fde3-464f-9e0e-547a0487494a/ses HTTP/1.1" 200 OK
+2026-12-12 18:16:38,347 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-12-12 18:16:39,173 INFO httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:16:39,175 WARNING emlakasistan.sohbet: GROUNDING_RED gorusme=1b1d86d0-fde3-464f-9e0e-547a0487494a cevap='Hangi ilanı görmek istediğinizi belirtir misiniz? İlan numarasını ya da “çünür, 3+1, daire” gibi bir arama yaparak bir ilan bulabiliriz. Ardından randevu saatini ayarlayabiliriz.'
+2026-12-12 18:16:39,769 INFO emlakasistan.ses: SURE gorusme=1b1d86d0-fde3-464f-9e0e-547a0487494a stt_ms=790 llm_ms=825 tts_ms=592 toplam_ms=2210
+INFO:     127.0.0.1:43554 - "POST /api/gorusme/1b1d86d0-fde3-464f-9e0e-547a0487494a/ses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43554 - "POST /api/gorusme/1b1d86d0-fde3-464f-9e0e-547a0487494a/kapat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4845]

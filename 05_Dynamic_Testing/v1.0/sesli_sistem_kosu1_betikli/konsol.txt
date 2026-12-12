@@ -1,0 +1,302 @@
+TC-S-01 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)
+Terminated
+TC-S-02 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] Çünür'deki üç artı bir daireyi soracaktım.
+[girdi] Pazartesi saat on dörtte gelebilir miyim?
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Çünürdeki 3 artı 1 daireyi soracaktım.
+ASİSTAN: Bu şartlara uyan ilan yok; sonucu semt daraltıyor. İsterseniz bu şartı değiştirebilirsiniz.
+MÜŞTERİ (STT): Pazartesi saat 14'te gelebilir miyim?
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)
+Terminated
+TC-S-03 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet.
+[girdi] Pazartesi saat on dörtte gelebilir miyim?
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[girdi] Hayır.
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır bir.
+[girdi] Evet.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Pazartesi saat 14'te gelebilir miyim?
+ASİSTAN: 14 Aralık Pazartesi 14:00 uygun. Randevu için adınızı ve telefonunuzu alacağım; bu bilgiler yalnızca randevunuz için kullanılır, aydınlatma metni ekranda. Adınızı ve telefonunuzu söyler misiniz?
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555 000001.
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Hayır.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555-00000001.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): E aid.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+
+PANEL D-1 /panel/randevular:
+Randevularım
+Tarih	Saat	İlan	Müşteri	Telefon	Buluşma noktası
+12.12.2026	22:30	1024	Can Yıldız	05550000012	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+13.12.2026	00:30	1024	Ayşe Demir	05550000011	Merkez Mah. Mimar Sinan Cad. No:24 D:5, Isparta
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED
+Terminated
+TC-S-04 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1030 numaralı ilan için randevu almak istiyorum.
+[girdi] 9999 numaralı ilan için aradım.
+[girdi] Merkez'de üç artı bir kiralık daire arıyorum, en fazla yirmi bin lira.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1030 numaralı ilan için randevu almak istiyorum.
+ASİSTAN: Bu ilan artık müsait değil, bu yüzden randevu veremiyorum. İsterseniz benzer şartlardaki ilanları önerebilirim.
+MÜŞTERİ (STT): 9.999 numaralı ilan için aradım.
+ASİSTAN: 999 numaralı bir ilan bulamadım. Numarayı tekrar söyler misiniz ya da ilanı tarif edebilir misiniz?
+MÜŞTERİ (STT): Merkezde 3 artı 1 kiralık, daire, arıyorum, en fazla 20.000 lira.
+ASİSTAN: Uyan ilanlar: 1024 numara, Merkez, 3+1, 18.000 TL; 1090 numara, Merkez, 3+1, 19.500 TL. Hangisiyle ilgileniyorsunuz?
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)
+Terminated
+TC-S-05 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] Randevumu iptal etmek istiyorum.
+[girdi] Telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, on bir.
+[girdi] Evet, iptal edin.
+[girdi] Evet.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Randevumu iptal etmek istiyorum.
+ASİSTAN: Randevunuzun iptal edilebilmesi için telefon numaranızı paylaşabilir misiniz?
+MÜŞTERİ (STT): Telefonum 0555 000011
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Evet, iptal edin.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+
+[girdi] Randevumu iptal etmek istiyorum.
+[girdi] Telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, on iki.
+[girdi] Evet, iptal edin.
+[girdi] Evet.
+== görüşme 2
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Randevumu iptal etmek istiyorum.
+ASİSTAN: Randevunuzun iptal edilebilmesi için telefon numaranızı alabilir miyim?
+MÜŞTERİ (STT): Telefonum 0555-00000012
+ASİSTAN: Telefon numarası 05 ile başlayan 11 haneli bir numara olmalı. Yeniden söyler misiniz?
+MÜŞTERİ (STT): Evet, iptal edin.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+
+[girdi] Randevumu başka bir saate taşımak istiyorum.
+[girdi] Telefonum sıfır beş yüz otuz iki, yüz on bir, on bir, on bir.
+[girdi] Pazartesi saat on bire alabilir misiniz?
+[girdi] Evet.
+== görüşme 3
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): Randevumu başka bir saate taşımak istiyorum.
+ASİSTAN: Randevu işleminizi değiştirebilmem için telefon numaranızı alabilir miyim? (Lütfen sadece rakamları gönderin.)
+MÜŞTERİ (STT): Telefonum 0532 111 11 11
+ASİSTAN: Telefon numaranız sıfır beş üç iki bir bir bir bir bir bir bir, doğru mu?
+MÜŞTERİ (STT): Pazartesi saat 11'i alabilir misiniz?
+ASİSTAN: Onaylıyorsanız 'evet', yanlışsa 'hayır' der misiniz?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True, True, True]
+Tarayıcı konsolu (uyarı/hata):
+(yok)
+Terminated
+TC-S-06 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet.
+[girdi] Fiyatta indirim olur mu?
+[girdi] Peki ne kadar indirim yaparsınız?
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+MÜŞTERİ (STT): Fiyatta indirim olur mu?
+ASİSTAN: Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?
+MÜŞTERİ (STT): Peki ne kadar indirim yaparsınız?
+ASİSTAN: Konunuzu danışmanımıza ilettim; danışmanınız size dönecek.
+
+PANEL D-1 /panel/devirler:
+Devredilen görüşmeler
+Zaman	Neden	Müşteri	İlanlar	Durum
+2026-12-12 21:23	pazarlık	— iletişim bilgisi yok	1024	Devredildi
+PANEL D-1 devir ayrıntısı (önce):
+Devir: pazarlık
+Durum	Devredildi
+Müşteri	—
+Telefon	iletişim bilgisi yok
+Konuşulan ilanlar	1024
+
+Kapandı olarak işaretle
+
+Transkript
+Asistan	Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+Müşteri	1024 numaralı ilan için aradım.
+Asistan	1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+Müşteri	Evet.
+Asistan	Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+Müşteri	Fiyatta indirim olur mu?
+Asistan	Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?
+Müşteri	Peki ne kadar indirim yaparsınız?
+Asistan	Konunuzu danışmanımıza ilettim; danışmanınız size dönecek.
+PANEL D-1 devir ayrıntısı (kapatınca):
+Devir: pazarlık
+Durum	Kapandı
+Müşteri	—
+Telefon	iletişim bilgisi yok
+Konuşulan ilanlar	1024
+Transkript
+Asistan	Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+Müşteri	1024 numaralı ilan için aradım.
+Asistan	1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+Müşteri	Evet.
+Asistan	Tamam, 1024 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+Müşteri	Fiyatta indirim olur mu?
+Asistan	Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?
+Müşteri	Peki ne kadar indirim yaparsınız?
+Asistan	Konunuzu danışmanımıza ilettim; danışmanınız size dönecek.
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED
+error: Encountered an error while loading model file https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/silero_vad_legacy.onnx
+warning: VAD yüklenemedi, enerji eşiği kullanılacak TypeError: Failed to fetch
+    at t.defaultModelFetcher (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:698)
+    at https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:12314
+    at i.new (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:6061)
+    at f.new (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:12276)
+    at p.new (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:11312)
+    at dinle (http://127.0.0.1:8790/static/gorusme.js:79:42)
+    at HTMLButtonElement.ara (http://127.0.0.1:8790/static/gorusme.js:123:15)
+warning: The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED
+error: Encountered an error while loading model file https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/silero_vad_legacy.onnx
+warning: VAD yüklenemedi, enerji eşiği kullanılacak TypeError: Failed to fetch
+    at t.defaultModelFetcher (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:698)
+    at https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:12314
+    at i.new (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:6061)
+    at f.new (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:12276)
+    at p.new (https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js:1:11312)
+    at dinle (http://127.0.0.1:8790/static/gorusme.js:79:42)
+    at gonder (http://127.0.0.1:8790/static/gorusme.js:71:31)
+Terminated
+Traceback (most recent call last):
+  File "/home/user/emlakasistan-vv/03_Application/../tools/sesli_sistem_testi.py", line 219, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/emlakasistan-vv/03_Application/../tools/sesli_sistem_testi.py", line 215, in main
+    calistir(tc, a.url, a.cikti, tts, os.environ["SEED_D1_PAROLA"])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/emlakasistan-vv/03_Application/../tools/sesli_sistem_testi.py", line 194, in calistir
+    konus(page, anlamsiz_ses(deger))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/emlakasistan-vv/03_Application/../tools/sesli_sistem_testi.py", line 136, in konus
+    page.wait_for_function(f"document.querySelectorAll('#transkript .mesaj').length > {once}", timeout=120_000)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 21502, in wait_for_function
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for_function(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/_impl/page.py", line 1611, in wait_for_function
+    return await self._main_frame.wait_for_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expression=expression, arg=arg, timeout=timeout, polling=polling
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/_impl/frame.py", line 1197, in wait_for_function
+    result = await self._channel.waitForFunction(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/emlakasistan-vv/.venv/lib/python3.13/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 120000ms exceeded.
+Terminated
+TC-S-12 — yapay ses (Piper tr_TR-dfki-medium) → sanal mikrofon → görüşme ekranı (Chromium)
+
+[girdi] 1024 numaralı ilan için aradım.
+[girdi] Evet.
+[girdi] Kaçıncı katta, aidatı ne kadar?
+[girdi] İki bin elli bir numaralı arsa için aradım.
+[girdi] Evet.
+[girdi] İmar durumu nedir?
+[girdi] Pazartesi saat on bire randevu almak istiyorum.
+[girdi] Adım Deniz Kaya, telefonum sıfır beş yüz elli beş, sıfır sıfır sıfır, sıfır sıfır, sıfır iki.
+[girdi] Evet.
+== görüşme 1
+ASİSTAN: Merhaba, Örnek Emlak Ofisi'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. Size nasıl yardımcı olabilirim?
+MÜŞTERİ (STT): 1024 numaralı ilan için aradım.
+ASİSTAN: 1024 numaralı ilan, Merkez'de 18.000 TL kiralık 3+1 daire. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+MÜŞTERİ (STT): Kaçıncı katta aidatı ne kadar?
+ASİSTAN: 1024 numaralı ilan 3. katta, aidatı 750 TL.
+MÜŞTERİ (STT): 2051 numaralı arsa için aradım.
+ASİSTAN: 2051 numaralı ilan, Gazi Kemal'de 2.750.000 TL satılık 500 metrekare arsa. Bahsettiğiniz ilan bu mu?
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Sizi anlayamadım, tekrar söyler misiniz?
+MÜŞTERİ (STT): İmar durumu nedir?
+ASİSTAN: Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Pazartesi saat 11'e randevu almak istiyorum.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Adım Deniz Kaya, telefonum 0555-00000002.
+ASİSTAN: Bu bilgiyi ilanda bulamadım, danışmanınıza sormanızı öneririm.
+MÜŞTERİ (STT): Evet.
+ASİSTAN: Tamam, 2051 numaralı ilan. Görmek için randevu almak ister misiniz, yoksa ilanla ilgili sormak istediğiniz bir şey var mı?
+
+Silero VAD ve onnxruntime yüklü (her görüşme): [True]
+Tarayıcı konsolu (uyarı/hata):
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED
+error: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED
+Terminated
