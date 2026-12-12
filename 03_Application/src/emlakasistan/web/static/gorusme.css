@@ -1,0 +1,18 @@
+.telefon { max-width: 720px; margin: 0 auto; }
+.alt { color: #444; }
+.kvkk { font-size: 13px; color: #555; }
+.dugmeler { display: flex; gap: 12px; align-items: center; margin: 16px 0; flex-wrap: wrap; }
+.ara, .kapat { font-size: 18px; padding: 12px 28px; border-radius: 28px; border: 0; cursor: pointer; color: #fff; }
+.ara { background: #1a7f37; } .kapat { background: #b42318; }
+.ara:disabled, .kapat:disabled { opacity: .4; cursor: default; }
+.sessiz { flex-direction: row; font-size: 14px; }
+.durum { font-weight: 600; padding: 8px 12px; border-radius: 6px; background: #e6eef5; display: inline-block; }
+.durum.dinliyor { background: #e6f4ea; } .durum.dusunuyor { background: #fff3cd; } .durum.konusuyor { background: #e0ecff; }
+.kartlar { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.kart { background: #fff; border: 1px solid #c9d6e2; border-radius: 8px; padding: 8px 12px; min-width: 150px; }
+.kart b { display: block; color: #0b3d63; }
+.transkript { background: #fff; border: 1px solid #c9d6e2; border-radius: 8px; padding: 12px; min-height: 160px; max-height: 420px; overflow-y: auto; }
+.mesaj { margin: 6px 0; } .mesaj.musteri { text-align: right; }
+.mesaj span { display: inline-block; padding: 6px 10px; border-radius: 10px; max-width: 85%; text-align: left; }
+.mesaj.musteri span { background: #e6eef5; } .mesaj.asistan span { background: #eef6ee; }
+.yazili { margin-top: 12px; } .yazili form { display: flex; gap: 8px; margin-top: 8px; } .yazili input { flex: 1; }

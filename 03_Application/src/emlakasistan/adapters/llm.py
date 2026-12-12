@@ -1,0 +1,95 @@
+"""Dil modeli. OpenAI uyumlu sohbet API'si (Groq, OpenRouter) ve testler için betikli sahte model."""
+import json
+import time
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
+from dataclasses import dataclass, field
+from typing import Protocol
+
+import httpx
+
+
+class LLMHatasi(Exception):
+    pass
+
+
+@dataclass
+class AracCagrisi:
+    id: str
+    ad: str
+    argumanlar: dict
+
+
+@dataclass
+class LLMCevabi:
+    metin: str | None = None
+    araclar: list[AracCagrisi] = field(default_factory=list)
+
+
+class LanguageModel(Protocol):
+    def tamamla(self, mesajlar: list[dict], araclar: list[dict]) -> LLMCevabi: ...
+
+
+class OpenAICompatibleLLM:
+    def __init__(self, base_url: str, api_key: str, model: str, timeout_s: float = 15):
+        self.url = base_url.rstrip("/") + "/chat/completions"
+        self.api_key, self.model, self.timeout_s = api_key, model, timeout_s
+
+    def tamamla(self, mesajlar: list[dict], araclar: list[dict]) -> LLMCevabi:  # pragma: gercek-servis
+        govde = {"model": self.model, "messages": mesajlar, "tools": araclar, "tool_choice": "auto",
+                 "temperature": 0.2, "max_tokens": 300}
+        try:
+            r = httpx.post(self.url, json=govde, timeout=self.timeout_s,
+                           headers={"Authorization": f"Bearer {self.api_key}"})
+            r.raise_for_status()
+            mesaj = r.json()["choices"][0]["message"]
+        except (httpx.HTTPError, KeyError, ValueError) as e:
+            raise LLMHatasi(str(e)) from e
+        cagrilar = [AracCagrisi(c["id"], c["function"]["name"], json.loads(c["function"].get("arguments") or "{}"))
+                    for c in mesaj.get("tool_calls") or []]
+        return LLMCevabi(metin=mesaj.get("content"), araclar=cagrilar)
+
+
+class ZamanAsimliLLM:
+    """Alttaki model süre sınırını aşarsa LLMHatasi verir (NFR-07: 15 sn)."""
+
+    def __init__(self, ic: LanguageModel, timeout_s: float):
+        self.ic, self.timeout_s = ic, timeout_s
+        self._havuz = ThreadPoolExecutor(max_workers=4)
+
+    def tamamla(self, mesajlar: list[dict], araclar: list[dict]) -> LLMCevabi:
+        gelecek = self._havuz.submit(self.ic.tamamla, mesajlar, araclar)
+        try:
+            return gelecek.result(timeout=self.timeout_s)
+        except FutureTimeout:
+            raise LLMHatasi("zaman aşımı") from None
+
+
+Adim = LLMCevabi | Exception | Callable[[list[dict]], LLMCevabi]
+
+
+class FakeLLM:
+    """Betikli sahte model. Her çağrıda betikten sıradaki adımı döndürür; adım bir istisnaysa onu fırlatır.
+    Betik biterse sabit bir cevap verir. Gelen mesajlar `cagrilar` listesinde saklanır."""
+
+    def __init__(self, betik: list[Adim] | None = None, gecikme_s: float = 0.0):
+        self.betik = list(betik or [])
+        self.gecikme_s = gecikme_s
+        self.cagrilar: list[list[dict]] = []
+
+    def tamamla(self, mesajlar: list[dict], araclar: list[dict]) -> LLMCevabi:
+        self.cagrilar.append(mesajlar)
+        if self.gecikme_s:
+            time.sleep(self.gecikme_s)
+        if not self.betik:
+            return LLMCevabi(metin="Size nasıl yardımcı olabilirim?")
+        adim = self.betik.pop(0)
+        if isinstance(adim, Exception):
+            raise adim
+        return adim(mesajlar) if callable(adim) else adim
+
+
+def arac(arac_adi: str, /, **argumanlar) -> LLMCevabi:
+    """Testlerde kısa yazım: tek araç çağrısı içeren model cevabı."""
+    return LLMCevabi(araclar=[AracCagrisi(id=f"c_{arac_adi}", ad=arac_adi, argumanlar=argumanlar)])

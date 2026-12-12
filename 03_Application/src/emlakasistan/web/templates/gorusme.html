@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block baslik %}{{ ofis }} — Sesli asistan{% endblock %}
+{% block bas %}
+<link rel="stylesheet" href="/static/gorusme.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js" defer></script>
+<script src="/static/gorusme.js" defer></script>
+{% endblock %}
+{% block icerik %}
+<section class="telefon" aria-labelledby="baslik">
+  <h1 id="baslik">{{ ofis }}</h1>
+  <p class="alt">İlanlarımızla ilgili sorularınız ve gösterim randevusu için asistanımızla konuşun.</p>
+  <p class="kvkk">Görüşme yazıya dökülür ve kaydedilir; ses kaydı saklanmaz. <a href="/kvkk" target="_blank">KVKK aydınlatma metni</a></p>
+  <div class="dugmeler">
+    <button id="ara" class="ara" type="button">Ara</button>
+    <button id="kapat" class="kapat" type="button" disabled>Kapat</button>
+    <label class="sessiz"><input id="ses-kapali" type="checkbox"> Asistanın sesini kapat</label>
+  </div>
+  <div id="durum" class="durum" role="status" aria-live="polite">Hazır</div>
+  <div id="izin-mesaji" class="hata" role="alert" hidden>
+    Mikrofon izni verilmediği için görüşme başlatılamadı. Tarayıcının adres çubuğundaki kilit veya mikrofon simgesine
+    tıklayıp mikrofon iznini "İzin ver" olarak değiştirin, sonra sayfayı yenileyip yeniden "Ara"ya basın.
+  </div>
+  <div id="kartlar" class="kartlar" aria-label="Konuşulan ilanlar"></div>
+  <div id="transkript" class="transkript" aria-label="Transkript" aria-live="polite"></div>
+  <details class="yazili">
+    <summary>Konuşamıyor musunuz? Yazarak devam edin</summary>
+    <form id="yazili-form"><input id="yazili-metin" maxlength="1000" autocomplete="off" aria-label="Mesajınız">
+      <button type="submit">Gönder</button></form>
+  </details>
+</section>
+{% endblock %}

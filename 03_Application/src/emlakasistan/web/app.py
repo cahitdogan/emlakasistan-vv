@@ -65,7 +65,7 @@ def _hata_yanitlari(app: FastAPI) -> None:
                             status_code=500)
 
 
-def create_app(settings: Settings | None = None, *, clock: Clock | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, *, clock: Clock | None = None, adapters=None) -> FastAPI:
     settings = settings or Settings()
     engine = make_engine(settings.database_url)
     create_schema(engine)
@@ -75,13 +75,18 @@ def create_app(settings: Settings | None = None, *, clock: Clock | None = None) 
     app.state.engine = engine
     app.state.session_factory = make_session_factory(engine)
     app.state.clock = clock or SystemClock()
+    if adapters is None:
+        from ..adapters import build_adapters
+        adapters = build_adapters(settings)
+    app.state.adapters = adapters
 
     app.add_middleware(SessionMiddleware, secret_key=settings.secret_key or secrets.token_hex(32),
                        session_cookie="ea_oturum", same_site="strict", https_only=settings.secure_cookies)
     app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
     _hata_yanitlari(app)
 
-    from . import ilan_routes, panel_routes
+    from . import chat_routes, ilan_routes, panel_routes
     app.include_router(panel_routes.router)
     app.include_router(ilan_routes.router)
+    app.include_router(chat_routes.router)
     return app

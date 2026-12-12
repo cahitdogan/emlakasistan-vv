@@ -26,6 +26,8 @@ dev = [
     "bandit==1.9.4",
     "jiwer==4.0.0",
 ]
+# Sistem testleri (tests/system): tarayıcı gerekir -> python -m playwright install chromium
+sistem = ["pytest-playwright==0.10.0", "playwright==1.66.0"]
 
 [build-system]
 requires = ["setuptools>=75"]
