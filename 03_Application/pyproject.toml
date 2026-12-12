@@ -1,0 +1,86 @@
+[project]
+name = "emlakasistan"
+version = "1.0.0"
+description = "EmlakAsistan: emlak ofisi için Türkçe sesli randevu asistanı"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi==0.168.0",
+    "uvicorn[standard]==0.56.0",
+    "sqlalchemy==2.1.10",
+    "jinja2==3.1.6",
+    "python-multipart==0.0.34",
+    "itsdangerous==2.2.0",
+    "argon2-cffi==25.1.0",
+    "httpx==0.29.0",
+]
+
+[project.optional-dependencies]
+# Piper ayrı süreç olarak çağrılır; GPL-3.0 lisanslıdır (README: üçüncü taraf lisansları).
+tts = ["piper-tts"]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "coverage==7.18.0",
+    "ruff==0.17.7",
+    "radon==6.0.1",
+    "bandit==1.9.4",
+    "jiwer==4.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+emlakasistan = ["web/templates/**/*.html", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/integration"]
+pythonpath = ["src", "."]
+markers = [
+    "tc(id): Test_Cases.xlsx içindeki test case ID'si",
+]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["emlakasistan"]
+branch = true
+omit = [
+    # Test verisi üreten komut satırı aracı; ürün işlevi değil (Test_Design 6).
+    "*/emlakasistan/seed.py",
+    # Uygulamayı başlatan giriş noktası.
+    "*/emlakasistan/__main__.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_also = [
+    # Gerçek dış servise ağ çağrısı yapan satırlar CI'da çalışmaz (SRS 2.4); sistem testinde elle sınanır.
+    "pragma: gercek-servis",
+    "if __name__ == .__main__.:",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI bağımlılık bildirimi parametre varsayılanında çağrı ister; bu kalıp hata değildir.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form", "fastapi.Query"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.bandit]
+exclude_dirs = ["tests"]

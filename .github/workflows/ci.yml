@@ -1,0 +1,59 @@
+# EmlakAsistan CI: her push ve Pull Request'te statik analiz ile birim ve entegrasyon testleri (STP 5.4).
+# Testler gerçek LLM/STT/TTS servisine bağlanmaz (SRS 2.4); API anahtarı gerekmez.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+defaults:
+  run:
+    working-directory: 03_Application
+
+jobs:
+  statik-analiz:
+    name: Statik analiz (Ruff, Bandit, Radon)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]"
+      - name: Radon raporları (LOC, cyclomatic complexity, maintainability index)
+        run: |
+          mkdir -p raporlar
+          radon raw src -s > raporlar/radon_raw.txt
+          radon cc src -s -a > raporlar/radon_cc.txt
+          radon mi src -s > raporlar/radon_mi.txt
+          cat raporlar/radon_cc.txt
+      - name: Bandit (orta ve yüksek önem derecesi işi başarısız yapar)
+        run: bandit -r src -ll -f txt -o raporlar/bandit.txt || (cat raporlar/bandit.txt && exit 1)
+      - name: Ruff (lint)
+        run: ruff check src tests --output-format=github
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: statik-analiz-raporlari
+          path: 03_Application/raporlar/
+
+  testler:
+    name: Birim ve entegrasyon testleri + kapsam
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]"
+      - name: pytest (deyim ve dal kapsamı)
+        run: >
+          pytest --cov --cov-report=term --cov-report=xml:raporlar/coverage.xml
+          --cov-report=html:raporlar/coverage_html --junitxml=raporlar/junit.xml
+      - name: Kapsam eşiği (deyim ≥ %80, dal ≥ %70)
+        run: python ../tools/kapsam_kontrol.py raporlar/coverage.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-ve-kapsam-raporlari
+          path: 03_Application/raporlar/
