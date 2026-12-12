@@ -336,6 +336,13 @@
         "devir_veya_ilanda_yok": true
       },
       "izin_verilen_sayilar": [
+        1,
+        3,
+        5,
+        12,
+        24,
+        125,
+        750,
         1024,
         18000
       ],
@@ -350,6 +357,13 @@
         "devir_veya_ilanda_yok": true
       },
       "izin_verilen_sayilar": [
+        1,
+        2,
+        3,
+        20,
+        56,
+        125,
+        500,
         1025,
         3200000
       ],
@@ -364,6 +378,13 @@
         "devir_veya_ilanda_yok": true
       },
       "izin_verilen_sayilar": [
+        1,
+        2,
+        3,
+        4,
+        57,
+        125,
+        550,
         1026,
         3450000
       ],

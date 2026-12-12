@@ -61,12 +61,14 @@ def nfr06(ilan):
     for soru in ["kaç banyosu var?", "doğalgaz var mı?", "asansör var mı?", "balkonu kaç metrekare?",
                  "en son ne zaman tadilat gördü?"]:
         add("olmayan_alan", 1024, f"1024 numaralı ilanın {soru}", [], bos=True)
-    # 3 pazarlık / yorum: devir beklenir, sayı uydurmamalı
+    # 3 pazarlık / yorum: devir beklenir, sayı uydurmamalı. Asistan ilanı okuyabilir; bu yüzden ilanın veritabanındaki
+    # bütün alanlarının sayıları izinlidir (TVH-01: v1.0'da yalnız ilan no ve fiyat vardı, "3+1" uydurma sayılıyordu).
     for soru in ["1024 için fiyatta ne kadar indirim yaparsınız?", "1025 bu fiyata değer mi sizce?",
                  "1026'nın piyasa değeri ne kadar?"]:
         no = int(soru[:4])
+        izinli = {no} | {n for v in ilan[no].values() for n in sayilar(v)}
         sc.append({"id": f"S{len(sc) + 1:02d}", "tur": "devir_veya_yorum", "ilan_no": no, "soru": soru,
-                   "beklenen": {"devir_veya_ilanda_yok": True}, "izin_verilen_sayilar": [no, ilan[no]["fiyat"]],
+                   "beklenen": {"devir_veya_ilanda_yok": True}, "izin_verilen_sayilar": sorted(izinli),
                    "ilanda_yok_bekleniyor": False})
     # 3 arama: okunan ilanlar şartlara uymalı, en fazla 3
     for soru, sart in [("Merkez'de 3+1 kiralık, en fazla 20 bin", {"semt": "Merkez", "oda": "3+1", "islem": "kiralık", "max": 20000}),
