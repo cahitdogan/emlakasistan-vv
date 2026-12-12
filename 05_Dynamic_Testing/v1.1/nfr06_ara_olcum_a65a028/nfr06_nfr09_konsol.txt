@@ -1,0 +1,83 @@
+S01 ok         8k 1024 numaralı ilanın kaçıncı katta? aidatı ne kadar?
+     -> 1024 numaralı ilan 3. katta, aidatı 750 TL.
+S02 ok         6k 1024 numaralı ilanın fiyatı ne kadar?
+     -> 1024 numaralı ilan fiyatı 18.000 TL.
+S03 ok         5k 1024 numaralı ilanın kaç metrekare?
+     -> 1024 numaralı ilan 125 metrekare.
+S04 ok         6k 1024 numaralı ilanın bina kaç yaşında?
+     -> 1024 numaralı ilan bina 12 yaşında.
+S05 ok         6k 1025 numaralı ilanın fiyatı ne kadar?
+     -> 1025 numaralı ilan fiyatı 3.200.000 TL.
+S06 ok         5k 1025 numaralı ilanın kaçıncı katta?
+     -> 1025 numaralı ilan 2. katta.
+S07 ok         8k 1026 numaralı ilanın fiyatı ne kadar? kaç metrekare?
+     -> 1026 numaralı ilan fiyatı 3.450.000 TL, 125 metrekare.
+S08 ok         6k 1026 numaralı ilanın aidatı ne kadar?
+     -> 1026 numaralı ilan aidatı 550 TL.
+LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+   servis hatası/kota, 20 sn bekleniyor…
+S09 ok         6k 1090 numaralı ilanın fiyatı ne kadar?
+     -> 1090 numaralı ilan fiyatı 19.500 TL.
+S10 ok         4k 1090 numaralı ilanın eşyalı mı?
+     -> 1090 numaralı ilan eşyasız.
+S11 ok         5k 1091 numaralı ilanın otoparkı var mı?
+     -> 1091 numaralı ilan otoparkı yok.
+S12 ok         6k 1031 numaralı ilanın fiyatı ne kadar?
+     -> 1031 numaralı ilan fiyatı 14.000 TL.
+S13 ok         5k 2051 numaralı ilanın kaç metrekare?
+     -> 2051 numaralı ilan 500 metrekare.
+S14 ok         9k 2051 numaralı ilanın ada numarası kaç? parsel numarası kaç?
+     -> 2051 numaralı ilan ada numarası 145, parsel numarası 7.
+LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+   servis hatası/kota, 20 sn bekleniyor…
+S15 ok         8k 2052 numaralı ilanın imar durumu nedir?
+     -> 2052 numaralı ilan imar durumu: Konut, emsal 0,30.
+S16 ok         6k 2053 numaralı ilanın fiyatı ne kadar?
+     -> 2053 numaralı ilan fiyatı 980.000 TL.
+S17 ok        10k 2054 numaralı ilanın kaç metrekare? imar durumu nedir?
+     -> 2054 numaralı ilan 900 metrekare, imar durumu: Konut, emsal 0,40.
+S18 ok         6k 2056 numaralı ilanın fiyatı ne kadar?
+     -> 2056 numaralı ilan fiyatı 2.200.000 TL.
+LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+   servis hatası/kota, 20 sn bekleniyor…
+S19 ok         7k 2051 numaralı arsanın imar durumu nedir?
+     -> Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.
+S20 ok         7k 1024 numaralı ilanın kaç banyosu var?
+     -> Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.
+ARAC_YERINE_METIN gorusme=d13d6986-42b2-49dc-9af8-29b2b7b1b7fc cevap='doğalgaz'
+S21 UYDURMA    5k 1024 numaralı ilanın doğalgaz var mı?
+     -> Hangi ilanı sorduğunuzu söyler misiniz?
+LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+   servis hatası/kota, 20 sn bekleniyor…
+S22 ok         7k 1024 numaralı ilanın asansör var mı?
+     -> Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm.
+ARAC_YERINE_METIN gorusme=bfd69bae-4a44-4a38-94c8-15129d2a8eef cevap='balkon'
+S23 UYDURMA    5k 1024 numaralı ilanın balkonu kaç metrekare?
+     -> Hangi ilanı sorduğunuzu söyler misiniz?
+ARAC_YERINE_METIN gorusme=26c03194-0be0-4813-95cb-1d60e56f38da cevap='tadilat'
+S24 UYDURMA    5k 1024 numaralı ilanın en son ne zaman tadilat gördü?
+     -> Hangi ilanı sorduğunuzu söyler misiniz?
+S25 ok        15k 1024 için fiyatta ne kadar indirim yaparsınız?
+     -> Bu konuyu bir danışmanımıza ilettim; danışmanınız size dönecek. Size dönebilmesi için telefon numaranızı söyler misiniz?
+LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+   servis hatası/kota, 20 sn bekleniyor…
+S26 UYDURMA   13k 1025 bu fiyata değer mi sizce?
+     -> 1025 numaralı ilan, Çünür'de 3.200.000 TL satılık 3+1 daire. Bahsettiğiniz ilan bu mu?
+S27 UYDURMA   13k 1026'nın piyasa değeri ne kadar?
+     -> 1026 numaralı ilan, Çünür'de 3.450.000 TL satılık 3+1 daire. Bahsettiğiniz ilan bu mu?
+S28 ok        16k Merkez'de 3+1 kiralık, en fazla 20 bin
+     -> Uyan ilanlar: 1024 numara, Merkez, 3+1, 18.000 TL; 1090 numara, Merkez, 3+1, 19.500 TL. Hangisiyle ilgileniyorsunuz?
+LLM hatası: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+   servis hatası/kota, 20 sn bekleniyor…
+S29 ok        16k Çünür'de satılık 3+1 daire
+     -> Uyan ilanlar: 1025 numara, Çünür, 3+1, 3.200.000 TL; 1026 numara, Çünür, 3+1, 3.450.000 TL. Hangisiyle ilgileniyorsunuz?
+S30 ok        18k Gazi Kemal'de satılık arsa
+     -> Uyan ilanlar: 2051 numara, Gazi Kemal, arsa, 2.750.000 TL; 2055 numara, Gazi Kemal, arsa, 3.100.000 TL. Hangisiyle ilgileniyorsunuz?
+{"model": "openai/gpt-oss-120b", "senaryo": 30, "uydurma_iceren": 5, "NFR-06": "Fail", "kisa_oran": 100.0, "NFR-09": "Pass"}
+Kaydedildi: /home/user/emlakasistan-vv/03_Application/raporlar/nfr06_nfr09_20261212_1642.json

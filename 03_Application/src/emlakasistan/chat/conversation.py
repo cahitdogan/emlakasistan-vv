@@ -343,7 +343,9 @@ class Asistan:
         if not sonuclar and ALAN_ADI_CEVABI.fullmatch(metin.strip()):
             # BUG-02: araç çağrısı metne kaçmış; alan ilanda varsa değeri, yoksa "bu bilgi ilanda yok" söylenir
             log.warning("ARAC_YERINE_METIN gorusme=%s cevap=%r", b.gorusme.id, metin)
-            return ISLEYICILER["ilan_bilgisi"](b, alanlar=[metin.strip().replace(" ", "_")]).son_cevap
+            no = re.search(r"\b\d{4}\b", normal)  # ilan onaylanmadıysa müşterinin söylediği numara
+            return ISLEYICILER["ilan_bilgisi"](b, alanlar=[metin.strip().replace(" ", "_")],
+                                               ilan_no=no.group(0) if no else None).son_cevap
         ilanlar = [self.session.get(Ilan, no) for no in
                    [b.durum.get("onayli_ilan"), *(b.durum.get("aday_ilanlar") or [])] if no]
         izinli = izinli_degerler([s.veri for s in sonuclar], [ilan_dict(i) for i in ilanlar if i], normal)

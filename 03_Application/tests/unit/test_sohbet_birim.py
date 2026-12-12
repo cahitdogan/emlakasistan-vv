@@ -243,6 +243,10 @@ def test_TC_U_96_arac_cagirmadan_tek_kelime_cevap_ilanda_yok_olur(asistan, gorus
     asistan.tur(gorusme, "1024 numaralı ilan")
     s = asistan.tur(gorusme, f"{model_cevabi} var mı?")
     assert s.cevap == T.ILANDA_YOK
+    # İlan onaylanmamışsa numara müşterinin cümlesinden alınır (v1.1 NFR-06 ölçümünde S21, S23, S24)
+    gid, _ = asistan.baslat()
+    asistan.adapters.llm.betik = [LLMCevabi(metin=model_cevabi)]
+    assert asistan.tur(gid, f"1024 numaralı ilanın {model_cevabi} var mı?").cevap == T.ILANDA_YOK
 
 
 def test_TC_U_97_aday_numarasiyla_sorulan_soru_cevaplanir(asistan, gorusme, session):
