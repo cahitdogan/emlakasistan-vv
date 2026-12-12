@@ -14,11 +14,25 @@ def tr_kucuk(s: str) -> str:
     return s.replace("I", "ı").replace("İ", "i").lower().strip()
 
 
+# Semte eklenen hâl ekleri ("Çünürdeki", "Çünür'de", "Gazi Kemal'den"); model/STT semti ekli verebilir (BUG-07)
+SEMT_EKLERI = {"de", "da", "te", "ta", "deki", "daki", "teki", "taki", "den", "dan", "ten", "tan", "e", "a", "ye",
+               "ya", "i", "ı", "u", "ü", "yi", "yı", "yu", "yü", "in", "ın", "un", "ün", "nin", "nın", "nun", "nün"}
+
+
+def _semt_uyar(semt: str, deger: str) -> bool:
+    s, d = tr_kucuk(semt), tr_kucuk(deger).replace("'", "").replace("’", "")
+    return d == s or (d.startswith(s) and d[len(s):] in SEMT_EKLERI)
+
+
 def _uyar(ilan: Any, sart: str, deger: Any) -> bool:
     if sart == "max_fiyat":
         return ilan.fiyat <= deger
     alan = getattr(ilan, sart)
-    return alan is not None and tr_kucuk(str(alan)) == tr_kucuk(str(deger))
+    if alan is None:
+        return False
+    if sart == "semt":
+        return _semt_uyar(str(alan), str(deger))
+    return tr_kucuk(str(alan)) == tr_kucuk(str(deger))
 
 
 def _filtrele(ilanlar: list, sartlar: dict) -> list:

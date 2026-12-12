@@ -286,6 +286,11 @@ def randevularimi_bul(b: Baglam, telefon: Any) -> AracSonucu:
         b.durum["devir_onerildi"] = True
         return AracSonucu({"kod": "DENEME_SINIRI"}, "Güvenliğiniz için bu görüşmede randevu sorgulamayı durdurdum. "
                                                     "İsterseniz sizi bir danışmanımıza aktarabilirim.")
+    if tel == b.durum.get("dogrulanmis_telefon") and b.durum.get("randevular"):
+        # BUG-08: numara bu görüşmede zaten teyit edildi; yeniden sorulmaz, model aynı turda iptal/taşımaya geçer
+        liste = [{"sira": i, "ilan_no": r.ilan_no, "baslangic": r.baslangic.isoformat(timespec="minutes")}
+                 for i, r in enumerate((randevu_service.getir(b.session, rid) for rid in b.durum["randevular"]), 1)]
+        return AracSonucu({"telefon_dogrulandi": True, "randevular": liste})
     b.durum.update(asama="onay_bekleniyor", bekleyen={"islem": "telefon", "telefon": tel})
     return AracSonucu({"onay_bekleniyor": True}, f"Telefon numaranız {T.telefon_okunusu(tel)}, doğru mu?")
 

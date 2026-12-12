@@ -59,6 +59,7 @@ Kurallar:
 - Pazarlık, indirim, sözleşme, kredi, şikayet veya insanla görüşme isteğinde devret.
 - İlanı övme, pazarlama yapma. En fazla 3 kısa cümle kur. Tarihleri YYYY-AA-GG, saatleri SS:DD ver.
 Şu an: {simdi} ({gun}). Yarın: {yarin}.
+Önümüzdeki günler: {gunler}. Müşteri gün adı söylerse ("Pazartesi") tarihi bu listeden al; kendin hesaplama.
 Durum: onaylı ilan={onayli}, okunan adaylar={adaylar}, doğrulanmış telefon={telefon}."""
 
 
@@ -284,8 +285,19 @@ class Asistan:
         simdi = b.simdi
         return SISTEM.format(ofis=self.settings.office_name, simdi=simdi.isoformat(timespec="minutes"),
                              gun=T.GUNLER[simdi.weekday()], yarin=(simdi + timedelta(days=1)).date().isoformat(),
+                             gunler=self._gun_tablosu(simdi),
                              onayli=b.durum.get("onayli_ilan") or "yok", adaylar=b.durum.get("aday_ilanlar") or "yok",
                              telefon="var" if b.durum.get("dogrulanmis_telefon") else "yok")
+
+    @staticmethod
+    def _gun_tablosu(simdi: datetime) -> str:
+        """BUG-09: bugünden itibaren 7 gün, 'Pazartesi=2027-01-04' biçiminde (gün adı → tarih modele bırakılmaz)."""
+        gunler = []
+        for i in range(7):
+            t = (simdi + timedelta(days=i)).date()
+            ek = " (bugün)" if i == 0 else " (yarın)" if i == 1 else ""
+            gunler.append(f"{T.GUNLER[t.weekday()]}={t.isoformat()}{ek}")
+        return ", ".join(gunler)
 
     def _llm_turu(self, b: Baglam, normal: str) -> tuple[str, list]:
         baslangic = time.perf_counter()
@@ -348,7 +360,9 @@ class Asistan:
                                                ilan_no=no.group(0) if no else None).son_cevap
         ilanlar = [self.session.get(Ilan, no) for no in
                    [b.durum.get("onayli_ilan"), *(b.durum.get("aday_ilanlar") or [])] if no]
-        izinli = izinli_degerler([s.veri for s in sonuclar], [ilan_dict(i) for i in ilanlar if i], normal)
+        # BUG-06: bu görüşmede önceden söylenenler (denetlenmiş asistan cevapları, müşteri cümleleri) de izinli
+        onceki = [m["content"] for m in b.durum.get("gecmis", []) if m.get("content")]
+        izinli = izinli_degerler([s.veri for s in sonuclar], [ilan_dict(i) for i in ilanlar if i], normal, onceki)
         if not dogrula_cevap(metin, izinli):
             log.warning("GROUNDING_RED gorusme=%s cevap=%r", b.gorusme.id, metin)
             return ENGEL_CEVABI
