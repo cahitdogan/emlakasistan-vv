@@ -317,6 +317,27 @@ tc("TC-U-87", ["FR-11"], [], "Telefon vermeyen müşteri için devir yine kayded
    PRE_SEED, "1024 konuşuldu; telefon alınmadı; müşteri vermek istemiyor", "devir_ozeti_olustur()",
    "Özet kaydedilir; 'iletişim bilgisi yok' notu var; hedef D-1", "DT-4 K3", AUTO)
 
+# ---------------------------------------------------------------- PR #3 code review sonrası eklenenler (Cemil Can Öz'ün bulguları)
+tc("TC-U-88", ["FR-11"], ["AC-06.1"], "Büyük harfle başlayan devir cümlesi yakalanır", UNIT, "EP", P,
+   "-", "'İndirim yapar mısınız?', 'İnsanla görüşmek istiyorum', 'KREDİ…'", "devir_nedeni()",
+   "pazarlık, insanla görüşme isteği, kredi", "EP-10", AUTO)
+tc("TC-U-89", ["FR-11"], [], "Devir konusu olmayan cümleler devredilmez", UNIT, "Error Guessing", N,
+   "-", "'fiyatini öğrenebilir miyim', 'bankaya yakın mı', 'fiyatı ne kadar'", "devir_nedeni()",
+   "Üçü de devir yok; 'fiyatı düşer mi' pazarlık", "EG-6", AUTO)
+tc("TC-U-90", ["FR-14"], ["AC-03.5"], "Sesli onayda 'sorun değil' evet, 'doğru değil mi' belirsiz sayılır", UNIT, "EP",
+   N, "-", "'sorun değil olur', 'fark etmez', 'doğru değil mi', 'hayır, yanlış'", "evet_mi()",
+   "Evet, evet, belirsiz (tekrar sorulur), hayır", "EP-11", AUTO)
+tc("TC-U-91", ["NFR-08", "NFR-06"], [], "Eş sesli kelimeler sayıya dönüştürülmez", UNIT, "Error Guessing", N,
+   "-", "'evin altı otopark mı', 'dairenin yüzü', 'yüzde on', 'altı yüz bin', 'saat altıda'", "normallestir()",
+   "İlk ikisi aynen kalır; 'yüzde 10'; 600000; 18:00", "EG-1", AUTO)
+tc("TC-U-92", ["FR-15", "FR-11"], ["AC-09.2"], "Devir önerisi yalnızca hemen sonraki turda geçerlidir", UNIT,
+   "State Transition", N, "Görüşme açık; iki başarısız tur sonrası devir önerildi.",
+   "Sonra '1024 numaralı ilan' ve 'evet'", "tur_isle()", "İlan onaylanır, görüşme Asistanda kalır; öneriden hemen "
+   "sonra 'evet' denirse Devredildi", "ST-3 G4", AUTO)
+tc("TC-U-93", ["FR-09", "FR-10"], ["AC-05.1"], "Randevu, okunan listedeki sırayla seçilir; ID ile karışmaz", UNIT,
+   "BVA", N, "Telefonu doğrulanmış müşterinin randevu ID'leri [2, 5].", "sira=2, sira yok, sira=7",
+   "randevu_iptal()", "ID 5 seçilir; diğer ikisinde hangi randevu olduğu sorulur", "BVA-17", AUTO)
+
 # ---------------------------------------------------------------- INTEGRATION (API + SQLite + sahte servisler)
 tc("TC-I-01", ["FR-08", "FR-12"], ["AC-03.1"], "Randevu yazılı sohbetle oluşur ve danışman panelinde görünür", INT, "EP", P,
    PRE_SEED + " Şimdi G-1 10:00. Sahte LLM senaryosu: ilan_getir → bos_saatleri_bul → randevu_olustur.",

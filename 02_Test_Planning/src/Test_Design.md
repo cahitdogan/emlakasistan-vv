@@ -7,7 +7,7 @@
 | Alan | Değer |
 |---|---|
 | Doküman ID | EA-TDS |
-| Sürüm | 1.1 (PR #2 code review sonrası eklenen testler) |
+| Sürüm | 1.2 (PR #2 ve PR #3 code review sonrası eklenen testler) |
 | Tarih | 12.12.2026 |
 | Hazırlayan | Cahit DOĞAN, Cemil Can Öz (geliştirici ve QA ekibi) |
 | Dayandığı belgeler | SRS v2, User Stories v1.0, Use Case Specifications v1.0, Technical_Decisions v1.0 (Y-01…Y-18) |
@@ -27,12 +27,12 @@ Bu belge, ders yönergesinin 3.2 bölümünde istenen test tasarım tekniklerini
 
 | Teknik (yönerge 3.2) | Uygulandığı gereksinimler | Tasarım | Türetilen test sayısı |
 |---|---|---|---|
-| Equivalence Partitioning | NFR-04, BR-05, FR-03, FR-05, FR-07, FR-13, NFR-03 | EP-1…EP-9 (Bölüm 2) | 48 |
-| Boundary Value Analysis | BR-01, BR-02 a/c/d, BR-03, BR-04, NFR-04, FR-13, FR-15, SRS 5.1, NFR-03 | BVA-1…BVA-16 (Bölüm 3) | 33 |
+| Equivalence Partitioning | NFR-04, BR-05, FR-03, FR-05, FR-07, FR-13, NFR-03, FR-11, FR-14 | EP-1…EP-11 (Bölüm 2) | 50 |
+| Boundary Value Analysis | BR-01, BR-02 a/c/d, BR-03, BR-04, NFR-04, FR-13, FR-15, SRS 5.1, NFR-03, FR-09 | BVA-1…BVA-17 (Bölüm 3) | 34 |
 | Decision Table Testing | FR-08, FR-10, FR-05, FR-11, BR-06 | DT-1…DT-5 (Bölüm 4) | 17 |
-| State Transition Testing | Randevu, görüşme, anlaşılamama sayacı, sesli onay | ST-1…ST-4 (Bölüm 5) | 12 |
+| State Transition Testing | Randevu, görüşme, anlaşılamama sayacı, sesli onay | ST-1…ST-4 (Bölüm 5) | 13 |
 | Statement / Branch Coverage | Uygulama kodunun tamamı | coverage.py, branch modu (Bölüm 6) | Ölçüm |
-| Error Guessing | Sayı normalleştirme, uydurma bilgi, eş zamanlılık, işlem hatası, dış servis | EG-1…EG-5 (Bölüm 7) | 10 |
+| Error Guessing | Sayı normalleştirme, uydurma bilgi, eş zamanlılık, işlem hatası, dış servis, devir kalıpları | EG-1…EG-6 (Bölüm 7) | 12 |
 
 Kalan testler use case senaryosu, performans, güvenlik, kullanılabilirlik ve ölçüm testleridir (STP Bölüm 4).
 
@@ -74,6 +74,8 @@ Her sınıf için geçerli (G) ve geçersiz (GZ) eşdeğer sınıflar ve her sı
 | EP-8 | Arama şartları (FR-05) | G1 hepsine uyan ilan var | Merkez, 3+1, kiralık, ≤ 20.000 | ≤ 3 aktif ilan | TC-U-53 |
 | | | GZ1 uyan yok | ≤ 10.000 | Sebep söylenir (DT-3) | TC-U-55 |
 | EP-9 | Giriş kanalı (SRS 2.4, 6.2) | Ses / metin | Aynı içerik | Aynı cevap | TC-I-10, TC-I-17 |
+| EP-10 | Devir konusu (FR-11) | G büyük/küçük harf farkı | 'İndirim…', 'KREDİ…' | Devir nedeni bulunur | TC-U-88 |
+| EP-11 | Sesli onay cevabı (FR-14) | G evet / onay kalıbı · G hayır · belirsiz soru | 'sorun değil' · 'hayır' · 'doğru değil mi' | evet · hayır · tekrar sor | TC-U-90 |
 
 ## 3. Boundary Value Analysis
 
@@ -97,6 +99,7 @@ Sınırın altı, sınır ve sınırın üstü değerleri seçilmiştir (iki yö
 | BVA-14 | NFR-09 kısalık | 3 cümle, 40 kelime | 5 cümle / 62 kelime kısaltılır · 3 / 40 değişmez | TC-U-82 |
 | BVA-15 | Y-10 telefon denemesi | 3 farklı numara | 3. deneme normal · 4. deneme DENEME_SINIRI | TC-U-83 |
 | BVA-16 | NFR-03 oturum süresi (code review sonrası) | 8 sa | 8 sa 00 dk geçerli · 8 sa 01 dk 401 | TC-I-12b |
+| BVA-17 | Randevu sırası (code review sonrası) | 1…n | sıra 2 (n=2) seçilir · sıra yok veya 7 (> n) sorulur | TC-U-93 |
 
 Ek sınır testleri: LLM zaman aşımı 15 sn (16 sn gecikme → mesaj, TC-I-08).
 
@@ -218,7 +221,7 @@ Her diyagram için bütün geçerli geçişler (0-switch kapsamı) ve tabloda ta
 
 <figure><img src="diagrams/st3_anlasilamama.svg" alt="Anlaşılamama sayacı"><figcaption>Şekil 3. Art arda başarısız tur sayacı</figcaption></figure>
 
-Başarısız tur: boş sonuç, güven < 0,55, 60 sn'yi aşan tur, 0,5 sn'den kısa kayıt. Testler: G1 TC-U-69, G2 TC-U-70 ve TC-S-11, G3 TC-U-71.
+Başarısız tur: boş sonuç, güven < 0,55, 60 sn'yi aşan tur, 0,5 sn'den kısa kayıt. Testler: G1 TC-U-69, G2 TC-U-70 ve TC-S-11, G3 TC-U-71. G4 (code review sonrası): S2'deki devir önerisi yalnızca hemen sonraki tur için geçerlidir; başka bir cümleden sonra gelen "evet" devir yapmaz (TC-U-92).
 
 ### 5.4 ST-4 Sesli onay (FR-14)
 
@@ -237,8 +240,9 @@ Testler: G1 TC-U-74, G2 TC-S-03 ve TC-I-01, G3 TC-U-75 ve TC-S-03, G4 TC-U-32.
 
 | Tasarım | Tahmin edilen hata | Gerekçe | Test |
 |---|---|---|---|
-| EG-1 | Sözlü sayıların yanlış çevrilmesi ("üç bir" → 31, "iki buçuk" → 2,5, "ikide" → 02:00) | Türkçede sayılar yazıyla ve birleşik söylenir; R-19 | TC-U-76…U-79 |
+| EG-1 | Sözlü sayıların yanlış çevrilmesi ("üç bir" → 31, "iki buçuk" → 2,5, "ikide" → 02:00); eş sesli kelimeler ("altı", "yüz", "yüzde") | Türkçede sayılar yazıyla ve birleşik söylenir; R-19. Eş sesli kelimeler PR #3 code review'ında bulundu. | TC-U-76…U-79, TC-U-91 |
 | EG-2 | LLM'in veritabanında olmayan sayı söylemesi | NFR-06 sıfır hedefi; R-03 | TC-U-80, U-81, I-16 |
 | EG-3 | Aynı saate eş zamanlı iki kayıt; aynı yeni müşterinin eş zamanlı iki kaydı | Kontrol ile kayıt arasında yarış durumu; R-04. İkinci yarış PR #2 code review'ında bulundu. | TC-I-02, TC-I-02b, TC-I-02c |
 | EG-4 | Taşıma sırasında hata ve yarım kayıt | Çok adımlı işlem; R-13 | TC-I-05 |
 | EG-5 | Dış servis hatası / zaman aşımı / geçersiz anahtar | İnternet servislerine bağımlılık; R-09 | TC-I-07, I-08, I-09, TC-N-07 |
+| EG-6 | Devir anahtar kelimelerinin yanlış eşleşmesi ("bankaya yakın", ASCII "fiyatini") | PR #3 code review'ında bulundu | TC-U-89 |
