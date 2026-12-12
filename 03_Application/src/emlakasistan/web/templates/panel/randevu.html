@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block ust %}{% include "panel/_ust.html" %}{% endblock %}
+{% block icerik %}
+<h1>Randevu #{{ r.id }}</h1>
+<table>
+  <tr><th>İlan</th><td>{{ r.ilan_no }} — {{ r.ilan.tur }}, {{ r.ilan.semt }}</td></tr>
+  <tr><th>Tarih ve saat</th><td>{{ r.baslangic.strftime("%d.%m.%Y %H:%M") }}</td></tr>
+  <tr><th>Danışman</th><td>{{ r.danisman.ad }}</td></tr>
+  <tr><th>Müşteri</th><td>{{ r.musteri.ad }} — {{ r.musteri.telefon }}</td></tr>
+  <tr><th>Buluşma noktası</th><td>{{ r.ilan.bulusma }}</td></tr>
+  <tr><th>Durum</th><td>{{ r.durum }}</td></tr>
+</table>
+{% endblock %}

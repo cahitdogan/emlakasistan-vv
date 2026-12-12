@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block ust %}{% include "panel/_ust.html" %}{% endblock %}
+{% block icerik %}
+<h1>Devir: {{ d.neden }}</h1>
+<table>
+  <tr><th>Durum</th><td id="devir-durum">{{ d.durum }}</td></tr>
+  <tr><th>Müşteri</th><td>{{ d.ozet.get("musteri_ad") or "—" }}</td></tr>
+  <tr><th>Telefon</th><td>{{ d.ozet.get("telefon") or d.ozet.get("not", "—") }}</td></tr>
+  <tr><th>Konuşulan ilanlar</th><td>{{ d.ozet.get("ilanlar") | join(", ") or "—" }}</td></tr>
+</table>
+{% if d.durum == "Devredildi" %}
+<form method="post" action="/panel/devirler/{{ d.id }}/kapat"><p><button class="ana" type="submit">Kapandı olarak işaretle</button></p></form>
+{% endif %}
+<h2>Transkript</h2>
+<table>
+  {% for t in d.transkript %}<tr><th>{{ "Müşteri" if t.konusan == "musteri" else "Asistan" }}</th><td>{{ t.metin }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

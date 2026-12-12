@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block baslik %}Devredilen görüşmeler — EmlakAsistan{% endblock %}
+{% block ust %}{% include "panel/_ust.html" %}{% endblock %}
+{% block icerik %}
+<h1>Devredilen görüşmeler</h1>
+{% if devirler %}
+<table id="devir-tablosu">
+  <thead><tr><th>Zaman</th><th>Neden</th><th>Müşteri</th><th>İlanlar</th><th>Durum</th></tr></thead>
+  <tbody>
+  {% for d in devirler %}
+    <tr><td><a href="/panel/devirler/{{ d.id }}">{{ d.baslangic.replace("T", " ") }}</a></td><td>{{ d.neden }}</td>
+      <td>{{ d.ozet.get("musteri_ad") or "—" }} {{ d.ozet.get("telefon") or d.ozet.get("not", "") }}</td>
+      <td>{{ d.ozet.get("ilanlar") | join(", ") }}</td><td>{{ d.durum }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>Devredilen görüşme yok.</p>{% endif %}
+{% endblock %}
