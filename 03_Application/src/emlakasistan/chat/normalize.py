@@ -6,6 +6,7 @@
   "üç artı bir" -> "3+1", "ikide" -> "14:00", "iki buçukta" -> "14:30", "sabah dokuzda" -> "09:00"
 """
 import re
+from difflib import SequenceMatcher
 
 SAYI = {"sıfır": 0, "bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9,
         "on": 10, "yirmi": 20, "otuz": 30, "kırk": 40, "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80,
@@ -43,6 +44,21 @@ def _kok(kelime: str) -> tuple[str | None, bool]:
             if k.endswith(ek) and (kok in SAYI or kok == "buçuk"):
                 return kok, saat
     return None, False
+
+
+# Whisper'ın sessizlikte veya gürültüde uydurduğu video kapanış cümleleri: müşteri sözü değildir
+UYDURMA = re.compile(r"(?:izlediğiniz için teşekkür\w*(?: ederi[mz])?|bir sonraki videoda görüşmek üzere"
+                     r"|abone olmayı unutmayın|altyazı\s*:?\s*m\.?\s*k)[\s.!]*")
+
+
+def stt_temizle(metin: str) -> str:
+    """Whisper çıktısındaki bilinen hataları düzeltir: uydurma kapanış cümleleri ve semt adları."""
+    k = tr_kucuk(metin)
+    if len(k) == len(metin):  # konumlar yalnızca uzunluk değişmediyse aynıdır
+        for m in reversed(list(UYDURMA.finditer(k))):
+            metin = metin[:m.start()] + metin[m.end():]
+    metin = re.sub(r"\b[TtŞşCcSs]ünür", "Çünür", metin)
+    return re.sub(r"\b[Mm]odern evler(?=['’]?de)", "Modernevler", metin).strip()
 
 
 class _Parca:
@@ -134,10 +150,61 @@ def _dizi_cevir(tokenler: list[tuple[str, int | None, bool, str]], onceki: list[
     return _sayi_metni(parcalar)
 
 
+# Whisper kısa sözlerde metni doğru yazsa da düşük güven verir. Yalnızca işlem başlatmayan sözler burada yer alır;
+# "evet"/"hayır" bilerek yoktur, randevu onayı tam güven ister (FR-14).
+KISA_SOZ = re.compile(r"(?:selam|merhaba|merhabalar|alo|iyi günler|iyi akşamlar|günaydın|kolay gelsin|nasılsınız?"
+                      r"|teşekkürler|teşekkür ederim|sağ olun)")
+KISA_SOZ_GUVENI = 0.3
+
+
+def stt_guveni(metin: str, guven: float, esik: float) -> float:
+    """Bilinen kısa bir söz düşük güvenle tanındıysa eşiğe yükseltir; diğer her şeyde Y-13 eşiği aynen geçerlidir."""
+    sade = re.sub(r"[^\w\s]", "", tr_kucuk(metin)).strip()
+    return max(guven, esik) if guven >= KISA_SOZ_GUVENI and KISA_SOZ.fullmatch(sade) else guven
+
+
+def yanki_mi(duyulan: str, soylenen: str) -> bool:
+    """Söz kesmede duyulan, asistanın hoparlörden gelen kendi cümlesi mi? En az üç kelimenin %75'i aynı sırada
+    geçmelidir. İlan numarası içeren söz elenmez: müşteri okunan ilanlardan birini seçiyor olabilir."""
+    def kelimeler(s: str) -> list[str]:
+        return re.findall(r"\w+", tr_kucuk(s).translate(str.maketrans("âîû", "aiu")))
+    d = kelimeler(duyulan)
+    if d and d == kelimeler(soylenen):  # "Hemen bakıyorum." gibi kısa sözün tamamı
+        return True
+    if len(d) < 3 or re.search(r"\d{4}", duyulan):
+        return False
+    ortak = SequenceMatcher(None, d, kelimeler(soylenen), autojunk=False).get_matching_blocks()
+    return sum(b.size for b in ortak) / len(d) >= 0.75
+
+
+def _rakamli_saat(metin: str) -> str:
+    """Whisper'ın rakamla yazdığı saatler: "4'te" -> 16:00, "11.30'da" -> 11:30, "4 buçukta" -> 16:30."""
+    def cevir(m: re.Match, dakika: int) -> str:
+        if int(m.group("s")) > 23:
+            return m.group(0)
+        return _saat(int(m.group("s")), dakika, [tr_kucuk(w) for w in re.findall(r"[^\W\d_]+", metin[:m.start()])])
+
+    bas, ek = r"(?<![\d.,:+])(?P<s>\d{1,2})", r"['’]?\s?(?:de|da|te|ta)\b"
+    metin = re.sub(bas + r"\s+buçuk(?:ta)?\b(?!\s+(?:milyon|bin))", lambda m: cevir(m, 30), metin)
+    metin = re.sub(bas + r"[.:](?P<d>[0-5]\d)" + ek, lambda m: cevir(m, int(m.group("d"))), metin)
+    metin = re.sub(bas + r"['’](?:de|da|te|ta)\b", lambda m: cevir(m, 0), metin)
+    return re.sub(r"(?<=\b[Ss]aat )(?P<s>\d{1,2})\b(?![.:+'’]?\d|['’]|\s+(?:buçuk|bin|milyon))",
+                  lambda m: cevir(m, 0), metin)
+
+
+def _rakamli_tutar(metin: str) -> str:
+    """ "3 milyon 200 bine" -> 3200000, "20 bin" -> 20000, "1,5 milyon" -> 1500000 """
+    def sayi(s: str) -> float:
+        return float(s.replace(",", "."))
+    metin = re.sub(r"(?<![\d.,])(\d+)\s+buçuk\s+milyon[au]?\b", lambda m: f"{m.group(1)}500000", metin)
+    metin = re.sub(r"(?<![\d.,])(\d+)\s+milyon\s+(\d{1,3})\s+bin[ei]?\b",
+                   lambda m: str(int(m.group(1)) * 1_000_000 + int(m.group(2)) * 1000), metin)
+    return re.sub(r"(?<![\d.,])(\d+(?:,\d+)?)\s+(bin|milyon)(?:[eiau])?\b(?<!bina)",
+                  lambda m: str(round(sayi(m.group(1)) * SAYI[m.group(2)])), metin)
+
+
 def normallestir(metin: str) -> str:
-    # Rakamla söylenip "bin"/"milyon" ile biten tutarlar: "20 bin" -> 20000, "1,5 milyon" -> 1500000
-    metin = re.sub(r"(?<![\d.,])(\d+(?:,\d+)?)\s+(bin|milyon)\b",
-                   lambda m: str(round(float(m.group(1).replace(",", ".")) * SAYI[m.group(2)])), metin)
+    metin = _rakamli_saat(_rakamli_tutar(metin))
     tokenler = KELIME_RE.findall(metin)
     cikti: list[str] = []
     onceki: list[str] = []
@@ -181,7 +248,11 @@ def _rakamli_kaliplar(metin: str) -> str:
     # "artı" ve "+" ile oda sayısı: "3 artı 1", "3 + 1" -> "3+1"
     metin = re.sub(r"\b(\d)\s*(?:artı|\+)\s*(\d|bir|iki)\b",
                    lambda m: f"{m.group(1)}+{ {'bir': '1', 'iki': '2'}.get(m.group(2), m.group(2))}", metin)
-    # Rakamla söylenmiş telefon: "0555 000 00 02" -> "05550000002"
-    telefon = r"\b0\s*5\d{2}[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}\b"
+    # Whisper "üç artı bir"i "3-1" yazabiliyor; telefon ve tarih parçalarına dokunulmaz
+    oda = r"(?<![\d\-.,:])(?<![\d\-] )([1-6])\s*-\s*([12])\b"
+    oda_degil = r"(?!\s*[\-.:]?\s*\d|\s+(?:gün|saat|hafta|ay|yıl|dakika|kişi))"
+    metin = re.sub(oda + oda_degil, r"\1+\2", metin)
+    # Rakamla söylenmiş telefon, grupları nasıl bölünmüş olursa olsun: "0555-000-00-02" -> "05550000002"
+    telefon = r"\b0\s*5\d{2}(?:[\s\-]*\d){7}\b"
     metin = re.sub(telefon, lambda m: re.sub(r"\D", "", m.group(0)), metin)
     return metin

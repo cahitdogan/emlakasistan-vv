@@ -1,32 +1,157 @@
 {% extends "base.html" %}
-{% block baslik %}{{ ofis }} — Sesli asistan{% endblock %}
+{% block baslik %}{{ ofis }}: kiralık ve satılık ilanlar{% endblock %}
+{% block kok %} data-tema="{{ tema }}"{% endblock %}
 {% block bas %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Literata:opsz,wght@7..72,400..600&family=Onest:wght@400..800&display=swap">
 <link rel="stylesheet" href="/static/gorusme.css">
+<link rel="stylesheet" href="/static/vitrin.css">
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/bundle.min.js" defer></script>
 <script src="/static/gorusme.js" defer></script>
+<script src="/static/vitrin.js" defer></script>
 {% endblock %}
 {% block icerik %}
-<section class="telefon" aria-labelledby="baslik">
-  <h1 id="baslik">{{ ofis }}</h1>
-  <p class="alt">İlanlarımızla ilgili sorularınız ve gösterim randevusu için asistanımızla konuşun.</p>
-  <p class="kvkk">Görüşme yazıya dökülür ve kaydedilir; ses kaydı saklanmaz. <a href="/kvkk" target="_blank">KVKK aydınlatma metni</a></p>
-  <div class="dugmeler">
-    <button id="ara" class="ara" type="button">Ara</button>
-    <button id="kapat" class="kapat" type="button" disabled>Kapat</button>
-    <label class="sessiz"><input id="ses-kapali" type="checkbox"> Asistanın sesini kapat</label>
+<section class="kapak" id="basi">
+  <div class="site-ust">
+    <a class="ofis" href="#basi">{{ ofis }}</a>
+    <nav><a href="#ilanlar">İlanlar</a><a class="danis" href="#sesli">Sesli danışın</a></nav>
   </div>
-  <div id="durum" class="durum" role="status" aria-live="polite">Hazır</div>
+  <img class="kapak-foto" src="/static/ilanlar/kapak.jpg" alt="Göle bakan bir mahalle, temsili görsel">
+  <div class="kapak-yazi">
+    <h1>Isparta'da kiralık ve satılık ilanlar</h1>
+    <p>Beğendiğiniz evi seçin, merak ettiğinizi sesli sorun.</p>
+    <form id="suzgec" class="suzgec">
+      <label>İlan türü<select name="islem"><option value="">Hepsi</option><option value="kiralık">Kiralık</option><option value="satılık">Satılık</option></select></label>
+      <label>Mahalle<select name="semt"><option value="">Hepsi</option>{% for s in kartlar|map(attribute="semt")|unique|sort %}<option>{{ s }}</option>{% endfor %}</select></label>
+      <label>Oda<select name="oda"><option value="">Hepsi</option><option>1+1</option><option>2+1</option><option>3+1</option><option>4+1</option><option value="arsa">Arsa</option></select></label>
+      <button type="submit">İlanları gör</button>
+    </form>
+  </div>
+</section>
+
+<section class="ilanlar" id="ilanlar">
+  <div class="ilan-ust"><h2 id="sonuc" aria-live="polite">{{ kartlar|length }} ilan</h2><p>Fotoğraflar temsilidir. Yeni binalar önce gelir.</p></div>
+  <div class="izgara" id="izgara">
+    {% for k in kartlar %}
+    <a class="ilan" href="#sesli" data-sor="{{ k.ilan_no }}" data-islem="{{ k.islem }}" data-semt="{{ k.semt }}" data-oda="{% if k.tur == 'arsa' %}arsa{% else %}{{ k.ozellikler[0].deger }}{% endif %}"{% if loop.index > 6 %} hidden{% endif %}>
+      {% if k.foto %}<img src="{{ k.foto }}" alt="" width="1248" height="832" loading="lazy">{% endif %}
+      <span class="tur">{{ "Kiralık" if k.islem == "kiralık" else "Satılık" }} {{ k.tur }}</span>
+      <strong class="ucret">{{ k.fiyat }}{% if k.islem == "kiralık" %} <small>aylık</small>{% endif %}</strong>
+      <span class="yer">{{ k.semt }}</span>
+      <span class="bilgi-satiri">{% for o in k.ozellikler if o.temel and o.alan != "imar" %}<span>{% if o.alan != "bina_yasi" %}{{ o.deger }}{% elif o.deger == "0 yaşında" %}yeni bina{% else %}{{ o.deger }} bina{% endif %}</span>{% endfor %}</span>
+      <span class="sor">Bu ilanı sesli sor</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p id="bos" class="bos-sonuc" hidden>Bu seçimlere uyan ilan yok. Mahalleyi veya odayı “Hepsi” yapın ya da asistana <a href="#sesli">sesli sorun</a>.</p>
+  <button id="tumu" class="dugme" type="button">Tüm ilanları göster</button>
+</section>
+
+<section class="ekran" id="sesli" data-islem="satılık" aria-label="Sesli görüşme">
+  <div class="ust">
+    <h2>Sesli danışın</h2>
+    <button id="ayar-ac" class="dugme" type="button" aria-expanded="false" aria-controls="ayarlar">Ses ayarları</button>
+  </div>
+
+  <figure class="sahne">
+    <img id="foto" src="/static/ilanlar/1026.jpg" alt="Boş, aydınlık bir daire salonu">
+    <div id="fotosuz" class="fotosuz" hidden></div>
+    <figcaption>Temsili görsel</figcaption>
+  </figure>
+
+  <div class="yan">
+    <section id="kunye" class="kunye" aria-label="Konuşulan ilan" hidden></section>
+    <section id="davet" class="davet">
+      <p class="buyuk">Aradığınız evi sesli sorun.</p>
+      <p>“Çünür'de satılık 3+1 var mı?”</p>
+      <p>“1025 numaralı ilan kaçıncı katta?”</p>
+    </section>
+    <div id="kartlar" class="kartlar" aria-label="Konuşulan ilanlar"></div>
+    <div id="transkript" class="transkript" aria-label="Transkript" aria-live="polite" tabindex="0"></div>
+  </div>
+
+  <div class="kumanda">
+    <div id="durum" class="durum" role="status" aria-live="polite">Hazır</div>
+    <div class="dugmeler">
+      <button id="ara" class="dugme ana" type="button">Ara</button>
+      <button id="sustur" class="dugme" type="button" title="Kısayol: Esc" disabled>Sözü kes</button>
+      <button id="mikrofon" class="dugme" type="button" aria-pressed="false" title="Kısayol: M" disabled>Mikrofonu sustur</button>
+      <button id="kapat" class="dugme" type="button" disabled>Kapat</button>
+    </div>
+  </div>
+  <form id="yazili-form" class="yazili">
+    <label for="yazili-metin">Konuşamıyorsanız yazın</label>
+    <input id="yazili-metin" maxlength="1000" autocomplete="off">
+    <button class="dugme" type="submit">Gönder</button>
+  </form>
+  <p class="kvkk">Görüşme yazıya dökülür ve kaydedilir; ses kaydı saklanmaz. <a href="/kvkk" target="_blank">KVKK aydınlatma metni</a></p>
   <div id="izin-mesaji" class="hata" role="alert" hidden>
     Mikrofon izni verilmediği için görüşme başlatılamadı. Tarayıcının adres çubuğundaki kilit veya mikrofon simgesine
     tıklayıp mikrofon iznini "İzin ver" olarak değiştirin, sonra sayfayı yenileyip yeniden "Ara"ya basın.
   </div>
-  <div id="kartlar" class="kartlar" aria-label="Konuşulan ilanlar"></div>
-  <div id="transkript" class="transkript" aria-label="Transkript" aria-live="polite"></div>
-  <details class="yazili">
-    <summary>Konuşamıyor musunuz? Yazarak devam edin</summary>
-    <form id="yazili-form"><input id="yazili-metin" maxlength="1000" autocomplete="off" aria-label="Mesajınız">
-      <button type="submit">Gönder</button></form>
-  </details>
 </section>
+
+<footer class="alt">
+  <p>{{ ofis }}</p>
+  <p>Yazılım Doğrulama ve Geçerleme dersi projesidir. İlanlar ve fotoğraflar temsilidir.</p>
+  <nav><a href="/kvkk">KVKK aydınlatma metni</a><a href="/panel/giris">Danışman girişi</a></nav>
+</footer>
+{% if tema_secimi %}
+<nav class="temalar" aria-label="Tema karşılaştırma">{% for k, ad in temalar.items() %}<a href="?tema={{ k }}"{% if k == tema %} aria-current="true"{% endif %}>{{ ad }}</a>{% endfor %}</nav>
+{% endif %}
+<script type="application/json" id="ilan-verisi">{{ kartlar|tojson }}</script>
+
+<dialog id="ayarlar" class="ayarlar" aria-labelledby="ayar-baslik">
+  <div class="ayar-ust"><h2 id="ayar-baslik">Ses ayarları</h2><button id="ayar-bitti" class="dugme" type="button">Bitti</button></div>
+  <div class="ayar">
+    <label for="a-ses">Asistanın sesi</label>
+    <div class="yanyana"><select id="a-ses"></select><button id="a-dinle" class="dugme" type="button">Dinle</button></div>
+    <p id="a-ses-not" class="ipucu"></p>
+  </div>
+  <div class="ayar" id="a-zeka-alani" hidden>
+    <label for="a-zeka">Anlama ve cevap</label>
+    <select id="a-zeka"><option value="groq">Groq (daha hızlı)</option><option value="gemini">Gemini</option></select>
+    <p id="a-zeka-not" class="ipucu"></p>
+  </div>
+  <div class="ayar">
+    <label for="a-hiz">Konuşma hızı <output id="a-hiz-deger"></output></label>
+    <input id="a-hiz" type="range" min="0.8" max="1.3" step="0.05">
+  </div>
+  <div class="ayar">
+    <label for="a-duzey">Ses düzeyi <output id="a-duzey-deger"></output></label>
+    <input id="a-duzey" type="range" min="0" max="100" step="5">
+  </div>
+  <label class="onay"><input id="ses-kapali" type="checkbox"> Asistanın sesini kapat, yalnız yazsın</label>
+  <div class="ayar">
+    <label class="onay"><input id="a-dusunme" type="checkbox"> Düşünürken "hemen bakıyorum" gibi sözler söylesin</label>
+  </div>
+  <div class="ayar">
+    <label for="a-kesme">Asistan konuşurken söze girince</label>
+    <select id="a-kesme">
+      <option value="kolay">Hemen sussun</option>
+      <option value="normal">Net konuşursam sussun</option>
+      <option value="zor">Yüksek sesle konuşursam sussun (gürültülü ortam)</option>
+      <option value="kapali">Susmasın, yalnız düğmeyle dursun</option>
+    </select>
+  </div>
+  <div class="ayar">
+    <label for="a-bekleme">Ben susunca cevap vermesi</label>
+    <select id="a-bekleme">
+      <option value="6">Çabuk (0,6 saniye)</option>
+      <option value="8">Normal (0,8 saniye)</option>
+      <option value="13">Sabırlı (1,2 saniye)</option>
+    </select>
+  </div>
+  <div class="ayar">
+    <label for="a-mikrofon">Mikrofon</label>
+    <select id="a-mikrofon"><option value="">Tarayıcının seçtiği</option></select>
+    <p class="ipucu">Yeni görüşmede geçerli olur.</p>
+  </div>
+  <details class="ayar">
+    <summary>Gelişmiş: Ses Stüdyo</summary>
+    <button id="studyo" class="dugme" type="button" aria-pressed="false">Ses Stüdyo'ya bağlan</button>
+    <p id="studyo-durum" class="ipucu">Yedek ses kapalı</p>
+  </details>
+  <button id="a-sifirla" class="dugme" type="button">Varsayılana dön</button>
+</dialog>
 {% endblock %}

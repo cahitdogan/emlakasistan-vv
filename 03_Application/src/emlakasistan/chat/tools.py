@@ -3,6 +3,7 @@ okunacak cevabı şablondan kurar (son_cevap). Böylece kritik bilgi LLM tarafı
 import json
 from dataclasses import dataclass, field
 from datetime import date, datetime, time
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
@@ -97,8 +98,23 @@ class Baglam:
         return self.clock.now()
 
 
+FOTOLAR = Path(__file__).resolve().parents[1] / "web" / "static" / "ilanlar"
+TEMEL_ALANLAR = {"oda", "metrekare", "kat", "bina_yasi", "imar"}  # diğerleri konuşulunca ekrana gelir
+
+
 def kart(ilan: Ilan) -> dict:
-    return {"ilan_no": ilan.ilan_no, "tur": ilan.tur, "semt": ilan.semt, "fiyat": T.tl(ilan.fiyat)}
+    """Ekrandaki ilan sahnesi. Değerler veritabanından gelir; verisi olmayan alan gönderilmez."""
+    foto = FOTOLAR / f"{ilan.ilan_no}.jpg"
+    alanlar = [("oda", ilan.oda, "oda"), ("metrekare", f"{ilan.metrekare} m²", "alan"),
+               ("kat", None if ilan.kat is None else f"{ilan.kat}. kat", "konum"),
+               ("bina_yasi", None if ilan.bina_yasi is None else f"{ilan.bina_yasi} yaşında", "bina"),
+               ("imar", ilan.imar, "imar"), ("esya", ilan.esya, "eşya"),
+               ("aidat", T.tl(ilan.aidat) if ilan.aidat else None, "aidat"),
+               ("otopark", None if ilan.otopark is None else "var" if ilan.otopark else "yok", "otopark")]
+    return {"ilan_no": ilan.ilan_no, "tur": ilan.tur, "islem": ilan.islem, "semt": ilan.semt,
+            "fiyat": T.tl(ilan.fiyat), "foto": f"/static/ilanlar/{foto.name}" if foto.exists() else None,
+            "ozellikler": [{"alan": a, "deger": d, "etiket": e, "temel": a in TEMEL_ALANLAR}
+                           for a, d, e in alanlar if d]}
 
 
 def ilan_dict(ilan: Ilan) -> dict:
@@ -199,7 +215,7 @@ def ilan_bilgisi(b: Baglam, alanlar: list | None = None, ilan_no: Any = None) ->
     cevap = f"{ilan.ilan_no} numaralı ilan {', '.join(var)}." if var else ""
     if eksik:
         cevap = f"{cevap} {T.ILANDA_YOK}".strip()
-    return AracSonucu(degerler, cevap)
+    return AracSonucu(degerler, cevap, [kart(ilan)] if ilan.durum == "aktif" else [])
 
 
 # ------------------------------------------------------------------ randevu araçları (FR-07, FR-08, FR-14)

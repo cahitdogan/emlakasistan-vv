@@ -12,6 +12,8 @@ htmlcov/
 
 # Yerel veritabanı ve geçici dosyalar
 *.db
+*.db-wal
+*.db-shm
 *.sqlite3
 *.tmp*.html
 .DS_Store

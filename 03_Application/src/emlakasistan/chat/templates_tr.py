@@ -12,14 +12,18 @@ ANLASILAMADI = "Sizi anlayamadım, tekrar söyler misiniz?"
 DEVIR_ONERISI = ("Sizi anlamakta zorlanıyorum. İsterseniz görüşmeyi bir danışmanımıza aktarabilirim; "
                  "danışmanınız size döner.")
 TEKNIK_SORUN = "Özür dilerim, şu anda teknik bir sorun yaşıyorum. Lütfen biraz sonra tekrar deneyin."
+# Cevap hazırlanırken çalınan kısa sesler; transkripte yazılmaz. Son sıradaki, bekleme uzarsa söylenir.
+# Yeni söz eklemeden önce Ava ve Supertonic ile dinleyin: Ava "Hımm" ve "Hâlâ" sözlerini bozuk okuyor.
+DUSUNME_SESLERI = ("Hemen bakıyorum.", "Hemen kontrol ediyorum.", "Tabii, bakıyorum.", "Bir dakika lütfen.",
+                   "Kontrol etmem biraz sürdü, hemen söylüyorum.")
 GENEL_HATA = "Özür dilerim, bir sorun oluştu ve işleminizi tamamlayamadım. Lütfen tekrar deneyin."
 DEVIR_SONRASI = "Konunuzu danışmanımıza ilettim; danışmanınız size dönecek."
 ILANDA_YOK = "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm."
 
 
 def karsilama(ofis: str) -> str:
-    return (f"Merhaba, {ofis}'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. "
-            "Size nasıl yardımcı olabilirim?")
+    return (f"Merhaba, ben {ofis}'nin yapay zekâ asistanıyım; görüşmemiz yazıya dökülüyor. "
+            "Nasıl yardımcı olabilirim?")
 
 
 def tl(tutar: int) -> str:

@@ -5,9 +5,12 @@ import json
 import logging
 import wave
 
-from emlakasistan.adapters import FakeLLM, FakeSTT, FakeTTS, sessiz_wav
+import pytest
+
+from emlakasistan.adapters import Adapters, FakeLLM, FakeSTT, FakeTTS, sessiz_wav
 from emlakasistan.adapters.llm import LLMCevabi, LLMHatasi, ZamanAsimliLLM, arac
 from emlakasistan.adapters.stt import STTHatasi, STTSonucu
+from emlakasistan.chat.templates_tr import DUSUNME_SESLERI
 from emlakasistan.models import Musteri, Randevu, RandevuDilimi
 from emlakasistan.services import randevu_service
 from tests.yardimci import G, dt
@@ -271,3 +274,34 @@ def test_TC_I_22_stt_hatasinda_ozur_seslendirilir_ve_transkripte_yazilir(app, cl
     assert r.json()["ses"] is not None
     tr = client.get(f"/api/gorusme/{gid}").json()["transkript"]
     assert tr[-1]["konusan"] == "asistan" and "teknik bir sorun" in tr[-1]["metin"]
+
+
+@pytest.mark.parametrize(("sorgu", "gemini_kurulu", "beklenen"), [
+    ("?zeka=gemini", True, "gemini"), ("?zeka=groq", True, "groq"), ("", True, "groq"), ("?zeka=gemini", False, "groq"),
+])
+def test_ses_ayarindaki_zeka_secimi(client, adapters, sorgu, gemini_kurulu, beklenen):
+    adapters.llm = FakeLLM([LLMCevabi(metin="Size groq ile yardımcı oluyorum.")])
+    if gemini_kurulu:
+        adapters.gemini_once = Adapters(
+            llm=FakeLLM([LLMCevabi(metin="Size gemini ile yardımcı oluyorum.")]), stt=adapters.stt, tts=adapters.tts)
+    gid = client.post("/api/gorusme").json()["gorusme_id"]
+    r = client.post(f"/api/gorusme/{gid}/metin{sorgu}", json={"metin": "Bana biraz yardım eder misiniz"})
+    assert beklenen in r.json()["cevap"]
+
+
+def test_dusunme_sesleri(client, adapters):
+    assert client.get("/api/sesler").json()["dusunme_sesi"] == len(DUSUNME_SESLERI)
+    r = client.get("/api/dusunme-sesi/1?ses=f1&hiz=1.1")
+    assert (r.status_code, r.headers["content-type"], r.content[:4]) == (200, "audio/wav", b"RIFF")
+    assert adapters.tts.metinler[-1] == DUSUNME_SESLERI[1]
+    assert client.get(f"/api/dusunme-sesi/{len(DUSUNME_SESLERI)}").status_code == 404
+    adapters.tts = FakeTTS(hata=True)
+    assert client.get("/api/dusunme-sesi/0").status_code == 503
+
+
+def test_dusunme_sesinin_yankisi_musteri_sozu_sayilmaz(client, adapters):
+    adapters.stt = FakeSTT([STTSonucu("Hemen bakıyorum", 0.9)])
+    gid = client.post("/api/gorusme").json()["gorusme_id"]
+    r = client.post(f"/api/gorusme/{gid}/ses", files={"ses": ("a.wav", sessiz_wav(1.0), "audio/wav")},
+                    data={"kesme": "true"})
+    assert r.json() == {"yok_say": True}

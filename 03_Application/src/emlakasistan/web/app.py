@@ -1,6 +1,7 @@
 """Uygulama fabrikası. Saat, veritabanı ve dış servisler parametreyle verilebilir; testler sahtelerini geçirir."""
 import logging
 import secrets
+import threading
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -78,6 +79,10 @@ def create_app(settings: Settings | None = None, *, clock: Clock | None = None, 
     if adapters is None:
         from ..adapters import build_adapters
         adapters = build_adapters(settings)
+        if settings.services != "fake":  # pragma: gercek-servis
+            from ..chat import templates_tr as T
+            threading.Thread(target=adapters.tts.isit, daemon=True, args=([
+                T.karsilama(settings.office_name), T.ANLASILAMADI, T.TEKNIK_SORUN, *T.DUSUNME_SESLERI],)).start()
     app.state.adapters = adapters
 
     app.add_middleware(SessionMiddleware, secret_key=settings.secret_key or secrets.token_hex(32),
