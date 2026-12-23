@@ -8,10 +8,11 @@
 
   function durum(metin, sinif) { const d = $("durum"); d.textContent = metin; d.className = "durum " + (sinif || ""); }
   // ---- Ses ayarları: tarayıcıda saklanır, panelden değişir
-  const VARSAYILAN = { ses: "", hiz: 1, duzey: 100, kapali: false, kesme: "normal", bekleme: 8, mikrofon: "" };
+  const VARSAYILAN = { zeka: "groq", dusunme: true, ses: "", hiz: 1, duzey: 100, kapali: false, kesme: "normal", bekleme: 8, mikrofon: "" };
   const KESME = { kolay: [0.75, 2], normal: [0.85, 3], zor: [0.93, 5], kapali: [2, 1] };  // [eşik, art arda çerçeve (96 ms)]
   let ayar = { ...VARSAYILAN };
   try { ayar = { ...ayar, ...JSON.parse(localStorage.getItem("ea-ses") || "{}") }; } catch { /* bozuk kayıt: varsayılan */ }
+  if (ayar.zeka !== "gemini") ayar.zeka = "groq";
   if (!KESME[ayar.kesme]) ayar.kesme = VARSAYILAN.kesme;
   const sesSorgusu = () => `ses=${encodeURIComponent(ayar.ses)}&hiz=${ayar.hiz}`;
 
@@ -161,14 +162,50 @@
     return ses;
   }
 
+  // ---- Düşünme sesleri: cevap gecikirse "bir saniye" gibi kısa bir söz. Görüşme başında indirilir, baştaki ve
+  // sondaki sessizlik ölçülüp atlanır; cevap hazır olunca söz bitmeden kesilmez.
+  const DUSUNME_MS = 500, DUSUNME_UZUN_MS = 4500;
+  let dusunmeler = [], dusunmeAnahtari = "", dusunen = null, dusunmeSaatleri = [], sonDusunme = -1, dusunmeyeDenk = false;
+  async function dusunmeleriYukle() {
+    if (!ayar.dusunme || ayar.kapali || !dusunmeSayisi || dusunmeAnahtari === sesSorgusu()) return;
+    const anahtar = dusunmeAnahtari = sesSorgusu(), liste = []; dusunmeler = liste;
+    const ctx = new OfflineAudioContext(1, 1, 44100);
+    for (let i = 0; i < dusunmeSayisi && dusunmeAnahtari === anahtar; i++) {
+      try {
+        const y = await fetch(`/api/dusunme-sesi/${i}?${anahtar}`); if (!y.ok) continue;
+        const veri = await y.blob(), t = await ctx.decodeAudioData(await veri.arrayBuffer()), x = t.getChannelData(0);
+        let bas = 0, son = x.length - 1; while (bas < son && Math.abs(x[bas]) < 0.01) bas++; while (son > bas && Math.abs(x[son]) < 0.01) son--;
+        liste[i] = { url: URL.createObjectURL(veri), bas: Math.max(0, bas / t.sampleRate - 0.03), son: son / t.sampleRate + 0.08 };
+      } catch (e) { console.warn("Düşünme sesi", i, e); }
+    }
+  }
+  function dusunmeSoyle(i) {
+    const d = dusunmeler[i]; if (!d || !acik || !mesgul || calan || dusunen || konusan || ayar.kapali || !ayar.dusunme) return;
+    const s = new Audio(d.url); let bitir; s.currentTime = d.bas; s.volume = ayar.duzey / 100;
+    dusunen = { ses: s, bitti: new Promise((r) => { bitir = r; }), dur() { s.pause(); clearTimeout(this.saat); if (dusunen === this) dusunen = null; bitir(); } };
+    const bu = dusunen; bu.saat = setTimeout(() => bu.dur(), 4000);  // çalma hiç başlamazsa cevap bekletilmez
+    s.onplaying = () => { clearTimeout(bu.saat); bu.saat = setTimeout(() => bu.dur(), (d.son - d.bas) * 1000); };
+    s.onerror = () => bu.dur(); s.play().catch(() => bu.dur());
+  }
+  function dusunmeBaslat() {
+    dusunmeBitir();
+    const kisa = dusunmeler.slice(0, -1).map((d, i) => d && i !== sonDusunme ? i : -1).filter((i) => i >= 0);
+    if (!kisa.length) return;
+    const i = kisa[Math.floor(Math.random() * kisa.length)];
+    dusunmeSaatleri = [setTimeout(() => { sonDusunme = i; dusunmeSoyle(i); }, DUSUNME_MS), setTimeout(() => dusunmeSoyle(dusunmeSayisi - 1), DUSUNME_UZUN_MS)];
+  }
+  function dusunmeBitir() { dusunmeSaatleri.forEach(clearTimeout); dusunmeSaatleri = []; }  // çalan söz tamamlanır
+  function dusunmeKes() { dusunmeBitir(); if (dusunen) dusunen.dur(); }
+
   function cal(ses) {  // ses bitince, kesilince veya susturulunca true; çalınamazsa false
     return new Promise((bitti) => {
       const kapat = (sonuc) => { if (calan === ses) calan = null; bitti(sonuc); };
       ses.kapat = kapat; ses.onended = () => kapat(true); ses.onerror = () => kapat(false);
       calan = ses; $("sustur").disabled = false; if ("volume" in ses) ses.volume = ayar.duzey / 100;
       const basladi = () => { if (calan === ses) { durum("Konuşuyor", "konusuyor"); kanitIzle(ses); } };
-      if (ses instanceof Audio) ses.onplaying = basladi; else basladi();
-      Promise.resolve(ses.play()).catch((e) => { if (calan === ses && e.name !== "AbortError") kapat(false); });
+      if (ses instanceof Audio) ses.onplaying = basladi; else if (dusunen) dusunen.bitti.then(basladi); else basladi();
+      const baslat = () => Promise.resolve(ses.play()).catch((e) => { if (calan === ses && e.name !== "AbortError") kapat(false); });
+      if (dusunen) dusunen.bitti.then(() => { if (calan === ses) baslat(); }); else baslat();
     });
   }
 
@@ -180,13 +217,15 @@
   }
 
   function sustur() {  // okumayı bitirir, sürdürülmez
-    kesilen = null; okumaNo++;
+    kesilen = null; okumaNo++; dusunmeKes();
     if (calan) { const s = calan; s.pause(); s.kapat(true); }
     $("sustur").disabled = true;
   }
 
   function sozKes() {  // müşteri araya girdi: duraklat, yanlış alarmsa sozuSurdur() kaldığı yerden devam eder
-    const s = calan; s.pause(); s.kapat(true);
+    dusunmeKes(); dusunmeyeDenk = false;
+    const s = calan; if (!s) return;
+    s.pause(); s.kapat(true);
     kesilen = s instanceof Audio ? s : null; durum("Dinliyor", "dinliyor");
   }
 
@@ -221,7 +260,7 @@
     try { veri = await yanit.json(); } catch { veri = {}; }
     if (veri.yok_say) mesgul = false;
     if (veri.yok_say) return okunmayan ? okunmayaniOku() : sozuSurdur();
-    okunmayan = null;
+    okunmayan = null; dusunmeBitir();
     // 422: kısa/uzun/bozuk kayıt (Y-15) — müşteriye tekrar söylemesi söylenir
     const cevap = yanit.ok ? veri.cevap
       : yanit.status === 422 ? "Sizi duyamadım, tekrar söyler misiniz?" : (veri.mesaj || "Bir sorun oluştu.");
@@ -229,7 +268,8 @@
     kanitIsi = kanitBaslat(veri); kartlar(veri.kartlar); yaz("asistan", cevap, veri.kanit);
     const bitti = veri.durum === "Bitti" || veri.durum === "Kapandı";
     mesgul = false;
-    if (sirada && !bitti) { const s = sirada; sirada = null; return gonder(s); }
+    // Düşünürken gelen söz gürültü ya da yankı çıkarsa bu cevap yine okunur
+    if (sirada && !bitti) { const s = sirada; sirada = null; okunmayan = [cevap, yanit.ok]; return gonder(s); }
     // Telefon söylerken rakam grupları arasında duraklanır; diğer cevaplarda daha çabuk karşılık verilir
     if (vad) vad.setOptions({ redemptionFrames: bekleme(cevap) });
     if (konusan && !bitti) { okunmayan = [cevap, yanit.ok]; return; }
@@ -244,24 +284,25 @@
     if (acik && !mesgul) { await oku(...o); dinle(); }
   }
 
-  async function turGonder(yol, secenek) {
+  async function turGonder(yol, secenek, sozKesildi) {
     mesgul = true; durum("Düşünüyor", "dusunuyor");
+    if (!sozKesildi) dusunmeBaslat();  // söz kesme yanlış alarm çıkabilir, o turda ses çıkarılmaz
     if (yedek) yedek.aktif = false;
     const no = gorusmeId;
     try {
-      const yanit = await fetch(`/api/gorusme/${no}/${yol}?akis=1`, { method: "POST", ...secenek });
+      const yanit = await fetch(`/api/gorusme/${no}/${yol}?akis=1&zeka=${ayar.zeka}`, { method: "POST", ...secenek });
       if (!acik || no !== gorusmeId) return;
       await isle(yanit);
     } catch (e) { console.warn(e); yaz("asistan", "Bağlantı sorunu oluştu, tekrar dener misiniz?"); }
-    finally { if (no === gorusmeId) { mesgul = false; dinle(); } }
+    finally { if (no === gorusmeId) { dusunmeBitir(); mesgul = false; dinle(); } }
   }
 
   function gonder(ornekler) {
     if (!acik || micKapali || calan) return;  // calan: söz kesecek kadar güçlü değildi, gürültü say
     if (mesgul) { sirada = sirada ? birlestir(sirada, ornekler) : ornekler; return; }
-    const form = new FormData(); form.append("ses", wav(ornekler), "tur.wav"); form.append("kesme", String(kesmeli || !!okunmayan));
+    const form = new FormData(); form.append("ses", wav(ornekler), "tur.wav"); const kesme = kesmeli || !!okunmayan; form.append("kesme", String(kesme));
     kesmeli = false;
-    return turGonder("ses", { body: form });
+    return turGonder("ses", { body: form }, kesme);
   }
   function birlestir(a, b) { const c = new Float32Array(a.length + b.length); c.set(a); c.set(b, a.length); return c; }
 
@@ -278,7 +319,7 @@
   }
 
   // Söz kesme: asistan konuşurken art arda birkaç çerçeve belirgin konuşma (KESME, ses ayarlarından)
-  let ustUste = 0;
+  let ustUste = 0, artan = 0;
   async function vadKur() {
     if (!window.vad || !window.vad.MicVAD) return;
     const bu = akis;
@@ -289,16 +330,22 @@
         baseAssetPath: "https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.24/dist/",
         onnxWASMBasePath: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/",
         onFrameProcessed: (p) => {
-          ustUste = calan && p.isSpeech > KESME[ayar.kesme][0] ? ustUste + 1 : 0;
+          ustUste = (calan || dusunen) && p.isSpeech > KESME[ayar.kesme][0] ? ustUste + 1 : 0;
           if (ustUste >= KESME[ayar.kesme][1]) { ustUste = 0; kesmeli = true; sozKes(); }
+          // "bir saniye" bittiği hâlde konuşma sürüyorsa yankı değil, müşteridir
+          if (dusunmeyeDenk && !dusunen && p.isSpeech > 0.6 && ++artan >= 3) { dusunmeyeDenk = false; kesmeli = true; }
         },
-        onSpeechStart: () => { konusan = true; },
+        onSpeechStart: () => { konusan = true; dusunmeyeDenk = !!dusunen; artan = 0; },
         onVADMisfire: () => {
           konusan = false;
           if (okunmayan) return okunmayaniOku();
           if (kesmeli) { kesmeli = false; sozuSurdur(); }
         },
-        onSpeechEnd: (ornekler) => { konusan = false; gonder(ornekler); },
+        onSpeechEnd: (ornekler) => {
+          konusan = false;
+          if (dusunmeyeDenk) { dusunmeyeDenk = false; return okunmayan && okunmayaniOku(); }  // "bir saniye" sözünün yankısı
+          gonder(ornekler);
+        },
       });
       if (!acik || bu !== akis) { v.destroy(); return; }
       vad = v;
@@ -347,7 +394,7 @@
     if (secili) sor(secili);
     durum("Bağlanıyor", "dusunuyor");
     acik = true; mesgul = false; sirada = null; okunmayan = null; kesmeli = false; micKapali = false; mikrofonGoster();
-    const vadHazir = vadKur();
+    const vadHazir = vadKur(); dusunmeleriYukle();
     let veri;
     try { veri = await (await fetch("/api/gorusme?akis=1", { method: "POST" })).json(); }
     catch { bitir(false); return durum("Sunucuya bağlanılamadı"); }
@@ -389,11 +436,15 @@
   }
 
   // ---- Ses ayarları paneli
-  let sesler = [];
+  let sesler = [], kalan = {}, dusunmeSayisi = 0;
   function ayarGoster() {
     $("a-ses").value = ayar.ses; $("a-hiz").value = ayar.hiz; $("a-duzey").value = ayar.duzey; $("ses-kapali").checked = ayar.kapali;
     $("a-kesme").value = ayar.kesme; $("a-bekleme").value = String(ayar.bekleme); $("a-mikrofon").value = ayar.mikrofon;
     $("a-hiz-deger").textContent = ayar.hiz.toFixed(2).replace(".", ",") + " kat"; $("a-duzey-deger").textContent = "%" + ayar.duzey;
+    $("a-zeka").value = ayar.zeka; $("a-dusunme").checked = ayar.dusunme;
+    const haklar = [["anlama", kalan.anlama], ["cevap", kalan.cevap]].filter((x) => x[1] !== undefined).map((x) => x.join(" "));
+    $("a-zeka-not").textContent = ayar.zeka === "gemini" ? "Konuşma kaydı ve yazılar Google'a gider. Gemini çalışmazsa Groq'a geçilir."
+      : "Konuşma kaydı ve yazılar Groq'a gider. Groq çalışmazsa Gemini'ye geçilir." + (haklar.length ? ` Groq'ta bugün kalan istek: ${haklar.join(", ")}.` : "");
     const s = sesler.find((x) => x.id === ayar.ses);
     $("a-ses-not").textContent = !s ? "" : s.yerel ? "Bu bilgisayarda üretilir, cevap metni internete gitmez."
       : "Cevap metni seslendirme için internete gider. Bağlantı koparsa yerel sese geçilir.";
@@ -405,10 +456,13 @@
     if (calan instanceof Audio) calan.volume = ayar.duzey / 100;
     if (vad) vad.setOptions({ redemptionFrames: ayar.bekleme });
     if (ayar.kapali) sustur();
+    if (!ayar.dusunme) dusunmeKes();
+    if (acik) dusunmeleriYukle();
   }
   async function sesleriYukle() {
     try {
       const v = await (await fetch("/api/sesler")).json(); sesler = v.sesler; VARSAYILAN.ses = v.varsayilan;
+      dusunmeSayisi = v.dusunme_sesi; kalan = v.kalan; $("a-zeka-alani").hidden = !v.gemini;
       if (!sesler.some((s) => s.id === ayar.ses)) ayar.ses = v.varsayilan;
       for (const [yerel, ad] of [[false, "En doğal (internet ister)"], [true, "İnternetsiz çalışan"]]) {
         const g = oge("optgroup"); g.label = ad;
@@ -417,6 +471,9 @@
       }
     } catch (e) { console.warn("Ses listesi alınamadı", e); }
     ayarGoster();
+  }
+  async function kalanYenile() {
+    try { kalan = (await (await fetch("/api/sesler")).json()).kalan; ayarGoster(); } catch { /* eski bilgi kalır */ }
   }
   async function mikrofonlar() {  // adlar yalnız izin verildikten sonra görünür
     try {
@@ -437,7 +494,7 @@
   }
   function panel(ac) {
     if (ac === $("ayarlar").open) return;
-    if (ac) { $("ayarlar").show(); mikrofonlar(); } else { ornekDurdur(); $("ayarlar").close(); $("ayar-ac").focus(); }
+    if (ac) { $("ayarlar").show(); mikrofonlar(); kalanYenile(); } else { ornekDurdur(); $("ayarlar").close(); $("ayar-ac").focus(); }
     $("ayar-ac").setAttribute("aria-expanded", String(ac));
   }
 
@@ -447,6 +504,8 @@
     $("ayar-bitti").addEventListener("click", () => panel(false));
     $("a-dinle").addEventListener("click", ornekCal);
     $("a-ses").addEventListener("change", (e) => { ornekDurdur(); ayarla({ ses: e.target.value }); });
+    $("a-dusunme").addEventListener("change", (e) => ayarla({ dusunme: e.target.checked }));
+    $("a-zeka").addEventListener("change", (e) => ayarla({ zeka: e.target.value }));
     $("a-hiz").addEventListener("input", (e) => ayarla({ hiz: Number(e.target.value) }));
     $("a-duzey").addEventListener("input", (e) => { ayarla({ duzey: Number(e.target.value) }); if (ornek) ornek.volume = ayar.duzey / 100; });
     $("a-kesme").addEventListener("change", (e) => ayarla({ kesme: e.target.value }));

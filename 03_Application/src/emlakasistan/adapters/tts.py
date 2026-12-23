@@ -307,8 +307,8 @@ class SesSecici:
     def akis(self, metin: str, ses: str | None = None, hiz: float = 1.0) -> Iterator[bytes]:
         return self.zincir(ses, hiz).akis(metin)
 
-    def sentezle(self, metin: str) -> bytes:
-        return self.zincir().sentezle(metin)
+    def sentezle(self, metin: str, ses: str | None = None, hiz: float = 1.0) -> bytes:
+        return self.zincir(ses, hiz).sentezle(metin)
 
     def isit(self, cumleler: list[str]) -> None:  # pragma: gercek-servis
         """Açılışta arka planda: sık cümleler önbelleğe alınır, yerel model belleğe yüklenir."""
@@ -347,7 +347,7 @@ class FakeTTS:
     def akis(self, metin: str, ses: str | None = None, hiz: float = 1.0) -> Iterator[bytes]:
         yield self.sentezle(metin)
 
-    def sentezle(self, metin: str) -> bytes:
+    def sentezle(self, metin: str, ses: str | None = None, hiz: float = 1.0) -> bytes:
         self.metinler.append(metin)
         if self.hata:
             raise TTSHatasi("sahte TTS hatası")

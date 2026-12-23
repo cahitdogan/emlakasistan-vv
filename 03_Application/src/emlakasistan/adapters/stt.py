@@ -1,10 +1,13 @@
 """Konuşma tanıma. Groq Whisper (verbose_json ile güven değeri) ve testler için sahte sürüm (FR-15, Y-13)."""
+import base64
 import logging
 import math
 from dataclasses import dataclass
 from typing import Protocol
 
 import httpx
+
+from .yedek import YedekZinciri, kalan_yaz
 
 # Whisper'ın yazımı yönlendirmesi için alan sözlüğü (Technical_Decisions 4.2)
 # Örnek müşteri cümleleri biçimindedir: Whisper sayı, saat ve telefon yazımını kelime listesinden değil örnekten alır.
@@ -68,10 +71,47 @@ class GroqWhisperSTT:
                            data={"model": model, "language": "tr", "response_format": "verbose_json",
                                  "prompt": ALAN_SOZLUGU, "temperature": "0"})
             r.raise_for_status()
+            kalan_yaz("anlama", r.headers)
             metin, guven = guven_hesapla(r.json().get("segments") or [])
         except (httpx.HTTPError, ValueError) as e:
             raise STTHatasi(str(e)) from e
         return STTSonucu(metin=metin, guven=guven)
+
+
+class GeminiSTT:
+    """Groq'a ulaşılamadığında kullanılır. Gemini güven değeri vermez; metin geldiyse sabit GUVEN kullanılır."""
+
+    GUVEN = 0.7
+    YONERGE = ("Bu telefon kaydındaki Türkçe konuşmayı aynen yazıya dök. Soruya cevap verme, yorum ekleme. "
+               "Anlaşılır konuşma yoksa yalnızca YOK yaz. Yazım örneği (kayıtta geçmiyorsa yazma): ")
+
+    def __init__(self, base_url: str, api_key: str, model: str, timeout_s: float = 15):
+        self.url = f"{base_url.rstrip('/')}/models/{model}:generateContent"
+        self.api_key, self.timeout_s = api_key, timeout_s
+
+    def tani(self, wav: bytes) -> STTSonucu:
+        govde = {"contents": [{"parts": [
+                    {"text": self.YONERGE + ALAN_SOZLUGU},
+                    {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav).decode()}}]}],
+                 "generationConfig": {"temperature": 0, "maxOutputTokens": 1000,
+                                      "thinkingConfig": {"thinkingLevel": "minimal"}}}
+        try:
+            r = httpx.post(self.url, json=govde, timeout=self.timeout_s, headers={"x-goog-api-key": self.api_key})
+            r.raise_for_status()
+            parcalar = r.json()["candidates"][0]["content"].get("parts") or []
+        except (httpx.HTTPError, KeyError, IndexError, ValueError) as e:
+            raise STTHatasi(str(e)) from e
+        metin = " ".join(p.get("text", "").strip() for p in parcalar if not p.get("thought")).strip()
+        if not metin or metin.strip(".").upper() == "YOK":
+            return STTSonucu("", 0.0)
+        return STTSonucu(metin, self.GUVEN)
+
+
+class YedekliSTT(YedekZinciri):
+    """Servisleri sırayla dener; hepsi hata verirse son hatayı iletir."""
+
+    def tani(self, wav: bytes) -> STTSonucu:
+        return self._dene(lambda stt: stt.tani(wav), STTHatasi)
 
 
 class FakeSTT:

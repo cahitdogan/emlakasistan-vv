@@ -13,9 +13,11 @@ from sqlalchemy.orm import Session
 from ..adapters import b64, wav_suresi
 from ..adapters.stt import STTHatasi
 from ..adapters.tts import SESLER, ButunSes, okunus
+from ..adapters.yedek import KALAN
 from ..chat.conversation import Asistan, TurSonucu
 from ..chat.kanit import kanitlar
 from ..chat.normalize import stt_guveni, stt_temizle, yanki_mi
+from ..chat.templates_tr import DUSUNME_SESLERI
 from ..chat.tools import kart
 from ..clock import Clock
 from ..domain.validation import SES_MAX_SN, GirdiHatasi, metin_dogrula, ses_dogrula
@@ -30,7 +32,11 @@ SES_MAX_BAYT = 4 * 1024 * 1024  # 60 sn 16 kHz mono 16 bit ≈ 1,9 MB
 
 def asistan(request: Request, session: Session = Depends(get_session), clock: Clock = Depends(get_clock)) -> Asistan:
     # ?akis=1: cevap metni hemen döner, ses /son-ses uç noktasından üretilirken çalınır (NFR-02)
-    return Asistan(session, clock, request.app.state.adapters, request.app.state.settings,
+    # ?zeka=gemini: ses ayarlarındaki seçim; Gemini kurulu değilse normal sıra geçerlidir
+    adapters = request.app.state.adapters
+    if request.query_params.get("zeka") == "gemini":
+        adapters = adapters.gemini_once or adapters
+    return Asistan(session, clock, adapters, request.app.state.settings,
                    sesli=request.query_params.get("akis") != "1")
 
 
@@ -98,7 +104,7 @@ def ses_turu(gorusme_id: str, ses: UploadFile = File(...), kesme: bool = Form(Fa
         return _json(gorusme_id, a.teknik_sorun_turu(gorusme_id))
     stt_ms = (time.perf_counter() - baslangic) * 1000
     metin = stt_temizle(tanima.metin)
-    if kesme and (not metin or yanki_mi(metin, _son_cevap(g))):
+    if kesme and (not metin or any(yanki_mi(metin, m) for m in (_son_cevap(g), *DUSUNME_SESLERI))):
         return {"yok_say": True}  # gürültü veya asistanın hoparlörden duyulan kendi sesi: ekran okumayı sürdürür
     s = a.tur(gorusme_id, metin, guven=stt_guveni(metin, tanima.guven, a.settings.stt_min_confidence))
     s.taninan = metin
@@ -142,9 +148,25 @@ SES_ORNEGI = "Merhaba! Çünür'deki daire 3+1, 125 metrekare ve fiyatı 3.200.0
 @router.get("/api/sesler")
 def sesler(request: Request):
     """Ses ayarları panelindeki seçenekler."""
-    return {"varsayilan": request.app.state.settings.voice,
+    return {"varsayilan": request.app.state.settings.voice, "kalan": KALAN,
+            "dusunme_sesi": len(DUSUNME_SESLERI),
+            "gemini": request.app.state.adapters.gemini_once is not None,
             "sesler": [{"id": k, "ad": s.ad, "cinsiyet": s.cinsiyet, "yerel": s.motor == "yerel"}
                        for k, s in SESLER.items()]}
+
+
+@router.get("/api/dusunme-sesi/{sira}")
+def dusunme_sesi(request: Request, sira: int, ses: str = "", hiz: float = 1.0):
+    """Ekran bunları görüşme başlarken indirir; bekleme anında sunucuya gidilmez."""
+    if not 0 <= sira < len(DUSUNME_SESLERI):
+        return JSONResponse({"kod": "SES_YOK", "mesaj": "Böyle bir ses yok."}, status_code=404)
+    try:
+        veri = request.app.state.adapters.tts.sentezle(DUSUNME_SESLERI[sira], ses, hiz)
+    except Exception as e:  # NFR-07: bu ses olmadan da görüşme sürer
+        log.warning("Düşünme sesi: %s", e)
+        return JSONResponse({"kod": "SES_YOK", "mesaj": "Ses üretilemedi."}, status_code=503)
+    return Response(veri, media_type="audio/wav" if veri[:4] == b"RIFF" else "audio/mpeg",
+                    headers={"Cache-Control": "no-store"})
 
 
 @router.get("/api/ses-ornek")

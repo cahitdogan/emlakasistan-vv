@@ -4,14 +4,16 @@ Test_Cases.xlsx'te henüz ID'leri yoktur; katalog güncellenince adları TC-U-�
 """
 import time
 
+import httpx
 import pytest
 
-from emlakasistan.adapters import FakeSTT, sessiz_wav
-from emlakasistan.adapters.llm import KotaDoldu, LLMCevabi, LLMHatasi, OpenAICompatibleLLM
-from emlakasistan.adapters.stt import GroqWhisperSTT, STTHatasi, STTSonucu
+from emlakasistan.adapters import FakeLLM, FakeSTT, build_adapters, sessiz_wav, yedek
+from emlakasistan.adapters.llm import GeminiLLM, KotaDoldu, LLMCevabi, LLMHatasi, OpenAICompatibleLLM, YedekliLLM
+from emlakasistan.adapters.stt import GeminiSTT, GroqWhisperSTT, STTHatasi, STTSonucu, YedekliSTT
 from emlakasistan.adapters.tts import SesSecici, TTSHatasi, YedekliTTS, okunus
 from emlakasistan.chat.kanit import kanitlar
 from emlakasistan.chat.normalize import normallestir, stt_guveni, stt_temizle, yanki_mi
+from emlakasistan.config import Settings
 
 
 @pytest.mark.parametrize(("whisper", "beklenen"), [
@@ -267,3 +269,80 @@ def test_ana_sayfa_ilanlari_ve_sesli_gorusmeyi_gosterir(client, session):
     assert s.index('id="ilanlar"') < s.index('id="sesli"') and 'data-tema="vitrin"' in s and 'class="temalar"' not in s
     assert 'data-tema="gol"' in client.get("/?tema=gol").text
     assert 'data-tema="vitrin"' in client.get("/?tema=<script>").text
+
+
+def test_groq_calismazsa_gemini_cevaplar():
+    llm = YedekliLLM([FakeLLM([LLMHatasi("bağlantı yok")]), FakeLLM([LLMCevabi(metin="4. katta")])])
+    assert llm.tamamla([], []).metin == "4. katta"
+    stt = YedekliSTT([FakeSTT([STTHatasi("bağlantı yok")]), FakeSTT([STTSonucu("merhaba", 0.7)])])
+    assert stt.tani(b"").metin == "merhaba"
+
+
+def test_groq_calisiyorsa_gemini_cagrilmaz():
+    yedek = FakeLLM()
+    assert YedekliLLM([FakeLLM([LLMCevabi(metin="ana")]), yedek]).tamamla([], []).metin == "ana"
+    assert yedek.cagrilar == []
+
+
+def test_calismayan_servis_bir_sure_atlanir(monkeypatch):
+    ana, yedek = FakeLLM([LLMHatasi("bağlantı yok")]), FakeLLM()
+    llm = YedekliLLM([ana, yedek])
+    llm.tamamla([], [])
+    llm.tamamla([], [])
+    assert (len(ana.cagrilar), len(yedek.cagrilar)) == (1, 2)
+    monkeypatch.setattr(YedekliLLM, "ATLAMA_SN", -1)
+    llm._atla = [0.0, 0.0]
+    llm.tamamla([], [])
+    assert len(ana.cagrilar) == 2
+
+
+def test_butun_servisler_hata_verirse_hata_iletilir():
+    with pytest.raises(LLMHatasi, match="ikinci"):
+        YedekliLLM([FakeLLM([LLMHatasi("ilk")]), FakeLLM([LLMHatasi("ikinci")])]).tamamla([], [])
+    with pytest.raises(STTHatasi, match="ikinci"):
+        YedekliSTT([FakeSTT([STTHatasi("ilk")]), FakeSTT([STTHatasi("ikinci")])]).tani(b"")
+
+
+def test_gemini_istegi_arac_cagrisini_imzalar_ve_gecmisi_degistirmez():
+    mesajlar = [{"role": "user", "content": "x"}, {"role": "assistant", "tool_calls": [{"id": "1"}]}]
+    govde = GeminiLLM("u", "k", "m")._govde(mesajlar, [], "m")
+    assert govde["messages"][1]["tool_calls"][0]["extra_content"] == GeminiLLM.IMZA
+    assert mesajlar[1]["tool_calls"] == [{"id": "1"}]
+
+
+@pytest.mark.parametrize(("yanit", "beklenen"), [
+    ("Kaçıncı katta?", STTSonucu("Kaçıncı katta?", GeminiSTT.GUVEN)), ("YOK", STTSonucu("", 0.0)),
+    ("", STTSonucu("", 0.0)),
+])
+def test_gemini_stt_cevabi(monkeypatch, yanit, beklenen):
+    govde = {"candidates": [{"content": {"parts": [{"text": yanit}]}}]}
+    monkeypatch.setattr(httpx, "post", lambda url, **_: httpx.Response(
+        200, json=govde, request=httpx.Request("POST", url)))
+    assert GeminiSTT("https://g", "k", "m").tani(b"wav") == beklenen
+
+
+@pytest.mark.parametrize("yanit", [(402, {"error": {}}), (200, {"candidates": []})])
+def test_gemini_stt_hatasi(monkeypatch, yanit):
+    monkeypatch.setattr(httpx, "post", lambda url, **_: httpx.Response(
+        yanit[0], json=yanit[1], request=httpx.Request("POST", url)))
+    with pytest.raises(STTHatasi):
+        GeminiSTT("https://g", "k", "m").tani(b"wav")
+
+
+@pytest.mark.parametrize(("anahtar", "yedekli"), [("", False), ("k", True)])
+def test_gemini_yedegi_yalnizca_anahtar_varsa_kurulur(anahtar, yedekli):
+    a = build_adapters(Settings(services="gercek", groq_api_key="g", llm_api_key="g", gemini_api_key=anahtar))
+    assert isinstance(a.stt, YedekliSTT) is yedekli
+    assert isinstance(a.llm.ic, YedekliLLM) is yedekli
+    assert (a.gemini_once is not None) is yedekli
+    if yedekli:
+        assert isinstance(a.stt.zincir[0], GroqWhisperSTT)
+        assert isinstance(a.gemini_once.stt.zincir[0], GeminiSTT)
+        assert isinstance(a.gemini_once.llm.ic.zincir[0], GeminiLLM)
+
+
+def test_kalan_istek_groq_basligindan_okunur(monkeypatch):
+    monkeypatch.setattr(yedek, "KALAN", {})
+    yedek.kalan_yaz("cevap", {"x-ratelimit-remaining-requests": "58"})
+    yedek.kalan_yaz("anlama", {})
+    assert yedek.KALAN == {"cevap": 58}

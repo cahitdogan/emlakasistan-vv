@@ -82,7 +82,7 @@ def create_app(settings: Settings | None = None, *, clock: Clock | None = None, 
         if settings.services != "fake":  # pragma: gercek-servis
             from ..chat import templates_tr as T
             threading.Thread(target=adapters.tts.isit, daemon=True, args=([
-                T.karsilama(settings.office_name), T.ANLASILAMADI, T.TEKNIK_SORUN],)).start()
+                T.karsilama(settings.office_name), T.ANLASILAMADI, T.TEKNIK_SORUN, *T.DUSUNME_SESLERI],)).start()
     app.state.adapters = adapters
 
     app.add_middleware(SessionMiddleware, secret_key=settings.secret_key or secrets.token_hex(32),

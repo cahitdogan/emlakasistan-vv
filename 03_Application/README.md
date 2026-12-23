@@ -20,6 +20,7 @@ python -m emlakasistan             # http://127.0.0.1:8000  (görüşme ekranı)
 
 - `SERVISLER=fake` iken dış servis kullanılmaz; sesli görüşme denenemez ama panel ve API çalışır.
 - Sesli görüşme için `SERVISLER=gercek` ve Groq API anahtarı (`GROQ_API_KEY`, ücretsiz, kredi kartı istemez) gerekir.
+- İsteğe bağlı `GEMINI_API_KEY` yazılırsa Groq çalışmadığında konuşma tanıma ve cevap Gemini'ye geçer (`GEMINI_MODEL`, varsayılan `gemini-3.1-flash-lite`).
 - Ses: `pip install -e ".[tts]"`. Varsayılan ses `.env` içindeki `SES=ava` (Microsoft nöral ses; cevap metni internete
   gider). 1 saniyede hazır olmazsa bilgisayarda çalışan Supertonic sesi de başlar, hangisi önce hazırsa o okunur; ikisi de
   yoksa Piper'a, sonra tarayıcı sesine düşülür. Metin hiç dışarı çıkmasın isteniyorsa `SES=f1`.

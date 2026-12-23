@@ -169,6 +169,8 @@ def yanki_mi(duyulan: str, soylenen: str) -> bool:
     def kelimeler(s: str) -> list[str]:
         return re.findall(r"\w+", tr_kucuk(s).translate(str.maketrans("âîû", "aiu")))
     d = kelimeler(duyulan)
+    if d and d == kelimeler(soylenen):  # "Hemen bakıyorum." gibi kısa sözün tamamı
+        return True
     if len(d) < 3 or re.search(r"\d{4}", duyulan):
         return False
     ortak = SequenceMatcher(None, d, kelimeler(soylenen), autojunk=False).get_matching_blocks()

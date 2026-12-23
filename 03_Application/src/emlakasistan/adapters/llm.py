@@ -10,6 +10,8 @@ from typing import Protocol
 
 import httpx
 
+from .yedek import YedekZinciri, kalan_yaz
+
 log = logging.getLogger("emlakasistan.llm")
 
 
@@ -55,21 +57,45 @@ class OpenAICompatibleLLM:
             log.warning("LLM %s kotası doldu, %s deneniyor: %s", self.model, self.yedek_model, e)
             return self._tamamla(mesajlar, araclar, self.yedek_model)
 
+    def _govde(self, mesajlar: list[dict], araclar: list[dict], model: str) -> dict:
+        return {"model": model, "messages": mesajlar, "tools": araclar, "tool_choice": "auto",
+                "temperature": 0.2, "max_tokens": 300}
+
     def _tamamla(self, mesajlar: list[dict], araclar: list[dict], model: str) -> LLMCevabi:  # pragma: gercek-servis
-        govde = {"model": model, "messages": mesajlar, "tools": araclar, "tool_choice": "auto",
-                 "temperature": 0.2, "max_tokens": 300}
+        govde = self._govde(mesajlar, araclar, model)
         try:
             r = httpx.post(self.url, json=govde, timeout=self.timeout_s,
                            headers={"Authorization": f"Bearer {self.api_key}"})
             if r.status_code == 429:
                 raise KotaDoldu(f"{model}: 429, retry-after={r.headers.get('retry-after')}")
             r.raise_for_status()
+            kalan_yaz("cevap", r.headers)
             mesaj = r.json()["choices"][0]["message"]
         except (httpx.HTTPError, KeyError, ValueError) as e:
             raise LLMHatasi(str(e)) from e
         cagrilar = [AracCagrisi(c["id"], c["function"]["name"], json.loads(c["function"].get("arguments") or "{}"))
                     for c in mesaj.get("tool_calls") or []]
         return LLMCevabi(metin=mesaj.get("content"), araclar=cagrilar)
+
+
+class GeminiLLM(OpenAICompatibleLLM):
+    """Gemini'nin OpenAI uyumlu ucu. Gemini, geçmişteki araç çağrılarında kendi ürettiği imzayı ister; çağrı başka
+    modelden gelmiş olabileceği için Google'ın bu durum için tanımladığı sabit değer gönderilir."""
+
+    IMZA = {"google": {"thought_signature": "skip_thought_signature_validator"}}
+
+    def _govde(self, mesajlar: list[dict], araclar: list[dict], model: str) -> dict:
+        imzali = [{**m, "tool_calls": [{**c, "extra_content": self.IMZA} for c in m["tool_calls"]]}
+                  if m.get("tool_calls") else m for m in mesajlar]
+        # Düşünme token'ları da sınıra sayılır; 300 token cevabı yarıda kesebilir.
+        return {**super()._govde(imzali, araclar, model), "max_tokens": 1000, "reasoning_effort": "minimal"}
+
+
+class YedekliLLM(YedekZinciri):
+    """Servisleri sırayla dener; hepsi hata verirse son hatayı iletir."""
+
+    def tamamla(self, mesajlar: list[dict], araclar: list[dict]) -> LLMCevabi:
+        return self._dene(lambda llm: llm.tamamla(mesajlar, araclar), LLMHatasi)
 
 
 class ZamanAsimliLLM:
