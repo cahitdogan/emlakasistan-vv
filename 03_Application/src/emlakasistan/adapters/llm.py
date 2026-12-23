@@ -1,5 +1,6 @@
 """Dil modeli. OpenAI uyumlu sohbet API'si (Groq, OpenRouter) ve testler için betikli sahte model."""
 import json
+import logging
 import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -9,9 +10,15 @@ from typing import Protocol
 
 import httpx
 
+log = logging.getLogger("emlakasistan.llm")
+
 
 class LLMHatasi(Exception):
     pass
+
+
+class KotaDoldu(LLMHatasi):
+    """Servis 429 döndürdü: günlük istek veya dakikalık token sınırı."""
 
 
 @dataclass
@@ -32,16 +39,30 @@ class LanguageModel(Protocol):
 
 
 class OpenAICompatibleLLM:
-    def __init__(self, base_url: str, api_key: str, model: str, timeout_s: float = 15):
+    """`yedek_model`: ana modelin kotası dolduğunda (HTTP 429) aynı istek bu modele gönderilir."""
+
+    def __init__(self, base_url: str, api_key: str, model: str, timeout_s: float = 15, yedek_model: str = ""):
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.api_key, self.model, self.timeout_s = api_key, model, timeout_s
+        self.yedek_model = yedek_model
 
-    def tamamla(self, mesajlar: list[dict], araclar: list[dict]) -> LLMCevabi:  # pragma: gercek-servis
-        govde = {"model": self.model, "messages": mesajlar, "tools": araclar, "tool_choice": "auto",
+    def tamamla(self, mesajlar: list[dict], araclar: list[dict]) -> LLMCevabi:
+        try:
+            return self._tamamla(mesajlar, araclar, self.model)
+        except KotaDoldu as e:
+            if not self.yedek_model or self.yedek_model == self.model:
+                raise
+            log.warning("LLM %s kotası doldu, %s deneniyor: %s", self.model, self.yedek_model, e)
+            return self._tamamla(mesajlar, araclar, self.yedek_model)
+
+    def _tamamla(self, mesajlar: list[dict], araclar: list[dict], model: str) -> LLMCevabi:  # pragma: gercek-servis
+        govde = {"model": model, "messages": mesajlar, "tools": araclar, "tool_choice": "auto",
                  "temperature": 0.2, "max_tokens": 300}
         try:
             r = httpx.post(self.url, json=govde, timeout=self.timeout_s,
                            headers={"Authorization": f"Bearer {self.api_key}"})
+            if r.status_code == 429:
+                raise KotaDoldu(f"{model}: 429, retry-after={r.headers.get('retry-after')}")
             r.raise_for_status()
             mesaj = r.json()["choices"][0]["message"]
         except (httpx.HTTPError, KeyError, ValueError) as e:

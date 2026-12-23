@@ -30,7 +30,7 @@ from .grounding import ENGEL_CEVABI, dogrula_cevap, izinli_degerler, kisa_mi, ki
 from .handoff import devir_nedeni
 from .normalize import normallestir, tr_kucuk
 from .states import ASISTANDA, DEVREDILDI, HAREKETSIZLIK_DK, gorusme_gecisi
-from .tools import ARACLAR, ISLEYICILER, AracSonucu, Baglam, ilan_dict, ilan_onayla, randevulari_listele
+from .tools import ARACLAR, ISLEYICILER, AracSonucu, Baglam, ilan_dict, ilan_onayla, kart, randevulari_listele
 
 log = logging.getLogger("emlakasistan.sohbet")
 ARAC_DONGUSU = 4
@@ -48,7 +48,7 @@ ILAN_SORUSU = re.compile(r"\?|\b(ne|neler|nedir|kaç|nasıl|nerede|nereye|hangi|
 # Model araç çağırmadan yalnızca bir alan adı döndürdüğünde ("asansör", "balkon"): cümle değil, küçük harfli 1-2 kelime
 ALAN_ADI_CEVABI = re.compile(r"[a-zçğıöşü_]+(?: [a-zçğıöşü_]+)?")
 
-SISTEM = """Sen {ofis} emlak ofisinin Türkçe sesli asistanısın. Görevin: müşterinin ilgilendiği ilanı anlamak,
+SISTEM = """Türkçe konuşan sesli bir asistansın. Çalıştığın yer: {ofis}. Görevin: müşterinin ilgilendiği ilanı anlamak,
 ilan sorularını cevaplamak ve gösterim randevusu almasına yardım etmek.
 Kurallar:
 - Bilgiyi YALNIZCA araç sonuçlarından al. Fiyat, adres, metrekare, imar, saat gibi hiçbir bilgiyi uydurma.
@@ -57,7 +57,10 @@ Kurallar:
 - Randevu için önce bos_saatleri_bul; müşteri saat seçip ad ve telefon verince randevu_bilgileri.
 - İptal veya taşıma için önce randevularimi_bul ile telefonu al.
 - Pazarlık, indirim, sözleşme, kredi, şikayet veya insanla görüşme isteğinde devret.
-- İlanı övme, pazarlama yapma. En fazla 3 kısa cümle kur. Tarihleri YYYY-AA-GG, saatleri SS:DD ver.
+- Cevabın sesli okunur: genelde tek kısa cümle, en fazla 2 cümle kur; kendini yeniden tanıtma, soruyu tekrarlama.
+- Müşterinin sözü konuşma tanımadan gelir; yanlış yazılmış kelimeyi bağlama göre yorumla. Emin değilsen tahmin etme,
+  tek bir kısa soruyla netleştir (ör. "Kiralık mı satılık mı?").
+- İlanı övme, pazarlama yapma. Tarihleri YYYY-AA-GG, saatleri SS:DD ver.
 Şu an: {simdi} ({gun}). Yarın: {yarin}.
 Önümüzdeki günler: {gunler}. Müşteri gün adı söylerse ("Pazartesi") tarihi bu listeden al; kendin hesaplama.
 Durum: onaylı ilan={onayli}, okunan adaylar={adaylar}, doğrulanmış telefon={telefon}."""
@@ -90,7 +93,8 @@ def evet_mi(metin: str) -> bool | None:
 
 
 class Asistan:
-    def __init__(self, session: Session, clock: Clock, adapters: Adapters, settings: Settings):
+    def __init__(self, session: Session, clock: Clock, adapters: Adapters, settings: Settings, *, sesli: bool = True):
+        self.sesli = sesli  # False: ses cevaba gömülmez, ekran /son-ses akışından alır
         self.session, self.clock, self.adapters, self.settings = session, clock, adapters, settings
         self._llm_ms = 0.0
 
@@ -140,6 +144,8 @@ class Asistan:
             else:
                 durum["basarisiz"] = 0
                 cevap, kartlar = self._anlasilan_tur(g, durum, metin)
+                if not kartlar and (no := durum.get("onayli_ilan")):  # sahnedeki ilan üzerine konuşuluyor
+                    kartlar = [kart(self.session.get(Ilan, no))]
             g.durum_verisi = json.dumps(durum, ensure_ascii=False)
         except (KuralIhlali, Bulunamadi):
             raise
@@ -388,11 +394,13 @@ class Asistan:
 
     def _sonuc(self, g: Gorusme, cevap: str, kartlar: list | None = None) -> TurSonucu:
         sonuc = TurSonucu(cevap=cevap, durum=g.durum, kartlar=kartlar or [], sureler={"llm": round(self._llm_ms, 1)})
+        self._llm_ms = 0.0
+        if not self.sesli:
+            return sonuc
         baslangic = time.perf_counter()
         try:
             sonuc.ses = self.adapters.tts.sentezle(cevap)
         except Exception as e:  # NFR-07: TTS çalışmazsa cevap yalnızca yazılı gösterilir
             log.warning("TTS hatası: %s", e)
         sonuc.sureler["tts"] = round((time.perf_counter() - baslangic) * 1000, 1)
-        self._llm_ms = 0.0
         return sonuc

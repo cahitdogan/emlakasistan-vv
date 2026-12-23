@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from ..config import Settings
 from .llm import FakeLLM, LanguageModel, OpenAICompatibleLLM, ZamanAsimliLLM
 from .stt import FakeSTT, GroqWhisperSTT, SpeechToText
-from .tts import FakeTTS, PiperTTS, TextToSpeech
+from .tts import FakeTTS, PiperTTS, SesSecici, TextToSpeech
 
 
 class ServisHatasi(Exception):
@@ -25,11 +25,12 @@ def build_adapters(settings: Settings) -> Adapters:
     if settings.services == "fake":
         return Adapters(llm=FakeLLM(), stt=FakeSTT(), tts=FakeTTS())
     llm = OpenAICompatibleLLM(settings.llm_base_url, settings.llm_api_key, settings.llm_model,  # pragma: gercek-servis
-                              timeout_s=settings.service_timeout_s)
+                              timeout_s=settings.service_timeout_s, yedek_model=settings.llm_fallback_model)
+    piper = PiperTTS(settings.piper_model)  # pragma: gercek-servis
     return Adapters(llm=ZamanAsimliLLM(llm, settings.service_timeout_s),  # pragma: gercek-servis
                     stt=GroqWhisperSTT(settings.stt_base_url, settings.groq_api_key, settings.stt_model,
-                                       timeout_s=settings.service_timeout_s),
-                    tts=PiperTTS(settings.piper_model))
+                                       timeout_s=settings.service_timeout_s, yedek_model=settings.stt_fallback_model),
+                    tts=SesSecici(settings.voice, piper))
 
 
 def wav_suresi(veri: bytes) -> float:

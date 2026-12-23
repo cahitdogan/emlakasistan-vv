@@ -19,8 +19,14 @@ class Settings:
     llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "openai/gpt-oss-120b"))
     llm_api_key: str = field(default_factory=lambda: _env("LLM_API_KEY") or _env("GROQ_API_KEY"))
     stt_base_url: str = field(default_factory=lambda: _env("STT_BASE_URL", "https://api.groq.com/openai/v1"))
-    stt_model: str = field(default_factory=lambda: _env("STT_MODEL", "whisper-large-v3-turbo"))
+    stt_model: str = field(default_factory=lambda: _env("STT_MODEL", "whisper-large-v3"))
+    # Ana modelin kotası dolunca kullanılır; boş bırakılırsa yedek yoktur.
+    stt_fallback_model: str = field(default_factory=lambda: _env("STT_YEDEK_MODEL", "whisper-large-v3-turbo"))
+    llm_fallback_model: str = field(default_factory=lambda: _env("LLM_YEDEK_MODEL", "openai/gpt-oss-20b"))
     stt_min_confidence: float = field(default_factory=lambda: float(_env("STT_MIN_CONFIDENCE", "0.55")))
+    # Panelde seçim yapılmadığında kullanılan ses (adapters/tts.py SESLER). ava, brian, emma, emel, ahmet: metin
+    # internete gider. f1, f3, m1: bilgisayarda üretilir.
+    voice: str = field(default_factory=lambda: _env("SES", "ava"))
     piper_model: str = field(default_factory=lambda: _env("PIPER_MODEL", "piper/tr_TR-dfki-medium.onnx"))
     service_timeout_s: float = field(default_factory=lambda: float(_env("SERVIS_ZAMAN_ASIMI", "15")))
     secure_cookies: bool = field(default_factory=lambda: _env("GUVENLI_CEREZ", "0") == "1")

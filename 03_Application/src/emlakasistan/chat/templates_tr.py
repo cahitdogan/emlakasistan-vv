@@ -18,8 +18,8 @@ ILANDA_YOK = "Bu bilgi ilanda yok; danışmanınıza sormanızı öneririm."
 
 
 def karsilama(ofis: str) -> str:
-    return (f"Merhaba, {ofis}'ne hoş geldiniz. Ben ofisin yapay zekâ asistanıyım ve bu görüşme yazıya dökülüyor. "
-            "Size nasıl yardımcı olabilirim?")
+    return (f"Merhaba, ben {ofis}'nin yapay zekâ asistanıyım; görüşmemiz yazıya dökülüyor. "
+            "Nasıl yardımcı olabilirim?")
 
 
 def tl(tutar: int) -> str:
